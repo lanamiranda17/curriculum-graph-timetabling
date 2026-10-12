@@ -1,0 +1,36 @@
+﻿course_code,course_name,recommended_semester,credits,theoretical_hours,practical_hours,minimum_percentage,strong_prerequisite,minimum_prerequisite,corequisite,total_hours
+GAC124,Introdução aos Algoritmos,1,6,0,102,,,,,102
+GCC241,Introdução a Computação,1,2,34,0,,,,,34
+GFI105,Conceitos de Física B,1,2,0,34,,,,,34
+GMM102,Geometria Analítica e Álgebra Linear,1,4,68,0,,,,,68
+GMM104,Cálculo I,1,6,102,0,,,,,102
+GAC108,Estruturas de Dados,2,6,68,34,,GAC124,,,102
+GCC260,Laboratório de Circuitos Digitais,2,2,0,34,,,,GCC261,34
+GCC261,Introdução aos Circuitos Digitais,2,4,68,0,,,,GCC260,68
+GES101,Estatística,2,4,68,0,,GMM104,,,68
+GMM106,Cálculo II,2,4,68,0,,"GMM102, GMM104",,,68
+GMM135,Matemática Discreta,2,4,68,0,,,,,68
+GAC107,Paradigmas de Linguagens de Programação,3,4,68,0,,,,GAC108,68
+GCC117,Arquitetura de Computadores I,3,4,68,0,,"GCC260, GCC261, GAC124",,,68
+GCC122,Linguagens Formais e Autômatos,3,4,68,0,,,GAC124,,68
+GCC218,Algoritmos em Grafos,3,4,68,0,,,,GAC108,68
+GCC263,Introdução a Sistemas de Banco de Dados,3,4,0,68,,,GAC108,,68
+GMM111,Cálculo Numérico,3,4,68,0,,"GAC124, GMM106",,,68
+GAC106,Práticas de Programação Orientada a Objetos,4,4,34,34,,GAC107,,,68
+GCC108,Teoria da Computação,4,4,68,0,,,"GCC122, GMM135",,68
+GCC116,Sistemas Operacionais,4,4,68,0,,,GCC117,,68
+GCC123,Arquitetura de Computadores II,4,4,68,0,,,GCC117,,68
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,4,68,0,,,GCC263,,68
+GCC188,Engenharia de Software,4,4,68,0,,,GCC263,,68
+GAC104,Computação Gráfica,5,4,68,0,,,"GCC218, GMM102",,68
+GCC125,Redes de Computadores,5,4,68,0,,,GCC117,,68
+GCC130,Compiladores,5,4,68,0,,GCC122,,,68
+GCC219,Interação Humano-Computador,5,4,68,0,,,,GCC188,68
+GCC220,Metodologia de Pesquisa,5,4,68,0,,,,,68
+GCC253,Complexidade e Projetos de Algoritmos,5,4,68,0,,"GCC218, GMM135","GCC117, GMM104",GCC108,68
+GAC105,Programação Paralela e Concorrente,6,4,34,34,,GCC116,,,68
+GCC128,Inteligência Artificial,6,4,68,0,,,GCC253,GAC107,68
+GCC129,Sistemas Distribuídos,6,4,68,0,,,GCC125,,68
+GCC222,"Ética, Computador e Sociedade",7,4,68,0,60,,,,68
+TCC1070,Trabalho de Conclusão de Curso I,7,0,0,170,65,,,,170
+TCC1071,Trabalho de Conclusão de Curso II,8,0,0,170,65,TCC1070,,,170

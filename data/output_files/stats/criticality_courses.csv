@@ -1,0 +1,36 @@
+﻿codigo_disciplina,nome_disciplina,periodo_recomendado,numero_pre_requisitos,dependentes_diretos,criticidade_estrutural
+GAC124,Introdução aos Algoritmos,1,0,4,16
+GCC261,Introdução aos Circuitos Digitais,2,0,1,8
+GCC260,Laboratório de Circuitos Digitais,2,0,1,8
+GCC117,Arquitetura de Computadores I,3,3,4,7
+GMM104,Cálculo I,1,0,3,5
+GAC108,Estruturas de Dados,2,1,1,3
+GMM135,Matemática Discreta,2,0,2,3
+GCC218,Algoritmos em Grafos,3,0,2,3
+GMM102,Geometria Analítica e Álgebra Linear,1,0,2,3
+GCC122,Linguagens Formais e Autômatos,3,1,2,2
+GCC263,Introdução a Sistemas de Banco de Dados,3,1,2,2
+GCC253,Complexidade e Projetos de Algoritmos,5,4,1,1
+TCC1070,Trabalho de Conclusão de Curso I,7,0,1,1
+GAC107,Paradigmas de Linguagens de Programação,3,0,1,1
+GMM106,Cálculo II,2,2,1,1
+GCC125,Redes de Computadores,5,1,1,1
+GCC116,Sistemas Operacionais,4,1,1,1
+GFI105,Conceitos de Física B,1,0,0,0
+GCC241,Introdução a Computação,1,0,0,0
+GCC108,Teoria da Computação,4,2,0,0
+GAC106,Práticas de Programação Orientada a Objetos,4,1,0,0
+GMM111,Cálculo Numérico,3,2,0,0
+GES101,Estatística,2,1,0,0
+GCC188,Engenharia de Software,4,1,0,0
+GAC104,Computação Gráfica,5,2,0,0
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,0,0
+GCC123,Arquitetura de Computadores II,4,1,0,0
+GCC219,Interação Humano-Computador,5,0,0,0
+GCC130,Compiladores,5,1,0,0
+GAC105,Programação Paralela e Concorrente,6,1,0,0
+GCC220,Metodologia de Pesquisa,5,0,0,0
+GCC128,Inteligência Artificial,6,1,0,0
+GCC129,Sistemas Distribuídos,6,1,0,0
+GCC222,"Ética, Computador e Sociedade",7,0,0,0
+TCC1071,Trabalho de Conclusão de Curso II,8,1,0,0

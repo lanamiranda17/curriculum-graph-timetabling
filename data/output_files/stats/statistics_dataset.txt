@@ -1,0 +1,124 @@
+=== ESTATÍSTICAS DO CONJUNTO DE DADOS ===
+Número de disciplinas: 35
+Número de relações de pré-requisito: 30
+O grafo de pré-requisitos é acíclico? Sim
+
+Disciplinas por período:
+1º período: 5
+2º período: 6
+3º período: 6
+4º período: 6
+5º período: 6
+6º período: 3
+7º período: 2
+8º período: 1
+
+Disciplinas ordenadas por número de dependentes diretos:
+GAC124: 4
+GCC117: 4
+GMM104: 3
+GMM102: 2
+GMM135: 2
+GCC122: 2
+GCC218: 2
+GCC263: 2
+GAC108: 1
+GCC260: 1
+GCC261: 1
+GMM106: 1
+GAC107: 1
+GCC116: 1
+GCC125: 1
+GCC253: 1
+TCC1070: 1
+
+Disciplinas sem dependentes diretos:
+GCC241
+GFI105
+GES101
+GMM111
+GAC106
+GCC108
+GCC123
+GCC175
+GCC188
+GAC104
+GCC130
+GCC219
+GCC220
+GAC105
+GCC128
+GCC129
+GCC222
+TCC1071
+
+Disciplinas ordenadas por número de pré-requisitos:
+GCC253: 4
+GCC117: 3
+GMM106: 2
+GMM111: 2
+GCC108: 2
+GAC104: 2
+GAC108: 1
+GES101: 1
+GCC122: 1
+GCC263: 1
+GAC106: 1
+GCC116: 1
+GCC123: 1
+GCC175: 1
+GCC188: 1
+GCC125: 1
+GCC130: 1
+GAC105: 1
+GCC128: 1
+GCC129: 1
+TCC1071: 1
+
+Disciplinas sem pré-requisitos:
+GAC124
+GCC241
+GFI105
+GMM102
+GMM104
+GCC260
+GCC261
+GMM135
+GAC107
+GCC218
+GCC219
+GCC220
+GCC222
+TCC1070
+
+Disciplinas isoladas no grafo:
+GCC241
+GFI105
+GCC219
+GCC220
+GCC222
+
+Densidade do grafo: 0.0252
+
+Disciplinas ordenadas por criticidade estrutural:
+GAC124: 16
+GCC260: 8
+GCC261: 8
+GCC117: 7
+GMM104: 5
+GMM102: 3
+GAC108: 3
+GMM135: 3
+GCC218: 3
+GCC122: 2
+GCC263: 2
+GMM106: 1
+GAC107: 1
+GCC116: 1
+GCC125: 1
+GCC253: 1
+TCC1070: 1
+
+Total de créditos das disciplinas obrigatórias: 132
+
+Carga horária total das disciplinas obrigatórias: 2584 horas
