@@ -61,6 +61,9 @@ python modeling/otimizacao.py --periodos 1 2 3 4 5 6 7 8 --tempo 300
 O limite vale para o CBC, não para a construção do modelo. Os períodos e os
 créditos vêm da matriz curricular, e TCC I e II são excluídos. O padrão é uma
 turma por disciplina; para alterar quantidades, forneça `--turmas turmas.csv`.
+Durante a resolução, o terminal mostra o tempo utilizado em relação ao limite;
+essa barra não indica quanto da otimização foi concluído. Informações adicionais
+aparecem quando o CBC as disponibiliza no log.
 O CSV deve ter as colunas abaixo; disciplinas omitidas continuam com uma turma:
 
 ```csv
@@ -69,14 +72,21 @@ GAC124,2
 GCC241,3
 ```
 
-Cada execução acrescenta uma linha a `resultados/metricas.csv` e grava o log
-completo do CBC. Quando há incumbente viável, também grava um CSV de horários;
+Cada execução acrescenta uma linha a `resultados/metricas.csv` com o caminho da
+subpasta do experimento, por exemplo `resultados/P1-P2_60s_20261106_160911/`.
+Nela ficam `instancia.lp` e o log completo `cbc.log`. Quando há incumbente
+viável, também é gravado `horarios.csv`;
 os dias são numerados de 1 (segunda) a 5 (sexta). `--saida` altera o diretório.
+As linhas de métricas antigas são preservadas com a coluna de pasta vazia e os
+arquivos de experimentos anteriores permanecem onde estavam.
 As contagens por variável são das famílias binárias matemáticas; PuLP pode
 introduzir uma variável auxiliar interna quando o objetivo é constante. O gap
-é o valor relativo informado pelo CBC, quando disponível; limite e gap ficam
-vazios quando não são fornecidos. Em caso de ótimo comprovado, o limite é o
-objetivo e o gap é zero. O tempo de resolução inclui a comunicação com o CBC.
+relativo é expresso em porcentagem como `100 * |UB - LB| / |UB|`, com UB igual
+ao objetivo da solução viável e LB ao melhor limite inferior. Quando UB e LB
+são zero, o gap é zero; se apenas UB for zero, ou se faltar UB ou LB, o gap fica
+indisponível. Para ótimo comprovado, o gap é zero. Dados antigos são convertidos
+ao atualizar o CSV; se algum gap antigo não puder ser recalculado, uma cópia do
+CSV anterior é preservada. O tempo de resolução inclui a comunicação com o CBC.
 
 A formulação de `modeling/model.md` garante que `z` representa exatamente um
 conflito inevitável apenas no ótimo. Uma solução viável interrompida pode ter

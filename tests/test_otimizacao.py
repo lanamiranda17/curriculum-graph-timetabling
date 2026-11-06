@@ -1,11 +1,16 @@
 import sys
 import tempfile
+import contextlib
+import csv
+import io
+import time
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'modeling'))
 from pulp import PULP_CBC_CMD, value
-from otimizacao import construir_modelo, carregar_disciplinas, interpretar_log
+from otimizacao import (acompanhar_solver, atualizar_csv_metricas, calcular_gap_percentual,
+                        construir_modelo, carregar_disciplinas, interpretar_log)
 
 
 def disciplina(periodo, turmas=1, creditos=2, criticidade=0):
@@ -83,6 +88,50 @@ class TesteModelo(unittest.TestCase):
         modelo.solve(PULP_CBC_CMD(msg=False))
         status, _, _, _ = interpretar_log('Result - Stopped on time limit\nLower bound: 0\nGap: 1\n', modelo)
         self.assertEqual(status, 'viavel_sem_otimalidade_comprovada')
+
+    def test_acompanhamento_le_valores_do_cbc(self):
+        class Parada:
+            encerrado = False
+
+            def is_set(self):
+                return self.encerrado
+
+            def wait(self, segundos):
+                self.encerrado = True
+
+        with tempfile.TemporaryDirectory() as pasta:
+            log = Path(pasta) / 'cbc.log'
+            log.write_text('Cbc0012I Integer solution of 86.833333 found by feasibility pump\n'
+                           'Cbc0010I After 0 nodes, 1 on tree, 86.833333 best solution, best possible 0 (26 seconds)\n')
+            saida = io.StringIO()
+            with contextlib.redirect_stdout(saida):
+                acompanhar_solver(time.perf_counter(), 300, log, Parada())
+            texto = saida.getvalue()
+            self.assertIn('solução: 86.833333', texto)
+            self.assertIn('limite: 0', texto)
+            self.assertIn('gap: 100.00%', texto)
+            self.assertIn('não da otimização', texto)
+
+    def test_gap_percentual_e_divisao_por_zero(self):
+        self.assertEqual(calcular_gap_percentual(100, 75), 25)
+        self.assertEqual(calcular_gap_percentual(0, 0), 0)
+        self.assertIsNone(calcular_gap_percentual(0, -1))
+        self.assertIsNone(calcular_gap_percentual(None, 0))
+
+    def test_conversao_de_metricas_anteriores(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / 'metricas.csv'
+            arquivo.write_text('status,objetivo,melhor_limite,gap\n'
+                               'viavel_sem_otimalidade_comprovada,80,60,0.25\n'
+                               'otimo_comprovado,0,0,0\n'
+                               'sem_solucao_viavel,,0,\n'
+                               'viavel_sem_otimalidade_comprovada,0,-1,0.5\n')
+            atualizar_csv_metricas(arquivo, ['status', 'objetivo', 'melhor_limite', 'gap_percentual'])
+            with arquivo.open(newline='') as f:
+                linhas = list(csv.DictReader(f))
+            self.assertEqual([r['gap_percentual'] for r in linhas], ['25.0', '0.0', '', ''])
+            self.assertEqual(linhas[0]['objetivo'], '80')
+            self.assertEqual(len(list(Path(pasta).glob('metricas_anterior_*.csv'))), 1)
 
 
 if __name__ == '__main__':
