@@ -307,11 +307,15 @@ def main():
             import gurobipy
         except ImportError as erro:
             raise RuntimeError('Gurobi indisponível: instale gurobipy e configure uma licença válida.') from erro
-        solver = PULP_CBC_CMD(
+        solver = GUROBI(
             msg=False,
             timeLimit=args.tempo,
             logPath=str(log),
-            threads=8
+            manageEnv=True,
+            envOptions={'LogToConsole': 0},
+            OutputFlag=1,
+            LogToConsole=0,
+            MIPFocus=1,
         )
     else:
         solver = PULP_CBC_CMD(msg=False, timeLimit=args.tempo, logPath=str(log))
