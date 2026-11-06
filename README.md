@@ -38,3 +38,56 @@ python validate_data.py
 ```
 
 The generated CSV files, statistics, and figures are saved in the project directory.
+
+## Otimização da grade horária
+
+A implementação em `modeling/otimizacao.py` usa os CSVs já gerados em
+`data/output_files/` e `data/output_files/stats/`; não é necessário repetir a
+extração. Instale as dependências com os comandos de ambiente virtual acima e
+execute os testes pequenos antes de resolver uma instância:
+
+```bash
+python -m unittest discover -s tests -v
+python modeling/otimizacao.py --periodos 1 2 --tempo 30
+```
+
+Para a instância completa (períodos 1 a 8, uma turma por disciplina e limite de
+300 segundos de resolução do CBC):
+
+```bash
+python modeling/otimizacao.py --periodos 1 2 3 4 5 6 7 8 --tempo 300
+```
+
+O limite vale para o CBC, não para a construção do modelo. Os períodos e os
+créditos vêm da matriz curricular, e TCC I e II são excluídos. O padrão é uma
+turma por disciplina; para alterar quantidades, forneça `--turmas turmas.csv`.
+O CSV deve ter as colunas abaixo; disciplinas omitidas continuam com uma turma:
+
+```csv
+codigo_disciplina,quantidade_turmas
+GAC124,2
+GCC241,3
+```
+
+Cada execução acrescenta uma linha a `resultados/metricas.csv` e grava o log
+completo do CBC. Quando há incumbente viável, também grava um CSV de horários;
+os dias são numerados de 1 (segunda) a 5 (sexta). `--saida` altera o diretório.
+As contagens por variável são das famílias binárias matemáticas; PuLP pode
+introduzir uma variável auxiliar interna quando o objetivo é constante. O gap
+é o valor relativo informado pelo CBC, quando disponível; limite e gap ficam
+vazios quando não são fornecidos. Em caso de ótimo comprovado, o limite é o
+objetivo e o gap é zero. O tempo de resolução inclui a comunicação com o CBC.
+
+A formulação de `modeling/model.md` garante que `z` representa exatamente um
+conflito inevitável apenas no ótimo. Uma solução viável interrompida pode ter
+`z=1` mesmo quando há combinação compatível; seu objetivo é o valor do modelo,
+não necessariamente a soma dos conflitos inevitáveis efetivos. A interrupção
+por tempo não é classificada como ótimo sem a confirmação no log do CBC.
+
+Há uma diferença entre os documentos existentes: `modeling/decisions.md`
+descreve genericamente a ausência de conflitos entre disciplinas do mesmo
+período, enquanto `modeling/model.md` exige apenas uma grade de referência sem
+conflitos, permitindo sobreposição entre turmas não selecionadas. A implementação
+segue a formulação explícita R3–R4 de `model.md`. Para proibir conflitos entre
+*todas* as turmas do período, seria necessário alterar R4 e a decisão de
+modelagem; isso não foi presumido aqui.
