@@ -77,6 +77,32 @@ class TesteModelo(unittest.TestCase):
         self.assertEqual(z['A', 'B'].value(), 1)
         self.assertEqual(objetivo, 1)
 
+    def test_cliques_de_horarios_preservam_conflitos_e_reduzem_restricoes(self):
+        ds = {'A': disciplina(1), 'B': disciplina(1), 'C': disciplina(2)}
+        modelo, _, contagens, _ = construir_modelo(ds, dias=(0,), horas=(7, 8, 9, 13))
+        # Cliques máximas: {7,8}, {8,9}, {13}; antes seriam 10
+        # desigualdades de pares por disciplina/par/dia.
+        self.assertEqual(contagens['R4'], 3)
+        self.assertEqual(contagens['R6'], 6)
+        self.assertEqual(len(modelo.constraints), sum(contagens.values()))
+        for primeiro, segundo, esperado in ((7, 8, False), (9, 13, True)):
+            modelo, (a, _, _, _), _, _ = construir_modelo(
+                {'A': disciplina(1), 'B': disciplina(1)}, dias=(0,), horas=(7, 8, 9, 13))
+            modelo += a['A', 1, 0, primeiro] == 1
+            modelo += a['B', 1, 0, segundo] == 1
+            status = modelo.solve(PULP_CBC_CMD(msg=False))
+            self.assertEqual(status == 1, esperado)
+
+    def test_q_pode_escolher_turma_distinta_da_grade_de_referencia(self):
+        ds = {'A': disciplina(1, 2), 'C': disciplina(1), 'B': disciplina(2)}
+        fixos = {('A', 1, 0, 7): 1, ('A', 2, 0, 9): 1,
+                 ('C', 1, 0, 9): 1, ('B', 1, 0, 7): 1}
+        (_, y, q, z), objetivo, _ = self.resolver(ds, fixos)
+        self.assertEqual(y['A', 1].value(), 1)
+        self.assertEqual(q['A', 'B', 2, 1].value(), 1)
+        self.assertEqual(z['A', 'B'].value(), 0)
+        self.assertEqual(objetivo, 0)
+
     def test_dados_reais(self):
         ds = carregar_disciplinas([7, 8])
         self.assertEqual(set(ds), {'GCC222'})

@@ -1,0 +1,95 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/nina/curriculum-graph-timetablingZIP/.pm-venv/lib/python3.12/site-packages/pulp/solverdir/cbc/linux/64/cbc /tmp/3b3d91b21043481ba41a54d2589e3cd4-pulp.mps -mips /tmp/3b3d91b21043481ba41a54d2589e3cd4-pulp.mst -sec 5.0 -threads 4 -timeMode elapsed -branch -printingOptions all -solution /tmp/3b3d91b21043481ba41a54d2589e3cd4-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 3573 COLUMNS
+At line 25008 RHS
+At line 28577 BOUNDS
+At line 29439 ENDATA
+Problem MODEL has 3568 rows, 861 columns and 19616 elements
+Coin0008I MODEL read with 0 errors
+opening mipstart file /tmp/3b3d91b21043481ba41a54d2589e3cd4-pulp.mst.
+MIPStart values read for 861 variables.
+seconds was changed from 1e+100 to 5
+threads was changed from 0 to 4
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 0.5 - 0.01 seconds
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 15 strengthened rows, 0 substitutions
+Cgl0004I processed model has 3568 rows, 861 columns (861 integer (861 of which binary)) and 19751 elements
+Cutoff increment increased from 1e-05 to 0.4999
+Cbc0045I MIPStart provided solution with cost 171
+Cbc0012I Integer solution of 171 found by Reduced search after 0 iterations and 0 nodes (0.12 seconds)
+Cbc0038I Full problem 3568 rows 861 columns, reduced to 369 rows 136 columns
+Cbc0031I 24 added rows had average density of 75.333333
+Cbc0013I At root node, 24 cuts changed objective from 0.5 to 0.5 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.025 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 263 row cuts average 359.7 elements, 0 column cuts (0 active)  in 0.029 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.003 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 3 row cuts average 3.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.006 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 291 row cuts average 214.0 elements, 0 column cuts (0 active)  in 0.025 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 171 best solution, best possible 0.5 (0.55 seconds)
+Cbc0010I After 100 nodes, 61 on tree, 171 best solution, best possible 0.5 (1.63 seconds)
+Cbc0010I After 200 nodes, 115 on tree, 171 best solution, best possible 0.5 (1.71 seconds)
+Cbc0012I Integer solution of 151 found by heuristic after 19060 iterations and 299 nodes (1.83 seconds)
+Cbc0010I After 300 nodes, 168 on tree, 151 best solution, best possible 0.5 (1.83 seconds)
+Cbc0012I Integer solution of 31.5 found by heuristic after 20581 iterations and 333 nodes (1.90 seconds)
+Cbc0010I After 400 nodes, 216 on tree, 31.5 best solution, best possible 0.5 (2.09 seconds)
+Cbc0010I After 500 nodes, 266 on tree, 31.5 best solution, best possible 0.5 (2.36 seconds)
+Cbc0010I After 600 nodes, 315 on tree, 31.5 best solution, best possible 0.5 (2.72 seconds)
+Cbc0010I After 700 nodes, 367 on tree, 31.5 best solution, best possible 0.5 (3.03 seconds)
+Cbc0010I After 800 nodes, 415 on tree, 31.5 best solution, best possible 0.5 (3.30 seconds)
+Cbc0010I After 900 nodes, 468 on tree, 31.5 best solution, best possible 0.5 (3.55 seconds)
+Cbc0010I After 1000 nodes, 514 on tree, 31.5 best solution, best possible 0.5 (3.75 seconds)
+Cbc0010I After 1100 nodes, 565 on tree, 31.5 best solution, best possible 0.5 (3.90 seconds)
+Cbc0010I After 1200 nodes, 615 on tree, 31.5 best solution, best possible 0.5 (4.03 seconds)
+Cbc0010I After 1300 nodes, 665 on tree, 31.5 best solution, best possible 0.5 (4.17 seconds)
+Cbc0010I After 1400 nodes, 714 on tree, 31.5 best solution, best possible 0.5 (4.32 seconds)
+Cbc0010I After 1500 nodes, 765 on tree, 31.5 best solution, best possible 0.5 (4.44 seconds)
+Cbc0010I After 1600 nodes, 815 on tree, 31.5 best solution, best possible 0.5 (4.53 seconds)
+Cbc0010I After 1700 nodes, 864 on tree, 31.5 best solution, best possible 0.5 (4.73 seconds)
+Cbc0010I After 1800 nodes, 916 on tree, 31.5 best solution, best possible 0.5 (4.86 seconds)
+Cbc0030I Thread 0 used 460 times,  waiting to start 0.081911802,  2490 locks, 0.024856567 locked, 0.0020267963 waiting for locks
+Cbc0030I Thread 1 used 475 times,  waiting to start 0.12039018,  2586 locks, 0.026474953 locked, 0.0022070408 waiting for locks
+Cbc0030I Thread 2 used 464 times,  waiting to start 0.16251445,  2514 locks, 0.025351524 locked, 0.001970768 waiting for locks
+Cbc0030I Thread 3 used 436 times,  waiting to start 0.20428133,  2397 locks, 0.023253441 locked, 0.0030925274 waiting for locks
+Cbc0030I Main thread 4.275938 waiting for threads,  3694 locks, 0.001732111 locked, 0.006054163 waiting for locks
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 31.5 (best possible 0.5), took 103000 iterations and 1832 nodes (4.92 seconds)
+Cbc0032I Strong branching done 7288 times (254553 iterations), fathomed 0 nodes and fixed 1 variables
+Cbc0035I Maximum depth 54, 165 variables fixed on reduced cost
+Cuts at root node changed objective from 0.5 to 0.5
+Probing was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.125 seconds)
+Gomory was tried 547 times and created 2625 cuts of which 0 were active after adding rounds of cuts (1.577 seconds)
+Knapsack was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.017 seconds)
+Clique was tried 50 times and created 15 cuts of which 0 were active after adding rounds of cuts (0.005 seconds)
+MixedIntegerRounding2 was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.032 seconds)
+FlowCover was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.003 seconds)
+TwoMirCuts was tried 50 times and created 1455 cuts of which 0 were active after adding rounds of cuts (0.123 seconds)
+ZeroHalf was tried 5 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.023 seconds)
+
+Result - Stopped on time limit
+
+Objective value:                31.50000000
+Lower bound:                    0.500
+Gap:                            62.00
+Enumerated nodes:               1832
+Total iterations:               103000
+Time (CPU seconds):             16.91
+Time (Wallclock seconds):       4.93
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       16.92   (Wallclock seconds):       4.94
+

@@ -61,12 +61,20 @@ def carregar_disciplinas(periodos, arquivo_turmas=None):
 def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
     inicio = time.perf_counter()
     dias, horas = tuple(dias), tuple(horas)
+    if len(set(horas)) != len(horas):
+        raise ValueError('Horários repetidos não são permitidos.')
     modelo = LpProblem('grade_curricular', LpMinimize)
     codigos = sorted(disciplinas)
     turmas = {i: range(1, disciplinas[i]['turmas'] + 1) for i in codigos}
     mesmos = [(i, j) for i, j in combinations(codigos, 2) if disciplinas[i]['periodo'] == disciplinas[j]['periodo']]
     diferentes = [(i, j) for i, j in combinations(codigos, 2) if disciplinas[i]['periodo'] != disciplinas[j]['periodo']]
-    sobreposicoes = [(h, k) for h in horas for k in horas if abs(h-k) <= 1]
+    # Cliques máximas dos horários de início que se sobrepõem. R2 garante
+    # no máximo um encontro por turma e dia; assim, uma clique substitui
+    # todas as desigualdades de pares de horários que ela contém.
+    cliques = [{h, k} for h in horas for k in horas if abs(h-k) <= 1]
+    cliques = tuple(tuple(h for h in horas if h in c) for c in cliques
+                    if not any(c < outra for outra in cliques))
+    cliques = tuple(dict.fromkeys(cliques))
     a = {(i, t, s, h): LpVariable(f'a_{i}_{t}_{s}_{h}', cat=LpBinary)
          for i in codigos for t in turmas[i] for s in dias for h in horas}
     y = {(i, t): LpVariable(f'y_{i}_{t}', cat=LpBinary) for i in codigos for t in turmas[i]}
@@ -93,8 +101,9 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
         for t in turmas[i]:
             for u in turmas[j]:
                 for s in dias:
-                    for h, k in sobreposicoes:
-                        modelo += a[i, t, s, h] + a[j, u, s, k] + y[i, t] + y[j, u] <= 3
+                    for clique in cliques:
+                        modelo += (lpSum(a[i, t, s, h] + a[j, u, s, h] for h in clique)
+                                   + y[i, t] + y[j, u] <= 3)
                         contagens['R4'] += 1
     # R5 e R6: escolher uma combinação e penalizar se ela apresentar conflito.
     for i, j in diferentes:
@@ -103,8 +112,9 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
         for t in turmas[i]:
             for u in turmas[j]:
                 for s in dias:
-                    for h, k in sobreposicoes:
-                        modelo += a[i, t, s, h] + a[j, u, s, k] + q[i, j, t, u] <= 2 + z[i, j]
+                    for clique in cliques:
+                        modelo += (lpSum(a[i, t, s, h] + a[j, u, s, h] for h in clique)
+                                   + q[i, j, t, u] <= 2 + z[i, j])
                         contagens['R6'] += 1
     return modelo, (a, y, q, z), contagens, time.perf_counter() - inicio
 

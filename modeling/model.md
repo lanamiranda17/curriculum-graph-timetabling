@@ -219,6 +219,16 @@ Quando $q_{ijtu}=1$ e $z_{ij}=0$, a restrição torna-se $a_{ihst}+a_{jksu}\leq1
 
 **Por que não exigir $a_{ihst}+a_{jksu}=2$ quando $z_{ij}=1$?** Um conflito exige apenas **uma** sobreposição em qualquer encontro semanal, não sobreposição em todos os horários. Além disso, como $w_{ij}>0$ e a função objetivo minimiza $z_{ij}$, uma solução ótima só atribui $z_{ij}=1$ quando nenhuma combinação de turmas permite $z_{ij}=0$. Não é necessário impor a equivalência lógica nas duas direções por restrições adicionais.
 
+**Implementação equivalente de R4 e R6.** O código agrupa os horários de início
+em cliques máximas de sobreposição: cada par de horários da clique satisfaz
+`|h-k| <= 1`. Para cada clique `K`, dia e par de turmas, R4 é implementada como
+`sum(h em K)(a_ihst + a_jhsu) + y_it + y_ju <= 3`; R6 usa a mesma soma mais
+`q_ijtu <= 2 + z_ij`. Quando as duas turmas são selecionadas em R4, ou quando
+`q=1` e `z=0` em R6, a soma deve ser no máximo 1. Nos demais casos, R2 já
+limita a soma a 2. Logo, para soluções binárias, essas restrições têm exatamente
+o mesmo efeito das desigualdades originais por par de horários. Elas também
+podem cortar soluções fracionárias que satisfazem as desigualdades por par.
+
 ### R7. Domínio binário
 
 $$
