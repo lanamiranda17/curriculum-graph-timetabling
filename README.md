@@ -14,17 +14,24 @@ In this stage, data from the required courses are extracted from the curriculum 
 
 ## How to run
 
-Create and activate a virtual environment:
+Activate the existing virtual environment in `Trabalho PM` from the repository:
 
 ```bash
-python3 -m venv .pm-venv
-source .pm-venv/bin/activate
+source ../.venv/bin/activate
 ```
 
 Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Para usar Gurobi, instale também `gurobipy==13.0.3` nesse ambiente, se ainda não
+estiver instalado, e configure uma licença válida. A instalação e a licença
+permanecem fora do repositório:
+
+```bash
+python -m pip install gurobipy==13.0.3
 ```
 
 Run the scripts in the following order:
@@ -48,22 +55,26 @@ execute os testes pequenos antes de resolver uma instância:
 
 ```bash
 python -m unittest discover -s tests -v
+TESTAR_GUROBI=1 python -m unittest discover -s tests -v
 python modeling/otimizacao.py --periodos 1 2 --tempo 30
+python modeling/otimizacao.py --solver gurobi --periodos 1 2 --tempo 30
 ```
 
 Para a instância completa (períodos 1 a 8, uma turma por disciplina e limite de
-300 segundos de resolução do CBC):
+300 segundos de resolução do CBC; substitua `--solver cbc` por `--solver gurobi`
+para usar o Gurobi):
 
 ```bash
-python modeling/otimizacao.py --periodos 1 2 3 4 5 6 7 8 --tempo 300
+python modeling/otimizacao.py --solver cbc --periodos 1 2 3 4 5 6 7 8 --tempo 300
 ```
 
-O limite vale para o CBC, não para a construção do modelo. Os períodos e os
+O limite vale para o solver, não para a construção do modelo. Os períodos e os
 créditos vêm da matriz curricular, e TCC I e II são excluídos. O padrão é uma
 turma por disciplina; para alterar quantidades, forneça `--turmas turmas.csv`.
 Durante a resolução, o terminal mostra o tempo utilizado em relação ao limite;
 essa barra não indica quanto da otimização foi concluído. Informações adicionais
-aparecem quando o CBC as disponibiliza no log.
+aparecem quando o CBC as disponibiliza no log. O Gurobi usa o mesmo modelo
+PuLP e registra seus resultados por meio da API `gurobipy`.
 O CSV deve ter as colunas abaixo; disciplinas omitidas continuam com uma turma:
 
 ```csv
@@ -74,7 +85,8 @@ GCC241,3
 
 Cada execução acrescenta uma linha a `resultados/metricas.csv` com o caminho da
 subpasta do experimento, por exemplo `resultados/P1-P2_60s_20261106_160911/`.
-Nela ficam `instancia.lp` e o log completo `cbc.log`. Quando há incumbente
+Nela ficam `instancia.lp` e o log completo `cbc.log` ou `gurobi.log`. A coluna
+`solver` identifica o método; linhas antigas são identificadas como CBC. Quando há incumbente
 viável, também é gravado `horarios.csv`;
 os dias são numerados de 1 (segunda) a 5 (sexta). `--saida` altera o diretório.
 As linhas de métricas antigas são preservadas com a coluna de pasta vazia e os
@@ -92,7 +104,9 @@ A formulação de `modeling/model.md` garante que `z` representa exatamente um
 conflito inevitável apenas no ótimo. Uma solução viável interrompida pode ter
 `z=1` mesmo quando há combinação compatível; seu objetivo é o valor do modelo,
 não necessariamente a soma dos conflitos inevitáveis efetivos. A interrupção
-por tempo não é classificada como ótimo sem a confirmação no log do CBC.
+por tempo não é classificada como ótimo. O Gurobi pode encerrar com `OPTIMAL`
+ao satisfazer sua tolerância de gap: se os limites ainda forem diferentes, o
+resultado é registrado como `otimo_dentro_tolerancia`, com o gap calculado.
 
 Há uma diferença entre os documentos existentes: `modeling/decisions.md`
 descreve genericamente a ausência de conflitos entre disciplinas do mesmo

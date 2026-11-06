@@ -1,4 +1,4 @@
-"""Otimização de horários curriculares com PuLP e CBC."""
+"""Otimização de horários curriculares com PuLP, CBC ou Gurobi."""
 import argparse
 import csv
 from datetime import datetime
@@ -13,7 +13,7 @@ import tempfile
 import threading
 import time
 
-from pulp import (LpBinary, LpMinimize, LpProblem, LpSolutionIntegerFeasible,
+from pulp import (GUROBI, LpBinary, LpMinimize, LpProblem, LpSolutionIntegerFeasible,
                   LpSolutionOptimal, LpVariable, PULP_CBC_CMD, lpSum, value)
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -146,6 +146,29 @@ def interpretar_log(log, modelo):
     return status, objetivo, limite, gap
 
 
+def interpretar_gurobi(modelo):
+    """Consulta diretamente os atributos do modelo gurobipy após a resolução."""
+    from gurobipy import GRB
+
+    resultado = modelo.solverModel
+    viavel = resultado.SolCount > 0
+    objetivo = resultado.ObjVal if viavel else None
+    limite = resultado.ObjBound
+    if not math.isfinite(limite) or abs(limite) >= GRB.INFINITY:
+        limite = None
+    if resultado.Status == GRB.OPTIMAL and viavel:
+        # Gurobi também usa OPTIMAL quando satisfaz a tolerância de gap padrão.
+        status = 'otimo_comprovado' if objetivo == limite else 'otimo_dentro_tolerancia'
+    elif viavel:
+        status = 'viavel_sem_otimalidade_comprovada'
+    elif resultado.Status == GRB.INFEASIBLE:
+        status = 'inviavel'
+    else:
+        status = 'sem_solucao_viavel'
+    gap = 0.0 if status == 'otimo_comprovado' else calcular_gap_percentual(objetivo, limite)
+    return status, objetivo, limite, gap
+
+
 def acompanhar_solver(inicio, limite_tempo, log, parar):
     """Atualiza o terminal sem alterar a execução nem a escrita do CBC."""
     terminal = sys.stdout.isatty()
@@ -183,7 +206,7 @@ def acompanhar_solver(inicio, limite_tempo, log, parar):
         preenchido = int(fracao * 20)
         barra = '#' * preenchido + '-' * (20 - preenchido)
         texto = (f'Resolvendo | {decorrido:.1f}s / {limite_tempo:g}s | [{barra}] '
-                 f'{fracao * 100:.0f}% do tempo')
+                 f'{fracao * 100:.0f}% do tempo, não da otimização')
         detalhes = ' | '.join(f'{nome}: {valor}' for nome, valor in dados.items())
         gap = calcular_gap_percentual(dados.get('solução'), dados.get('limite'))
         if gap is not None:
@@ -209,11 +232,20 @@ def atualizar_csv_metricas(arquivo, colunas_esperadas):
         if colunas == colunas_esperadas:
             return
         colunas_atuais = ['gap_percentual' if c == 'gap' else c for c in colunas]
-        if colunas_atuais not in (colunas_esperadas, colunas_esperadas[:-1]):
+        formatos = [colunas_esperadas]
+        if colunas_esperadas[-1] == 'solver':
+            formatos.append(colunas_esperadas[:-1])
+            if len(colunas_esperadas) > 1 and colunas_esperadas[-2] == 'pasta_execucao':
+                formatos.append(colunas_esperadas[:-2])
+        elif colunas_esperadas[-1] == 'pasta_execucao':
+            formatos.append(colunas_esperadas[:-1])
+        if colunas_atuais not in formatos:
             raise ValueError('Cabeçalho de métricas incompatível com o formato esperado.')
         linhas = list(leitor)
     guardar_original = False
     for linha in linhas:
+        if 'solver' in colunas_esperadas and 'solver' not in linha:
+            linha['solver'] = 'cbc'
         if 'gap' in linha:
             gap_antigo = linha.pop('gap')
             if linha.get('status') == 'otimo_comprovado':
@@ -244,6 +276,8 @@ def main():
     parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)), choices=range(1, 9))
     parser.add_argument('--turmas', help='CSV com colunas codigo_disciplina,quantidade_turmas')
     parser.add_argument('--tempo', type=float, default=300)
+    parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc',
+                        help='Solver utilizado (padrão: cbc)')
     parser.add_argument('--saida', type=Path, default=RAIZ / 'resultados')
     args = parser.parse_args()
     if args.tempo <= 0:
@@ -267,16 +301,35 @@ def main():
             pasta = args.saida / f'{nome_pasta}_{sufixo}'
             sufixo += 1
     modelo.writeLP(str(pasta / 'instancia.lp'))
-    log = pasta / 'cbc.log'
+    log = pasta / f'{args.solver}.log'
+    if args.solver == 'gurobi':
+        try:
+            import gurobipy
+        except ImportError as erro:
+            raise RuntimeError('Gurobi indisponível: instale gurobipy e configure uma licença válida.') from erro
+        solver = PULP_CBC_CMD(
+            msg=False,
+            timeLimit=args.tempo,
+            logPath=str(log),
+            threads=8
+        )
+    else:
+        solver = PULP_CBC_CMD(msg=False, timeLimit=args.tempo, logPath=str(log))
+    print('A barra representa o tempo utilizado do limite, não o progresso da otimização.', flush=True)
     inicio = time.perf_counter()
     parar = threading.Event()
     acompanhamento = threading.Thread(target=acompanhar_solver, args=(inicio, args.tempo, log, parar), daemon=True)
     acompanhamento.start()
     try:
-        modelo.solve(PULP_CBC_CMD(msg=False, timeLimit=args.tempo, logPath=str(log)))
+        modelo.solve(solver)
     except BaseException:
         parar.set()
         acompanhamento.join()
+        if args.solver == 'gurobi':
+            if solver.model is None:
+                solver.manage_env = False
+            else:
+                solver.close()
         if sys.stdout.isatty():
             print('\r\x1b[2K', end='')
         print(f'Estado: interrompido; status: execução interrompida; tempo: {time.perf_counter() - inicio:.2f}s; objetivo: indisponível; gap: indisponível')
@@ -287,15 +340,21 @@ def main():
     if sys.stdout.isatty():
         print('\r\x1b[2K', end='')
     texto_log = log.read_text(encoding='utf-8', errors='replace')
-    status, objetivo, limite, gap = interpretar_log(texto_log, modelo)
-    estado = 'interrompido' if re.search(r'Result - Stopped', texto_log, re.I) else 'finalizado'
+    if args.solver == 'gurobi':
+        from gurobipy import GRB
+        status, objetivo, limite, gap = interpretar_gurobi(modelo)
+        estado = 'interrompido' if modelo.solverModel.Status in (GRB.TIME_LIMIT, GRB.INTERRUPTED) else 'finalizado'
+        solver.close()
+    else:
+        status, objetivo, limite, gap = interpretar_log(texto_log, modelo)
+        estado = 'interrompido' if re.search(r'Result - Stopped', texto_log, re.I) else 'finalizado'
     metricas = dict(id=identificador, periodos=' '.join(map(str, sorted(set(args.periodos)))),
                     turmas=' '.join(f'{i}:{d["turmas"]}' for i, d in disciplinas.items()),
                     limite_tempo_s=args.tempo, tempo_construcao_s=construcao, tempo_resolucao_s=resolucao,
                     disciplinas=len(disciplinas), **{f'variaveis_{n}': len(v) for n, v in zip(('a', 'y', 'q', 'z'), variaveis)},
                     variaveis_total=sum(map(len, variaveis)), **{f'restricoes_{k}': v for k, v in restricoes.items()},
                     restricoes_total=sum(restricoes.values()), status=status, objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
-                    log=str(log.relative_to(args.saida)), pasta_execucao=str(pasta))
+                    log=str(log.relative_to(args.saida)), pasta_execucao=str(pasta), solver=args.solver)
     arquivo = args.saida / 'metricas.csv'
     atualizar_csv_metricas(arquivo, list(metricas))
     with arquivo.open('a', encoding='utf-8', newline='') as f:
