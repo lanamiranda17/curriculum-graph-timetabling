@@ -7,9 +7,10 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'modeling'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pulp import GUROBI, PULP_CBC_CMD
-from otimizacao import atualizar_csv_metricas, construir_modelo, interpretar_gurobi
+from modeling.formulation_1.optimization import (atualizar_csv_metricas, construir_modelo,
+                                                  interpretar_gurobi)
 
 
 @unittest.skipUnless(os.environ.get('TESTAR_GUROBI') == '1', 'Defina TESTAR_GUROBI=1 para usar uma licença Gurobi.')
@@ -66,10 +67,10 @@ class TesteGurobi(unittest.TestCase):
 
     def test_execucao_salva_arquivos(self):
         with tempfile.TemporaryDirectory() as pasta:
-            subprocess.run([sys.executable, 'modeling/otimizacao.py', '--solver', 'gurobi',
+            subprocess.run([sys.executable, 'modeling/formulation_1/optimization.py', '--solver', 'gurobi',
                             '--periodos', '7', '--tempo', '5', '--saida', pasta],
                            check=True, capture_output=True, text=True)
-            with (Path(pasta) / 'metricas.csv').open(newline='') as f:
+            with (Path(pasta) / 'metrics.csv').open(newline='') as f:
                 linha = next(csv.DictReader(f))
             self.assertEqual(linha['solver'], 'gurobi')
             self.assertEqual(linha['status'], 'otimo_comprovado')

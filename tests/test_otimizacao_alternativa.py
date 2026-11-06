@@ -4,12 +4,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'modeling'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pulp import PULP_CBC_CMD, value
-from otimizacao_alternativa import (capacidade_sem_conflitos, consolidar_metricas,
-                                    construir_modelo, inicializar_solucao,
-                                    validar_e_exportar)
-from otimizacao import carregar_disciplinas, construir_modelo as construir_original
+from modeling.formulation_2.optimization import (capacidade_sem_conflitos,
+                                                  consolidar_metricas, construir_modelo,
+                                                  inicializar_solucao, validar_e_exportar)
+from modeling.formulation_1.optimization import (carregar_disciplinas,
+                                                  construir_modelo as construir_original)
 
 
 def disciplina(periodo, turmas=1, creditos=2):
@@ -20,16 +21,17 @@ class TesteAlternativa(unittest.TestCase):
     def test_metricas_consolidadas_incluem_historico_sem_duplicatas(self):
         with tempfile.TemporaryDirectory() as temp:
             raiz = Path(temp)
+            (raiz / 'runs').mkdir()
             for nome, conteudo in (
                 ('execucao_1', 'periodos,objetivo\n1 2,0\n'),
                 ('execucao_2', 'periodos,objetivo,warm_start\n1 2 3,21,True\n'),
             ):
-                pasta = raiz / nome
+                pasta = raiz / 'runs' / nome
                 pasta.mkdir()
                 (pasta / 'metricas.csv').write_text(conteudo, encoding='utf-8')
             self.assertEqual(consolidar_metricas(raiz, ['periodos', 'objetivo', 'warm_start']), 2)
             self.assertEqual(consolidar_metricas(raiz, ['periodos', 'objetivo', 'warm_start']), 2)
-            with (raiz / 'metricas.csv').open(newline='') as f:
+            with (raiz / 'metrics.csv').open(newline='') as f:
                 linhas = list(csv.DictReader(f))
             self.assertEqual(len(linhas), 2)
             self.assertEqual([r['objetivo'] for r in linhas], ['0', '21'])

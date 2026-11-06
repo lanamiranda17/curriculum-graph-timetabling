@@ -20,8 +20,13 @@ import time
 
 from pulp import GUROBI, LpBinary, LpMinimize, LpProblem, LpVariable, PULP_CBC_CMD, lpSum
 
-from otimizacao import (DIAS, HORAS, RAIZ, acompanhar_solver, carregar_disciplinas,
-                       interpretar_gurobi, interpretar_log)
+RAIZ = Path(__file__).resolve().parents[2]
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+
+from modeling.formulation_1.optimization import (DIAS, HORAS, acompanhar_solver,
+                                                   carregar_disciplinas, interpretar_gurobi,
+                                                   interpretar_log)
 
 
 def cliques_horarios(horas):
@@ -237,7 +242,7 @@ def consolidar_metricas(saida, colunas):
     saida = Path(saida)
     colunas = list(colunas)
     linhas = []
-    for arquivo in sorted(saida.glob('*/metricas.csv')):
+    for arquivo in sorted((saida / 'runs').glob('*/metricas.csv')):
         with arquivo.open(encoding='utf-8-sig', newline='') as f:
             leitor = csv.DictReader(f)
             if not leitor.fieldnames:
@@ -254,7 +259,7 @@ def consolidar_metricas(saida, colunas):
         except BaseException:
             os.unlink(temporario.name)
             raise
-    os.replace(nome_temporario, saida / 'metricas.csv')
+    os.replace(nome_temporario, saida / 'metrics.csv')
     return len(linhas)
 
 
@@ -265,7 +270,7 @@ def main():
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'resultados_alternativa')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
     args = parser.parse_args()
     if args.tempo <= 0 or args.threads <= 0:
         parser.error('--tempo e --threads devem ser positivos')
@@ -273,8 +278,10 @@ def main():
     modelo, variaveis, contagens, construcao = construir_modelo(disciplinas)
     warm_start = inicializar_solucao(disciplinas, variaveis)
     args.saida.mkdir(parents=True, exist_ok=True)
-    pasta = args.saida / (f'P{"-".join(map(str, sorted(set(args.periodos))))}_'
-                          f'{args.solver}_{datetime.now():%Y%m%d_%H%M%S_%f}')
+    pasta_execucoes = args.saida / 'runs'
+    pasta_execucoes.mkdir(exist_ok=True)
+    pasta = pasta_execucoes / (f'P{"-".join(map(str, sorted(set(args.periodos))))}_'
+                             f'{args.solver}_{datetime.now():%Y%m%d_%H%M%S_%f}')
     pasta.mkdir()
     log = pasta / f'{args.solver}.log'
     if args.solver == 'cbc':
@@ -337,7 +344,7 @@ def main():
     print(f'{status}; objetivo={objetivo}; limite={limite}; gap={gap}; '
           f'variaveis={metricas["variaveis_total"]}; restricoes={metricas["restricoes_total"]}; '
           f'construcao={construcao:.2f}s; resolucao={resolucao:.2f}s; '
-          f'metricas={args.saida / "metricas.csv"}; pasta={pasta}')
+          f'metricas={args.saida / "metrics.csv"}; pasta={pasta}')
 
 
 if __name__ == '__main__':

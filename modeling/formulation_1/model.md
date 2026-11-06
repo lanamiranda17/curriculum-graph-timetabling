@@ -1,4 +1,6 @@
-# Modelagem matemática - otimização de horários com criticidade curricular
+# Formulação 1 — Modelo por pares de conflitos
+
+Implementação: [`optimization.py`](optimization.py). Esta formulação usa variáveis de escolha da turma representativa e de uma combinação de turmas por par de disciplinas. A implementação agrupa horários conflitantes em cliques, conforme descrito na seção R6.
 
 ## 1. Problema e objetivo
 
@@ -265,7 +267,7 @@ Esta seção reúne explicitamente as escolhas feitas durante o desenvolvimento 
 | **Selecionar exatamente uma combinação em R5.** | Para provar que *existe* alguma combinação viável, uma basta; selecionar várias não acrescenta informação ao indicador de conflito inevitável. |
 | **Usar implicação em R6 e pesos positivos.** | A minimização força $z_{ij}=0$ quando possível, dispensando restrições que obriguem $z_{ij}=1$ a corresponder a uma sobreposição em um horário específico. |
 | **Priorizar conflitos com criticidade estrutural.** | $C_i$ mede a quantidade de descendentes na rede de pré-requisitos; é uma aproximação da importância da disciplina para a progressão, não uma estimativa direta do número de estudantes afetados. |
-| **Incluir a distância curricular no peso.** | $w_{ij}=(1+C_i+C_j)/|p_i-p_j|$ reduz a prioridade de conflitos entre períodos distantes, evitando depender apenas da soma de criticidades. É uma hipótese inicial a avaliar experimentalmente. |
+| **Incluir a distância curricular no peso.** | $w_{ij}=(1+C_i+C_j)/\lvert p_i-p_j\rvert$ reduz a prioridade de conflitos entre períodos distantes, evitando depender apenas da soma de criticidades. É uma hipótese inicial a avaliar experimentalmente. |
 | **Considerar inicialmente todos os pares de períodos diferentes.** | Não foi realizada ainda uma análise suficiente das regras de matrícula para excluir pares por impossibilidade de cursá-los simultaneamente. Assim, não se adota por ora corte de distância $d$ nem filtro de compatibilidade acadêmica. |
 | **Usar o grafo existente para a criticidade, sem incorporar correquisitos como arestas de precedência.** | O grafo de pré-requisitos distingue relações fortes e mínimas na base; correquisito não é automaticamente uma relação de anterioridade. Sua interpretação institucional detalhada fica para trabalhos posteriores. |
 | **Priorizar formulação linear binária.** | As expressões apresentadas são lineares e podem ser implementadas em um modelo de programação inteira binária, sem produtos entre variáveis. |
@@ -276,3 +278,14 @@ Esta seção reúne explicitamente as escolhas feitas durante o desenvolvimento 
 2. **Regras acadêmicas completas:** fazer análises para comprovar para cada par que estudantes podem cursar ambas as disciplinas simultaneamente. Pré-requisitos fortes/mínimos, correquisitos, percentuais de integralização e demais regras merecem verificação posterior. O critério de conflito entre períodos é, nesta versão, **horário**, não viabilidade institucional de matrícula.
 3. **Peso por distância:** explorar outras definições de penalizações com dados históricos de matrícula/reprovação posteriormente.
 4. **Atribuições institucionais não incluídas:** horários de docentes, disponibilidade de salas, capacidade, preferências, choques com eletivas e outros cursos não integram o modelo atual. Ele é uma proposta acadêmica de otimização de horários, não um sistema operacional completo de oferta.
+
+## 9. Execução e resultados
+
+Execute a partir da raiz do repositório, após instalar as dependências descritas no [README](../../README.md):
+
+```bash
+python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --solver cbc
+python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --solver gurobi
+```
+
+`--turmas` recebe um CSV com `codigo_disciplina,quantidade_turmas`; `--saida` altera a pasta de experimentos. Por padrão, cada execução é gravada em `experiments/formulation_1/runs/`, com sua instância LP, log e, quando há solução viável, `horarios.csv`. O consolidado fica em `experiments/formulation_1/metrics.csv`. O limite de tempo padrão é 300 segundos.

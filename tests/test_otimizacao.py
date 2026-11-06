@@ -7,10 +7,11 @@ import time
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'modeling'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pulp import PULP_CBC_CMD, value
-from otimizacao import (acompanhar_solver, atualizar_csv_metricas, calcular_gap_percentual,
-                        construir_modelo, carregar_disciplinas, interpretar_log)
+from modeling.formulation_1.optimization import (acompanhar_solver, atualizar_csv_metricas,
+                                                  calcular_gap_percentual, construir_modelo,
+                                                  carregar_disciplinas, interpretar_log)
 
 
 def disciplina(periodo, turmas=1, creditos=2, criticidade=0):

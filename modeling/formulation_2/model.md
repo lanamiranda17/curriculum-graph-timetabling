@@ -1,0 +1,201 @@
+# Formulação 2 — Modelo agregado com fortalecimento
+
+Este documento descreve a implementação de [`optimization.py`](optimization.py). A formulação é experimental e independente da [Formulação 1 — Modelo por pares de conflitos](../formulation_1/model.md), mas conserva o mesmo critério de conflito e os mesmos pesos. A principal mudança é representar a grade de referência de cada período por restrições agregadas, após eliminar a simetria entre turmas da mesma disciplina.
+
+## 1. Problema e objetivo
+
+Agendar todos os encontros semanais de cada turma das disciplinas obrigatórias regulares. Para cada período curricular, deve existir uma grade de referência com uma turma por disciplina e sem encontros sobrepostos. Entre disciplinas de períodos diferentes, minimizar a soma ponderada dos conflitos inevitáveis.
+
+Um par de disciplinas tem **conflito inevitável** quando *todas* as combinações de uma turma de cada disciplina apresentam pelo menos uma sobreposição ao longo da semana. Uma combinação compatível basta para evitar a penalização do par. A combinação examinada entre períodos pode utilizar turmas diferentes das que aparecem nas grades de referência.
+
+O modelo considera um encontro como dois tempos consecutivos de 50 minutos. Dois encontros no mesmo dia colidem quando a diferença entre seus horários de início é no máximo uma hora. Não há proibição geral de sobreposição entre períodos diferentes: ela entra no objetivo.
+
+## 2. Conjuntos e índices
+
+| Símbolo | Significado |
+|---|---|
+| $I$ | Disciplinas regulares incluídas na instância; $i,j\in I$. |
+| $P$ | Períodos curriculares presentes em $I$; $p\in P$. |
+| $I_p=\{i\in I:p_i=p\}$ | Disciplinas do período $p$. |
+| $T_i=\{1,\ldots,n_i\}$ | Turmas da disciplina $i$; $t\in T_i$ e $u\in T_j$. |
+| $S$ | Dias disponíveis; por padrão, os cinco dias úteis, indexados por $s$. |
+| $H$ | Horários de início admissíveis, por padrão $\{7,8,9,10,13,14,15,16,17\}$; $h\in H$. |
+| $\mathcal K$ | Cliques máximas do grafo de horários em que $h$ e $k$ são adjacentes se $\lvert h-k\rvert\leq1$; $K\in\mathcal K$. |
+| $D=\{(i,j):i<j,\ p_i\ne p_j\}$ | Pares de disciplinas de períodos diferentes. |
+| $D^+=\{(i,j)\in D:n_i n_j>1\}$ | Pares para os quais há mais de uma combinação de turmas. |
+| $D^1=D\setminus D^+$ | Pares com uma turma em cada disciplina. |
+| $I_p^1=\{i\in I_p:n_i=1\}$ | Disciplinas de turma única do período $p$. |
+
+Uma clique reúne horários de início que colidem **dois a dois**. Com os horários padrão, $\mathcal K$ tem sete elementos: $\{7,8\}$, $\{8,9\}$, $\{9,10\}$, $\{13,14\}$, $\{14,15\}$, $\{15,16\}$ e $\{16,17\}$. Toda dupla de horários conflitantes pertence a pelo menos uma dessas cliques.
+
+## 3. Parâmetros
+
+| Símbolo | Significado e origem |
+|---|---|
+| $p_i$ | Período recomendado da disciplina $i$, obtido da matriz curricular. |
+| $c_i$ | Créditos da disciplina $i$; os dados aceitos têm $c_i$ positivo e par. |
+| $m_i=c_i/2$ | Encontros semanais exigidos **para cada turma** de $i$. |
+| $n_i$ | Número de turmas de $i$, informado por CSV ou igual a 1 por padrão. |
+| $C_i$ | Criticidade estrutural de $i$, previamente calculada a partir do grafo de pré-requisitos. |
+| $w_{ij} = \frac{1+C_i+C_j}{\lvert p_i-p_j\rvert}$ | Penalização positiva do par $(i,j)\in D$. |
+| $B$ | Capacidade máxima de encontros mutuamente não sobrepostos em toda a semana: $B=\lvert S\rvert\,\alpha(H)$, onde $\alpha(H)$ é o número máximo de horários de início sem colisão em um dia. |
+
+
+Para os cinco dias e horários padrão, $\alpha(H)=5$ e $B=25$. Essa capacidade conta posições possíveis em **uma grade sem conflitos**; não representa salas, docentes ou número de estudantes.
+
+## 4. Variáveis de decisão
+
+### 4.1. Encontros das turmas
+
+$$
+a_{itsh}=\begin{cases}
+1,&\text{se a turma }t\text{ de }i\text{ inicia um encontro no dia }s\text{ à hora }h,\\
+0,&\text{caso contrário.}
+\end{cases}
+$$
+
+A implementação usa a chave `a[i, t, s, h]`. A **turma 1** de cada disciplina representa a grade de referência de seu período. As demais turmas continuam sendo agendadas, mas não precisam caber nessa grade.
+
+### 4.2. Escolha de combinação entre períodos
+
+Para $(i,j)\in D^+$:
+
+$$
+q_{ijtu}=\begin{cases}
+1,&\text{se as turmas }t\in T_i\text{ e }u\in T_j\text{ são escolhidas para testar o par},\\
+0,&\text{caso contrário.}
+\end{cases}
+$$
+
+Não se cria $q$ para $(i,j)\in D^1$: a única combinação possível é $(1,1)$. As escolhas de $q$ são independentes entre pares e não precisam usar a turma 1.
+
+### 4.3. Indicador de conflito
+
+Para $(i,j)\in D$, $z_{ij}=1$ indica que o par recebe a penalização de conflito; $z_{ij}=0$ exige que exista uma combinação de turmas sem sobreposição durante toda a semana. Como todos os pesos são positivos, uma **solução ótima** usa $z_{ij}=1$ exatamente para os conflitos inevitáveis. Um incumbente interrompido por tempo pode ainda penalizar algum par que teria uma combinação compatível.
+
+Todas as variáveis $a$, $q$ e $z$ são binárias. Não há variável $y$: a identidade da turma representativa é fixada por simetria.
+
+## 5. Função objetivo
+
+$$
+\boxed{\min\sum_{(i,j)\in D}w_{ij}z_{ij}}
+\qquad\text{com}\qquad
+w_{ij}=\frac{1+C_i+C_j}{|p_i-p_j|}.
+$$
+
+O objetivo e a definição de conflito são os mesmos do modelo original. Portanto, os **valores ótimos** das duas formulações são comparáveis nas mesmas instâncias. Valores de incumbentes obtidos sob limites de tempo diferentes não devem ser interpretados como valores ótimos.
+
+## 6. Restrições
+
+### A1. Quantidade semanal de encontros por turma
+
+$$
+\boxed{\sum_{s\in S}\sum_{h\in H}a_{itsh}=m_i}
+\qquad \forall i\in I,\ t\in T_i.
+$$
+
+Cada turma de uma disciplina com $c_i$ créditos recebe exatamente $c_i/2$ encontros semanais.
+
+### A2. No máximo um encontro da mesma turma por dia
+
+$$
+\boxed{\sum_{h\in H}a_{itsh}\leq1}
+\qquad \forall i\in I,\ t\in T_i,\ s\in S.
+$$
+
+Assim, os encontros semanais de cada turma ocorrem em dias distintos. A1 e A2 correspondem às mesmas exigências do modelo original.
+
+### A3. Grade de referência agregada por período
+
+$$
+\boxed{\sum_{i\in I_p}\sum_{h\in K}a_{i1sh}\leq1}
+\qquad \forall p\in P,\ s\in S,\ K\in\mathcal K.
+$$
+
+Em cada dia e clique de horários, no máximo uma disciplina do período ocupa a grade de referência. Isso impede toda sobreposição entre as turmas 1 do mesmo período. A restrição substitui as escolhas $y$ e as restrições por pares de disciplinas da grade original. É mais forte na relaxação linear que impor apenas desigualdades por pares dentro do mesmo período.
+
+### A4. Uma combinação por par com múltiplas turmas
+
+$$
+\boxed{\sum_{t\in T_i}\sum_{u\in T_j}q_{ijtu}=1}
+\qquad \forall(i,j)\in D^+.
+$$
+
+A escolha certifica a existência de uma combinação compatível quando $z_{ij}=0$. Para $(i,j)\in D^1$, essa condição é automática.
+
+### A5. Compatibilidade da combinação escolhida
+
+$$
+\boxed{\sum_{h\in K}(a_{itsh}+a_{jush})+q_{ijtu}\leq2+z_{ij}}
+$$
+
+$$
+\forall(i,j)\in D^+,\quad t\in T_i,\ u\in T_j,\ s\in S,\ K\in\mathcal K.
+$$
+
+Se $q_{ijtu}=1$ e $z_{ij}=0$, a soma das duas turmas em cada clique deve ser no máximo 1; logo, a combinação escolhida não colide em nenhum dia. Se $q_{ijtu}=0$ ou $z_{ij}=1$, A2 já limita essa soma a 2 e a restrição não proíbe a sobreposição.
+
+### A6. Compatibilidade para o par de turmas únicas
+
+$$
+\boxed{\sum_{h\in K}(a_{i1sh}+a_{j1sh})\leq1+z_{ij}}
+\qquad \forall(i,j)\in D^1,\ s\in S,\ K\in\mathcal K.
+$$
+
+Essa é A5 com a combinação $(1,1)$ fixada, sem criar $q_{ij11}$.
+
+### A7. Cortes de capacidade entre períodos
+
+Considere $Q\subseteq P$, com $|Q|\geq2$, e apenas suas disciplinas de turma única:
+
+$$
+I^1(Q)=\bigcup_{p\in Q}I_p^1,
+\qquad
+M(Q)=\sum_{i\in I^1(Q)}m_i.
+$$
+
+Se $M(Q)>B$, a implementação acrescenta:
+
+$$
+\boxed{\sum_{\substack{i,j\in I^1(Q)\\i<j,\ p_i\ne p_j}}z_{ij}\geq1.}
+$$
+
+**Validade.** Se todos os $z_{ij}$ dessa soma fossem zero, A6 impediria choques entre disciplinas de períodos diferentes e A3 impediria choques dentro de cada período. Os $M(Q)$ encontros teriam de ocupar posições mutuamente disjuntas, mas só existem $B$ posições desse tipo. Isso contradiz $M(Q)>B$.
+
+O código gera apenas grupos $Q$ *minimamente excedentes*: nenhum subconjunto obtido removendo um período ainda excede $B$. Um corte de um grupo maior que contenha outro grupo excedente seria dominado pelo corte deste último. **Disciplinas com várias turmas ficam fora desses cortes**, pois cada comparação entre períodos pode escolher turmas diferentes da turma representativa; incluí-las invalidaria o argumento acima.
+
+### A8. Domínio
+
+$$
+a_{itsh}\in\{0,1\},\qquad
+q_{ijtu}\in\{0,1\}\ \ ((i,j)\in D^+),\qquad
+z_{ij}\in\{0,1\}\ \ ((i,j)\in D).
+$$
+
+## 7. Decisões de modelagem e justificativas
+
+| Decisão | Justificativa e consequência |
+|---|---|
+| **Fixar a turma 1 como representante.** | Todas as turmas de uma disciplina têm os mesmos créditos, horários admissíveis e restrições; seus rótulos podem ser permutados. Qualquer solução do modelo original com outra turma representativa pode ser renomeada para usar a turma 1, preservando o objetivo. As soluções com rótulos fixos mudam, mas o valor ótimo não. Essa simetria deixaria de valer se turmas passassem a ter disponibilidades ou outras características individuais. |
+| **Agregar a grade por período e clique.** | Substitui várias desigualdades por pares de disciplinas por uma desigualdade por período, dia e clique. Garante uma seleção conjunta sem conflitos e fortalece a relaxação linear da grade. |
+| **Criar $q$ somente quando necessário.** | Para duas disciplinas de turma única, a combinação é conhecida e nenhuma variável de escolha é necessária. Com múltiplas turmas, $q$ continua independente da grade de referência. |
+| **Adicionar cortes de capacidade válidos.** | Os cortes fornecem limites inferiores positivos quando a quantidade de encontros de disciplinas de turma única excede a capacidade de uma grade sem conflitos. Eles não alteram as soluções inteiras viáveis. |
+| **Fornecer uma solução inicial ao solver.** | Uma construção gulosa agenda primeiro as turmas representativas sem choques internos e tenta reduzir conflitos ponderados entre períodos. Se ela consegue completar a grade, suas variáveis são passadas como *MIP start*. Trata-se apenas de um incumbente inicial; CBC ou Gurobi continuam resolvendo o PLIM. Se a construção falha, o solver executa sem essa inicialização. |
+| **Manter o objetivo original.** | Criticidade estrutural, distância entre períodos e critério de conflito inevitável permanecem iguais. |
+
+## 8. Execução, resultados e limitações
+
+Exemplos de execução:
+
+```bash
+python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --solver cbc
+python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 300 --solver gurobi
+```
+
+Também estão disponíveis `--turmas` para o CSV de quantidades de turmas, `--threads` para o número de threads e `--saida` para o diretório de resultados. Sem `--tempo`, o limite padrão é **300 segundos**; não há execução sem limite configurada nessa interface. Por padrão, usam-se até quatro threads, respeitando a quantidade de CPUs informada pelo sistema.
+
+Os resultados ficam em `experiments/formulation_2/`. Cada execução salva `metricas.csv`, o log do solver e, quando há solução viável, `horarios.csv` e `conflitos.csv`, dentro de `runs/`. O arquivo `experiments/formulation_2/metrics.csv` consolida as execuções. A barra no terminal mostra a fração do **limite de tempo consumida**, não o avanço da otimização. Quando o tempo acaba, o programa conserva o melhor incumbente, se existir, e registra limite inferior, gap e status sem declarar otimalidade indevida.
+
+O CSV de conflitos distingue `penalizado_z` de `conflito_efetivo`: um incumbente interrompido pode ter $z_{ij}=1$ para um par que, nos horários exportados, possui combinação compatível. A exportação verifica encontros por turma, dias distintos, ausência de choques na grade de referência e consistência do objetivo penalizado.
+
+**Limitações do escopo:** o modelo não considera disponibilidade de professores, salas, capacidade, demanda de estudantes, eletivas nem regras completas de matrícula. Os cortes de capacidade não cobrem disciplinas com múltiplas turmas. Um limite inferior positivo não garante gap pequeno; a dificuldade computacional pode continuar elevada em instâncias grandes. O uso de Gurobi depende de instalação e licença válidas.

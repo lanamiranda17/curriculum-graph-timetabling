@@ -16,7 +16,7 @@ import time
 from pulp import (GUROBI, LpBinary, LpMinimize, LpProblem, LpSolutionIntegerFeasible,
                   LpSolutionOptimal, LpVariable, PULP_CBC_CMD, lpSum, value)
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
 DIAS = range(5)
 HORAS = (7, 8, 9, 10, 13, 14, 15, 16, 17)
 
@@ -288,7 +288,7 @@ def main():
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc',
                         help='Solver utilizado (padrão: cbc)')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'resultados')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_1')
     args = parser.parse_args()
     if args.tempo <= 0:
         parser.error('--tempo deve ser positivo')
@@ -296,19 +296,21 @@ def main():
     modelo, variaveis, restricoes, construcao = construir_modelo(disciplinas)
 
     args.saida.mkdir(parents=True, exist_ok=True)
+    pasta_execucoes = args.saida / 'runs'
+    pasta_execucoes.mkdir(exist_ok=True)
     instante = datetime.now()
     identificador = instante.strftime('%Y%m%d_%H%M%S_%f')
     periodos = '-'.join(f'P{p}' for p in sorted(set(args.periodos)))
     tempo_nome = str(args.tempo).removesuffix('.0')
     nome_pasta = f'{periodos}_{tempo_nome}s_{instante:%Y%m%d_%H%M%S}'
-    pasta = args.saida / nome_pasta
+    pasta = pasta_execucoes / nome_pasta
     sufixo = 1
     while True:
         try:
             pasta.mkdir()
             break
         except FileExistsError:
-            pasta = args.saida / f'{nome_pasta}_{sufixo}'
+            pasta = pasta_execucoes / f'{nome_pasta}_{sufixo}'
             sufixo += 1
     modelo.writeLP(str(pasta / 'instancia.lp'))
     log = pasta / f'{args.solver}.log'
@@ -369,7 +371,7 @@ def main():
                     variaveis_total=sum(map(len, variaveis)), **{f'restricoes_{k}': v for k, v in restricoes.items()},
                     restricoes_total=sum(restricoes.values()), status=status, objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
                     log=str(log.relative_to(args.saida)), pasta_execucao=str(pasta), solver=args.solver)
-    arquivo = args.saida / 'metricas.csv'
+    arquivo = args.saida / 'metrics.csv'
     atualizar_csv_metricas(arquivo, list(metricas))
     with arquivo.open('a', encoding='utf-8', newline='') as f:
         escritor = csv.DictWriter(f, fieldnames=metricas.keys())
