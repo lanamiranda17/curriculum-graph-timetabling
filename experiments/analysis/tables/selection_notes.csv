@@ -1,0 +1,20 @@
+categoria,item,valor,observacao
+consolidacao,execucoes,32,Todas as execuções são preservadas.
+selecao,repeticoes,4,"Coorte: mesma formulação, períodos, solver, hardware, limite, threads, warm start, disciplinas e tamanho do modelo."
+selecao,criterio,,Menor objetivo viável; empate: maior limite inferior; novo empate: menor identificador. Sem incumbente: maior limite conhecido. Sem médias.
+selecao,dados_ausentes,,Campo vazio é ausente; zero é valor válido.
+comparacao,pares_controlados,1,"Cada par tem duas linhas em solver_comparisons.csv. Instância, formulação, hardware, limite, threads, warm start e tamanho do modelo coincidem."
+comparacao,configuracoes,,Configurações não registradas não são presumidas iguais. selected_results.csv é descritivo.
+modelo,tamanho,,model_size.csv preserva todos os tamanhos distintos observados para a mesma instância.
+comparacao,turmas,,A Formulação 2 não registra a lista de turmas; igualdade entre formulações não foi presumida.
+figura,objective_comparison,gerado,
+figura,optimality_gap,gerado,
+figura,model_size,gerado,
+figura,optimality_gap_configuracao,,"F2; hardware Intel Core i7-13620H (10 núcleos físicos, 16 threads); limite 120.0 s; warm start True; séries: CBC (8 threads), GUROBI (16 threads). Painéis com threads distintas são apenas descritivos."
+modelo,variantes_historicas,2,"F1, períodos 1 2 3: todos os tamanhos aparecem na tabela e figura."
+dados_ausentes,objetivo,2,Execuções sem valor registrado.
+dados_ausentes,melhor_limite,0,Execuções sem valor registrado.
+dados_ausentes,gap_percentual,2,Execuções sem valor registrado.
+dados_ausentes,threads,11,Execuções sem valor registrado.
+dados_ausentes,warm_start,15,Execuções sem valor registrado.
+dados_ausentes,hardware_usado,0,Execuções sem valor registrado.

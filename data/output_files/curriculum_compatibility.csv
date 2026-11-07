@@ -1,0 +1,456 @@
+﻿course_a_code,course_a_name,course_a_semester,course_b_code,course_b_name,course_b_semester,semester_distance,has_precedence,dependency_direction,precedence_type,corequisite_limitation,percentage_requirement_limitation
+GAC124,Introdução aos Algoritmos,1,GAC108,Estruturas de Dados,2,1,True,course_a_to_course_b,strong,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC260,Laboratório de Circuitos Digitais,2,1,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC261,Introdução aos Circuitos Digitais,2,1,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GES101,Estatística,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GMM106,Cálculo II,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GAC107,Paradigmas de Linguagens de Programação,3,2,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC117,Arquitetura de Computadores I,3,2,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GCC122,Linguagens Formais e Autômatos,3,2,True,course_a_to_course_b,minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC218,Algoritmos em Grafos,3,2,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GMM111,Cálculo Numérico,3,2,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GAC106,Práticas de Programação Orientada a Objetos,4,3,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC108,Teoria da Computação,4,3,True,course_a_to_course_b,minimum,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC116,Sistemas Operacionais,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC123,Arquitetura de Computadores II,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC175,Sistemas Gerenciadores de Banco de Dados,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC188,Engenharia de Software,4,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAC124,Introdução aos Algoritmos,1,GAC104,Computação Gráfica,5,4,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC125,Redes de Computadores,5,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC130,Compiladores,5,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC219,Interação Humano-Computador,5,4,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC220,Metodologia de Pesquisa,5,4,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC253,Complexidade e Projetos de Algoritmos,5,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAC124,Introdução aos Algoritmos,1,GAC105,Programação Paralela e Concorrente,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC128,Inteligência Artificial,6,5,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC129,Sistemas Distribuídos,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC222,"Ética, Computador e Sociedade",7,6,False,none,none,no,yes
+GCC241,Introdução a Computação,1,GAC108,Estruturas de Dados,2,1,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC260,Laboratório de Circuitos Digitais,2,1,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC261,Introdução aos Circuitos Digitais,2,1,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GES101,Estatística,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GMM106,Cálculo II,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAC107,Paradigmas de Linguagens de Programação,3,2,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC117,Arquitetura de Computadores I,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC122,Linguagens Formais e Autômatos,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC218,Algoritmos em Grafos,3,2,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GMM111,Cálculo Numérico,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAC106,Práticas de Programação Orientada a Objetos,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC108,Teoria da Computação,4,3,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC123,Arquitetura de Computadores II,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC175,Sistemas Gerenciadores de Banco de Dados,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GAC104,Computação Gráfica,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC125,Redes de Computadores,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC130,Compiladores,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC219,Interação Humano-Computador,5,4,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC220,Metodologia de Pesquisa,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC253,Complexidade e Projetos de Algoritmos,5,4,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GAC105,Programação Paralela e Concorrente,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC128,Inteligência Artificial,6,5,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC129,Sistemas Distribuídos,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC222,"Ética, Computador e Sociedade",7,6,False,none,none,no,yes
+GFI105,Conceitos de Física B,1,GAC108,Estruturas de Dados,2,1,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC260,Laboratório de Circuitos Digitais,2,1,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC261,Introdução aos Circuitos Digitais,2,1,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GES101,Estatística,2,1,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GMM106,Cálculo II,2,1,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GAC107,Paradigmas de Linguagens de Programação,3,2,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC117,Arquitetura de Computadores I,3,2,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC122,Linguagens Formais e Autômatos,3,2,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC218,Algoritmos em Grafos,3,2,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GMM111,Cálculo Numérico,3,2,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GAC106,Práticas de Programação Orientada a Objetos,4,3,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC108,Teoria da Computação,4,3,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC123,Arquitetura de Computadores II,4,3,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC175,Sistemas Gerenciadores de Banco de Dados,4,3,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GAC104,Computação Gráfica,5,4,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC125,Redes de Computadores,5,4,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC130,Compiladores,5,4,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC219,Interação Humano-Computador,5,4,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC220,Metodologia de Pesquisa,5,4,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC253,Complexidade e Projetos de Algoritmos,5,4,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GAC105,Programação Paralela e Concorrente,6,5,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC128,Inteligência Artificial,6,5,False,none,none,yes,no
+GFI105,Conceitos de Física B,1,GCC129,Sistemas Distribuídos,6,5,False,none,none,no,no
+GFI105,Conceitos de Física B,1,GCC222,"Ética, Computador e Sociedade",7,6,False,none,none,no,yes
+GMM102,Geometria Analítica e Álgebra Linear,1,GAC108,Estruturas de Dados,2,1,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC260,Laboratório de Circuitos Digitais,2,1,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC261,Introdução aos Circuitos Digitais,2,1,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GES101,Estatística,2,1,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GMM106,Cálculo II,2,1,True,course_a_to_course_b,strong,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GAC107,Paradigmas de Linguagens de Programação,3,2,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC117,Arquitetura de Computadores I,3,2,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC122,Linguagens Formais e Autômatos,3,2,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC218,Algoritmos em Grafos,3,2,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GMM111,Cálculo Numérico,3,2,True,course_a_to_course_b,strong,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GAC106,Práticas de Programação Orientada a Objetos,4,3,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC108,Teoria da Computação,4,3,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC123,Arquitetura de Computadores II,4,3,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC175,Sistemas Gerenciadores de Banco de Dados,4,3,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GAC104,Computação Gráfica,5,4,True,course_a_to_course_b,minimum,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC125,Redes de Computadores,5,4,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC130,Compiladores,5,4,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC219,Interação Humano-Computador,5,4,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC220,Metodologia de Pesquisa,5,4,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC253,Complexidade e Projetos de Algoritmos,5,4,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GAC105,Programação Paralela e Concorrente,6,5,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC128,Inteligência Artificial,6,5,False,none,none,yes,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC129,Sistemas Distribuídos,6,5,False,none,none,no,no
+GMM102,Geometria Analítica e Álgebra Linear,1,GCC222,"Ética, Computador e Sociedade",7,6,False,none,none,no,yes
+GMM104,Cálculo I,1,GAC108,Estruturas de Dados,2,1,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC260,Laboratório de Circuitos Digitais,2,1,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC261,Introdução aos Circuitos Digitais,2,1,False,none,none,yes,no
+GMM104,Cálculo I,1,GES101,Estatística,2,1,True,course_a_to_course_b,strong,no,no
+GMM104,Cálculo I,1,GMM106,Cálculo II,2,1,True,course_a_to_course_b,strong,no,no
+GMM104,Cálculo I,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GMM104,Cálculo I,1,GAC107,Paradigmas de Linguagens de Programação,3,2,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC117,Arquitetura de Computadores I,3,2,False,none,none,no,no
+GMM104,Cálculo I,1,GCC122,Linguagens Formais e Autômatos,3,2,False,none,none,no,no
+GMM104,Cálculo I,1,GCC218,Algoritmos em Grafos,3,2,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,no,no
+GMM104,Cálculo I,1,GMM111,Cálculo Numérico,3,2,True,course_a_to_course_b,strong,no,no
+GMM104,Cálculo I,1,GAC106,Práticas de Programação Orientada a Objetos,4,3,False,none,none,no,no
+GMM104,Cálculo I,1,GCC108,Teoria da Computação,4,3,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GMM104,Cálculo I,1,GCC123,Arquitetura de Computadores II,4,3,False,none,none,no,no
+GMM104,Cálculo I,1,GCC175,Sistemas Gerenciadores de Banco de Dados,4,3,False,none,none,no,no
+GMM104,Cálculo I,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GMM104,Cálculo I,1,GAC104,Computação Gráfica,5,4,False,none,none,no,no
+GMM104,Cálculo I,1,GCC125,Redes de Computadores,5,4,False,none,none,no,no
+GMM104,Cálculo I,1,GCC130,Compiladores,5,4,False,none,none,no,no
+GMM104,Cálculo I,1,GCC219,Interação Humano-Computador,5,4,False,none,none,yes,no
+GMM104,Cálculo I,1,GCC220,Metodologia de Pesquisa,5,4,False,none,none,no,no
+GMM104,Cálculo I,1,GCC253,Complexidade e Projetos de Algoritmos,5,4,True,course_a_to_course_b,minimum,yes,no
+GMM104,Cálculo I,1,GAC105,Programação Paralela e Concorrente,6,5,False,none,none,no,no
+GMM104,Cálculo I,1,GCC128,Inteligência Artificial,6,5,True,course_a_to_course_b,minimum,yes,no
+GMM104,Cálculo I,1,GCC129,Sistemas Distribuídos,6,5,False,none,none,no,no
+GMM104,Cálculo I,1,GCC222,"Ética, Computador e Sociedade",7,6,False,none,none,no,yes
+GAC108,Estruturas de Dados,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC117,Arquitetura de Computadores I,3,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,True,course_a_to_course_b,minimum,yes,no
+GAC108,Estruturas de Dados,2,GMM111,Cálculo Numérico,3,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC108,Teoria da Computação,4,2,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC116,Sistemas Operacionais,4,2,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC123,Arquitetura de Computadores II,4,2,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,True,course_a_to_course_b,minimum,yes,no
+GAC108,Estruturas de Dados,2,GCC188,Engenharia de Software,4,2,True,course_a_to_course_b,minimum,yes,no
+GAC108,Estruturas de Dados,2,GAC104,Computação Gráfica,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC125,Redes de Computadores,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC130,Compiladores,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GAC105,Programação Paralela e Concorrente,6,4,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC128,Inteligência Artificial,6,4,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC129,Sistemas Distribuídos,6,4,False,none,none,yes,no
+GAC108,Estruturas de Dados,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,yes,yes
+GCC260,Laboratório de Circuitos Digitais,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC117,Arquitetura de Computadores I,3,1,True,course_a_to_course_b,strong,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GMM111,Cálculo Numérico,3,1,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC108,Teoria da Computação,4,2,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC116,Sistemas Operacionais,4,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC123,Arquitetura de Computadores II,4,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GAC104,Computação Gráfica,5,3,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC125,Redes de Computadores,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC130,Compiladores,5,3,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GAC105,Programação Paralela e Concorrente,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC128,Inteligência Artificial,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC129,Sistemas Distribuídos,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC260,Laboratório de Circuitos Digitais,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,yes,yes
+GCC261,Introdução aos Circuitos Digitais,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC117,Arquitetura de Computadores I,3,1,True,course_a_to_course_b,strong,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GMM111,Cálculo Numérico,3,1,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC108,Teoria da Computação,4,2,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC116,Sistemas Operacionais,4,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC123,Arquitetura de Computadores II,4,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GAC104,Computação Gráfica,5,3,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC125,Redes de Computadores,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC130,Compiladores,5,3,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GAC105,Programação Paralela e Concorrente,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC128,Inteligência Artificial,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC129,Sistemas Distribuídos,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC261,Introdução aos Circuitos Digitais,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,yes,yes
+GES101,Estatística,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GES101,Estatística,2,GCC117,Arquitetura de Computadores I,3,1,False,none,none,no,no
+GES101,Estatística,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,no,no
+GES101,Estatística,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GES101,Estatística,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,no,no
+GES101,Estatística,2,GMM111,Cálculo Numérico,3,1,False,none,none,no,no
+GES101,Estatística,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,no,no
+GES101,Estatística,2,GCC108,Teoria da Computação,4,2,False,none,none,yes,no
+GES101,Estatística,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GES101,Estatística,2,GCC123,Arquitetura de Computadores II,4,2,False,none,none,no,no
+GES101,Estatística,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,False,none,none,no,no
+GES101,Estatística,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GES101,Estatística,2,GAC104,Computação Gráfica,5,3,False,none,none,no,no
+GES101,Estatística,2,GCC125,Redes de Computadores,5,3,False,none,none,no,no
+GES101,Estatística,2,GCC130,Compiladores,5,3,False,none,none,no,no
+GES101,Estatística,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GES101,Estatística,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,no,no
+GES101,Estatística,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,False,none,none,yes,no
+GES101,Estatística,2,GAC105,Programação Paralela e Concorrente,6,4,False,none,none,no,no
+GES101,Estatística,2,GCC128,Inteligência Artificial,6,4,False,none,none,yes,no
+GES101,Estatística,2,GCC129,Sistemas Distribuídos,6,4,False,none,none,no,no
+GES101,Estatística,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,no,yes
+GMM106,Cálculo II,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GMM106,Cálculo II,2,GCC117,Arquitetura de Computadores I,3,1,False,none,none,no,no
+GMM106,Cálculo II,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,no,no
+GMM106,Cálculo II,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GMM106,Cálculo II,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,no,no
+GMM106,Cálculo II,2,GMM111,Cálculo Numérico,3,1,True,course_a_to_course_b,strong,no,no
+GMM106,Cálculo II,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,no,no
+GMM106,Cálculo II,2,GCC108,Teoria da Computação,4,2,False,none,none,yes,no
+GMM106,Cálculo II,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GMM106,Cálculo II,2,GCC123,Arquitetura de Computadores II,4,2,False,none,none,no,no
+GMM106,Cálculo II,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,False,none,none,no,no
+GMM106,Cálculo II,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GMM106,Cálculo II,2,GAC104,Computação Gráfica,5,3,False,none,none,no,no
+GMM106,Cálculo II,2,GCC125,Redes de Computadores,5,3,False,none,none,no,no
+GMM106,Cálculo II,2,GCC130,Compiladores,5,3,False,none,none,no,no
+GMM106,Cálculo II,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GMM106,Cálculo II,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,no,no
+GMM106,Cálculo II,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,False,none,none,yes,no
+GMM106,Cálculo II,2,GAC105,Programação Paralela e Concorrente,6,4,False,none,none,no,no
+GMM106,Cálculo II,2,GCC128,Inteligência Artificial,6,4,False,none,none,yes,no
+GMM106,Cálculo II,2,GCC129,Sistemas Distribuídos,6,4,False,none,none,no,no
+GMM106,Cálculo II,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,no,yes
+GMM135,Matemática Discreta,2,GAC107,Paradigmas de Linguagens de Programação,3,1,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC117,Arquitetura de Computadores I,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC122,Linguagens Formais e Autômatos,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC218,Algoritmos em Grafos,3,1,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GMM111,Cálculo Numérico,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GAC106,Práticas de Programação Orientada a Objetos,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC108,Teoria da Computação,4,2,True,course_a_to_course_b,minimum,yes,no
+GMM135,Matemática Discreta,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC123,Arquitetura de Computadores II,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC175,Sistemas Gerenciadores de Banco de Dados,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GAC104,Computação Gráfica,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC125,Redes de Computadores,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC130,Compiladores,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC219,Interação Humano-Computador,5,3,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC220,Metodologia de Pesquisa,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC253,Complexidade e Projetos de Algoritmos,5,3,True,course_a_to_course_b,strong,yes,no
+GMM135,Matemática Discreta,2,GAC105,Programação Paralela e Concorrente,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC128,Inteligência Artificial,6,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM135,Matemática Discreta,2,GCC129,Sistemas Distribuídos,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC222,"Ética, Computador e Sociedade",7,5,False,none,none,no,yes
+GAC107,Paradigmas de Linguagens de Programação,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,True,course_a_to_course_b,strong,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC108,Teoria da Computação,4,1,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC116,Sistemas Operacionais,4,1,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC123,Arquitetura de Computadores II,4,1,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GAC104,Computação Gráfica,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC125,Redes de Computadores,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC130,Compiladores,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GAC105,Programação Paralela e Concorrente,6,3,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC128,Inteligência Artificial,6,3,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC129,Sistemas Distribuídos,6,3,False,none,none,yes,no
+GAC107,Paradigmas de Linguagens de Programação,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,yes,yes
+GCC117,Arquitetura de Computadores I,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,False,none,none,no,no
+GCC117,Arquitetura de Computadores I,3,GCC108,Teoria da Computação,4,1,False,none,none,yes,no
+GCC117,Arquitetura de Computadores I,3,GCC116,Sistemas Operacionais,4,1,True,course_a_to_course_b,minimum,no,no
+GCC117,Arquitetura de Computadores I,3,GCC123,Arquitetura de Computadores II,4,1,True,course_a_to_course_b,minimum,no,no
+GCC117,Arquitetura de Computadores I,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,False,none,none,no,no
+GCC117,Arquitetura de Computadores I,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC117,Arquitetura de Computadores I,3,GAC104,Computação Gráfica,5,2,False,none,none,no,no
+GCC117,Arquitetura de Computadores I,3,GCC125,Redes de Computadores,5,2,True,course_a_to_course_b,minimum,no,no
+GCC117,Arquitetura de Computadores I,3,GCC130,Compiladores,5,2,False,none,none,no,no
+GCC117,Arquitetura de Computadores I,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GCC117,Arquitetura de Computadores I,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,no,no
+GCC117,Arquitetura de Computadores I,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,True,course_a_to_course_b,minimum,yes,no
+GCC117,Arquitetura de Computadores I,3,GAC105,Programação Paralela e Concorrente,6,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GCC117,Arquitetura de Computadores I,3,GCC128,Inteligência Artificial,6,3,True,course_a_to_course_b,minimum,yes,no
+GCC117,Arquitetura de Computadores I,3,GCC129,Sistemas Distribuídos,6,3,True,course_a_to_course_b,minimum,no,no
+GCC117,Arquitetura de Computadores I,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,no,yes
+GCC122,Linguagens Formais e Autômatos,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC108,Teoria da Computação,4,1,True,course_a_to_course_b,minimum,yes,no
+GCC122,Linguagens Formais e Autômatos,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC123,Arquitetura de Computadores II,4,1,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC122,Linguagens Formais e Autômatos,3,GAC104,Computação Gráfica,5,2,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC125,Redes de Computadores,5,2,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC130,Compiladores,5,2,True,course_a_to_course_b,strong,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GCC122,Linguagens Formais e Autômatos,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,False,none,none,yes,no
+GCC122,Linguagens Formais e Autômatos,3,GAC105,Programação Paralela e Concorrente,6,3,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC128,Inteligência Artificial,6,3,False,none,none,yes,no
+GCC122,Linguagens Formais e Autômatos,3,GCC129,Sistemas Distribuídos,6,3,False,none,none,no,no
+GCC122,Linguagens Formais e Autômatos,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,no,yes
+GCC218,Algoritmos em Grafos,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC108,Teoria da Computação,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC116,Sistemas Operacionais,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC123,Arquitetura de Computadores II,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GAC104,Computação Gráfica,5,2,True,course_a_to_course_b,minimum,yes,no
+GCC218,Algoritmos em Grafos,3,GCC125,Redes de Computadores,5,2,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC130,Compiladores,5,2,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,True,course_a_to_course_b,strong,yes,no
+GCC218,Algoritmos em Grafos,3,GAC105,Programação Paralela e Concorrente,6,3,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC128,Inteligência Artificial,6,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GCC218,Algoritmos em Grafos,3,GCC129,Sistemas Distribuídos,6,3,False,none,none,yes,no
+GCC218,Algoritmos em Grafos,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,yes,yes
+GCC263,Introdução a Sistemas de Banco de Dados,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC108,Teoria da Computação,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC123,Arquitetura de Computadores II,4,1,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,True,course_a_to_course_b,minimum,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC188,Engenharia de Software,4,1,True,course_a_to_course_b,minimum,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GAC104,Computação Gráfica,5,2,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC125,Redes de Computadores,5,2,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC130,Compiladores,5,2,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GAC105,Programação Paralela e Concorrente,6,3,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC128,Inteligência Artificial,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC129,Sistemas Distribuídos,6,3,False,none,none,no,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,no,yes
+GMM111,Cálculo Numérico,3,GAC106,Práticas de Programação Orientada a Objetos,4,1,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC108,Teoria da Computação,4,1,False,none,none,yes,no
+GMM111,Cálculo Numérico,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC123,Arquitetura de Computadores II,4,1,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC175,Sistemas Gerenciadores de Banco de Dados,4,1,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GMM111,Cálculo Numérico,3,GAC104,Computação Gráfica,5,2,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC125,Redes de Computadores,5,2,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC130,Compiladores,5,2,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC219,Interação Humano-Computador,5,2,False,none,none,yes,no
+GMM111,Cálculo Numérico,3,GCC220,Metodologia de Pesquisa,5,2,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC253,Complexidade e Projetos de Algoritmos,5,2,False,none,none,yes,no
+GMM111,Cálculo Numérico,3,GAC105,Programação Paralela e Concorrente,6,3,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC128,Inteligência Artificial,6,3,False,none,none,yes,no
+GMM111,Cálculo Numérico,3,GCC129,Sistemas Distribuídos,6,3,False,none,none,no,no
+GMM111,Cálculo Numérico,3,GCC222,"Ética, Computador e Sociedade",7,4,False,none,none,no,yes
+GAC106,Práticas de Programação Orientada a Objetos,4,GAC104,Computação Gráfica,5,1,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC125,Redes de Computadores,5,1,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC130,Compiladores,5,1,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GAC105,Programação Paralela e Concorrente,6,2,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,no,no
+GAC106,Práticas de Programação Orientada a Objetos,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,no,yes
+GCC108,Teoria da Computação,4,GAC104,Computação Gráfica,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC125,Redes de Computadores,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC130,Compiladores,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GAC105,Programação Paralela e Concorrente,6,2,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,yes,no
+GCC108,Teoria da Computação,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,yes,yes
+GCC116,Sistemas Operacionais,4,GAC104,Computação Gráfica,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC125,Redes de Computadores,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC130,Compiladores,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GCC116,Sistemas Operacionais,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GCC116,Sistemas Operacionais,4,GAC105,Programação Paralela e Concorrente,6,2,True,course_a_to_course_b,strong,no,no
+GCC116,Sistemas Operacionais,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC116,Sistemas Operacionais,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,no,yes
+GCC123,Arquitetura de Computadores II,4,GAC104,Computação Gráfica,5,1,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC125,Redes de Computadores,5,1,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC130,Compiladores,5,1,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GCC123,Arquitetura de Computadores II,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GCC123,Arquitetura de Computadores II,4,GAC105,Programação Paralela e Concorrente,6,2,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC123,Arquitetura de Computadores II,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,no,no
+GCC123,Arquitetura de Computadores II,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,no,yes
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GAC104,Computação Gráfica,5,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC125,Redes de Computadores,5,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC130,Compiladores,5,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GAC105,Programação Paralela e Concorrente,6,2,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,no,yes
+GCC188,Engenharia de Software,4,GAC104,Computação Gráfica,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC125,Redes de Computadores,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC130,Compiladores,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC219,Interação Humano-Computador,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC220,Metodologia de Pesquisa,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC253,Complexidade e Projetos de Algoritmos,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GAC105,Programação Paralela e Concorrente,6,2,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC129,Sistemas Distribuídos,6,2,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC222,"Ética, Computador e Sociedade",7,3,False,none,none,yes,yes
+GAC104,Computação Gráfica,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,no,no
+GAC104,Computação Gráfica,5,GCC128,Inteligência Artificial,6,1,False,none,none,yes,no
+GAC104,Computação Gráfica,5,GCC129,Sistemas Distribuídos,6,1,False,none,none,no,no
+GAC104,Computação Gráfica,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,no,yes
+GCC125,Redes de Computadores,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,no,no
+GCC125,Redes de Computadores,5,GCC128,Inteligência Artificial,6,1,False,none,none,yes,no
+GCC125,Redes de Computadores,5,GCC129,Sistemas Distribuídos,6,1,True,course_a_to_course_b,minimum,no,no
+GCC125,Redes de Computadores,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,no,yes
+GCC130,Compiladores,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,no,no
+GCC130,Compiladores,5,GCC128,Inteligência Artificial,6,1,False,none,none,yes,no
+GCC130,Compiladores,5,GCC129,Sistemas Distribuídos,6,1,False,none,none,no,no
+GCC130,Compiladores,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,no,yes
+GCC219,Interação Humano-Computador,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,yes,no
+GCC219,Interação Humano-Computador,5,GCC128,Inteligência Artificial,6,1,False,none,none,yes,no
+GCC219,Interação Humano-Computador,5,GCC129,Sistemas Distribuídos,6,1,False,none,none,yes,no
+GCC219,Interação Humano-Computador,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,yes,yes
+GCC220,Metodologia de Pesquisa,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,no,no
+GCC220,Metodologia de Pesquisa,5,GCC128,Inteligência Artificial,6,1,False,none,none,yes,no
+GCC220,Metodologia de Pesquisa,5,GCC129,Sistemas Distribuídos,6,1,False,none,none,no,no
+GCC220,Metodologia de Pesquisa,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,no,yes
+GCC253,Complexidade e Projetos de Algoritmos,5,GAC105,Programação Paralela e Concorrente,6,1,False,none,none,yes,no
+GCC253,Complexidade e Projetos de Algoritmos,5,GCC128,Inteligência Artificial,6,1,True,course_a_to_course_b,minimum,yes,no
+GCC253,Complexidade e Projetos de Algoritmos,5,GCC129,Sistemas Distribuídos,6,1,False,none,none,yes,no
+GCC253,Complexidade e Projetos de Algoritmos,5,GCC222,"Ética, Computador e Sociedade",7,2,False,none,none,yes,yes
+GAC105,Programação Paralela e Concorrente,6,GCC222,"Ética, Computador e Sociedade",7,1,False,none,none,no,yes
+GCC128,Inteligência Artificial,6,GCC222,"Ética, Computador e Sociedade",7,1,False,none,none,yes,yes
+GCC129,Sistemas Distribuídos,6,GCC222,"Ética, Computador e Sociedade",7,1,False,none,none,no,yes

@@ -1,0 +1,104 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/nina/curriculum-graph-timetablingZIP/.pm-venv/lib/python3.12/site-packages/pulp/solverdir/cbc/linux/64/cbc /tmp/ab6d6770cad846eda89b2684e7b791f2-pulp.mps -sec 20.0 -threads 4 -timeMode elapsed -branch -printingOptions all -solution /tmp/ab6d6770cad846eda89b2684e7b791f2-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 16399 COLUMNS
+At line 107620 RHS
+At line 124015 BOUNDS
+At line 125956 ENDATA
+Problem MODEL has 16394 rows, 1940 columns and 86885 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 20
+threads was changed from 0 to 4
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 3.03333 - 0.04 seconds
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 50 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 49 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 21 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 20 strengthened rows, 0 substitutions
+Cgl0003I 0 fixed, 0 tightened bounds, 20 strengthened rows, 0 substitutions
+Cgl0004I processed model has 16383 rows, 1940 columns (1940 integer (1940 of which binary)) and 87147 elements
+Cbc0038I Initial state - 134 integers unsatisfied sum - 66
+Cbc0038I Pass   1: (0.62 seconds) suminf.   66.00000 (132) obj. 3.03333 iterations 977
+Cbc0038I Pass   2: (0.63 seconds) suminf.   64.00000 (128) obj. 3.03333 iterations 127
+Cbc0038I Pass   3: (0.64 seconds) suminf.   64.00000 (128) obj. 3.03333 iterations 63
+Cbc0038I Pass   4: (0.66 seconds) suminf.   63.00000 (143) obj. 3.03333 iterations 177
+Cbc0038I Pass   5: (0.68 seconds) suminf.   62.00000 (124) obj. 3.03333 iterations 163
+Cbc0038I Pass   6: (0.71 seconds) suminf.   59.00000 (118) obj. 3.03333 iterations 301
+Cbc0038I Pass   7: (0.73 seconds) suminf.   59.00000 (118) obj. 3.03333 iterations 143
+Cbc0038I Pass   8: (0.76 seconds) suminf.   58.50000 (145) obj. 3.03333 iterations 214
+Cbc0038I Pass   9: (0.80 seconds) suminf.   57.00000 (114) obj. 3.03333 iterations 286
+Cbc0038I Pass  10: (0.85 seconds) suminf.   56.66667 (140) obj. 3.03333 iterations 261
+Cbc0038I Pass  11: (0.89 seconds) suminf.   55.00000 (110) obj. 3.03333 iterations 268
+Cbc0038I Pass  12: (0.96 seconds) suminf.   54.00000 (110) obj. 3.03333 iterations 417
+Cbc0038I Pass  13: (0.98 seconds) suminf.   54.00000 (110) obj. 3.03333 iterations 177
+Cbc0038I Pass  14: (1.03 seconds) suminf.   54.00000 (110) obj. 3.03333 iterations 271
+Cbc0038I Pass  15: (1.15 seconds) suminf.   57.50000 (115) obj. 107.483 iterations 953
+Cbc0038I Pass  16: (1.22 seconds) suminf.   57.00000 (114) obj. 104.483 iterations 699
+Cbc0038I Pass  17: (1.25 seconds) suminf.   56.00000 (112) obj. 104.483 iterations 242
+Cbc0038I Pass  18: (1.26 seconds) suminf.   56.00000 (112) obj. 104.483 iterations 132
+Cbc0038I Pass  19: (1.28 seconds) suminf.   56.00000 (112) obj. 104.483 iterations 182
+Cbc0038I Pass  20: (1.40 seconds) suminf.   60.83333 (153) obj. 304.917 iterations 1080
+Cbc0038I Pass  21: (1.49 seconds) suminf.   50.33333 (111) obj. 308.917 iterations 889
+Cbc0038I Pass  22: (1.50 seconds) suminf.   45.00000 (90) obj. 308.917 iterations 95
+Cbc0038I Pass  23: (1.54 seconds) suminf.   44.00000 (88) obj. 308.917 iterations 326
+Cbc0038I Pass  24: (1.56 seconds) suminf.   44.00000 (88) obj. 308.917 iterations 167
+Cbc0038I Pass  25: (1.61 seconds) suminf.   44.00000 (88) obj. 308.917 iterations 378
+Cbc0038I Pass  26: (1.72 seconds) suminf.   56.20000 (136) obj. 384.433 iterations 875
+Cbc0038I Pass  27: (1.79 seconds) suminf.   44.00000 (88) obj. 385.333 iterations 766
+Cbc0038I Pass  28: (1.80 seconds) suminf.   44.00000 (88) obj. 385.333 iterations 12
+Cbc0038I Pass  29: (1.83 seconds) suminf.   44.00000 (88) obj. 385.333 iterations 297
+Cbc0038I Pass  30: (2.00 seconds) suminf.   63.00000 (134) obj. 482.267 iterations 1269
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 1078 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 16383 rows 1940 columns, reduced to 9442 rows 862 columns - too large
+Cbc0038I Mini branch and bound did not improve solution (2.03 seconds)
+Cbc0038I After 2.03 seconds - Feasibility pump exiting - took 1.46 seconds
+Cbc0031I 44 added rows had average density of 36.068182
+Cbc0013I At root node, 44 cuts changed objective from 3.0333333 to 3.0333333 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 1 row cuts average 4.0 elements, 0 column cuts (0 active)  in 0.092 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 372 row cuts average 521.8 elements, 0 column cuts (0 active)  in 0.178 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.010 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 4 row cuts average 3.0 elements, 0 column cuts (0 active)  in 0.002 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.031 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.003 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 161 row cuts average 175.6 elements, 0 column cuts (0 active)  in 0.097 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 1e+50 best solution, best possible 3.0333333 (4.87 seconds)
+Cbc0030I Thread 0 used 18 times,  waiting to start 0.058958054,  119 locks, 0.0061078072 locked, 2.3841858e-05 waiting for locks
+Cbc0030I Thread 1 used 17 times,  waiting to start 1.4582365,  111 locks, 0.0048856735 locked, 0.00035691261 waiting for locks
+Cbc0030I Thread 2 used 14 times,  waiting to start 2.16837,  90 locks, 0.0055437088 locked, 0.00021004677 waiting for locks
+Cbc0030I Thread 3 used 14 times,  waiting to start 2.447047,  91 locks, 0.0044271946 locked, 0.00028944016 waiting for locks
+Cbc0030I Main thread 14.788804 waiting for threads,  129 locks, 0.00014591217 locked, 0.0016615391 waiting for locks
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 1e+50 (best possible 3.0333333), took 40130 iterations and 60 nodes (20.37 seconds)
+Cbc0032I Strong branching done 1484 times (130311 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 15, 0 variables fixed on reduced cost
+Cuts at root node changed objective from 3.03333 to 3.03333
+Probing was tried 50 times and created 5 cuts of which 0 were active after adding rounds of cuts (0.460 seconds)
+Gomory was tried 92 times and created 2257 cuts of which 0 were active after adding rounds of cuts (2.115 seconds)
+Knapsack was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.050 seconds)
+Clique was tried 50 times and created 20 cuts of which 0 were active after adding rounds of cuts (0.012 seconds)
+MixedIntegerRounding2 was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.153 seconds)
+FlowCover was tried 50 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.016 seconds)
+TwoMirCuts was tried 50 times and created 805 cuts of which 0 were active after adding rounds of cuts (0.487 seconds)
+ZeroHalf was tried 5 times and created 0 cuts of which 0 were active after adding rounds of cuts (1.153 seconds)
+
+Result - Stopped on time limit
+
+No feasible solution found
+Lower bound:                    3.033
+Enumerated nodes:               60
+Total iterations:               40130
+Time (CPU seconds):             59.31
+Time (Wallclock seconds):       20.37
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       59.35   (Wallclock seconds):       19.70
+

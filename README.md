@@ -1,40 +1,92 @@
-# Timetable Optimization Considering Curriculum Criticality
+# Otimização de horários com criticidade curricular
 
-Project developed for the GCC118 - Mathematical Programming course, using the curriculum structure of the Computer Science program at UFLA.
+Projeto acadêmico da disciplina **GCC118 — Programação Matemática**, baseado na matriz curricular de Ciência da Computação da UFLA. Os scripts extraem disciplinas e relações de pré-requisitos, calculam a criticidade estrutural e constroem duas formulações em PuLP para comparar horários e solvers.
 
-In this stage, data from the required courses are extracted from the curriculum document, organized into CSV files, and used to build and analyze the prerequisite graph.
+## Organização
 
-## Main files
+| Caminho | Conteúdo |
+|---|---|
+| [`data/`](data/) | PDF da matriz, scripts de preparação e CSVs curriculares gerados. |
+| [`modeling/formulation_1/`](modeling/formulation_1/) | **Formulação 1 — Modelo por pares de conflitos**: código e documentação matemática. |
+| [`modeling/formulation_2/`](modeling/formulation_2/) | **Formulação 2 — Modelo agregado com fortalecimento**: código e documentação matemática. |
+| [`modeling/decisions.md`](modeling/decisions.md) | Histórico das decisões metodológicas. |
+| [`experiments/`](experiments/) | Execuções, métricas e espaço para análise comparativa. Consulte o [guia dos experimentos](experiments/README.md) para localizar registros históricos. |
+| [`docs/`](docs/) | Enunciado, proposta, entregas anteriores e espaço para o relatório experimental. |
+| [`articles/`](articles/) | Artigos de apoio. |
+| [`tests/`](tests/) | Testes das formulações e dos formatos de saída. |
 
-- `extract_curriculum.py`: extracts and organizes the curriculum data.
-- `create_graph.py`: loads the data and builds the prerequisite graph.
-- `stats.py`: computes dataset statistics and the structural criticality of the courses.
-- `plots.py`: generates the plots used in the analysis.
-- `validate_data.py`: checks the consistency of the extracted data.
+## Ambiente e dados
 
-## How to run
-
-Create and activate a virtual environment:
+Ative um ambiente virtual Python existente, se houver, ou crie um local (a pasta `.venv/` é ignorada pelo Git):
 
 ```bash
-python3 -m venv .pm-venv
-source .pm-venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Install the dependencies:
+Para usar Gurobi, instale também `gurobipy==13.0.3` no ambiente e configure uma licença válida fora do repositório:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install gurobipy==13.0.3
 ```
 
-Run the scripts in the following order:
+Os CSVs necessários às formulações já estão em `data/output_files/`. Para **refazer** a preparação a partir da matriz curricular, execute os scripts abaixo **dentro de `data/`**, pois eles usam caminhos relativos a essa pasta:
 
 ```bash
+cd data
 python extract_curriculum.py
 python create_graph.py
 python stats.py
 python plots.py
 python validate_data.py
+cd ..
 ```
 
-The generated CSV files, statistics, and figures are saved in the project directory.
+Os scripts de validação e compatibilidade curricular também estão em `data/`. As formulações leem `data/output_files/courses.csv` e `data/output_files/stats/criticality_courses.csv`; TCC I e II são excluídos dos encontros regulares. A criticidade é calculada a partir do grafo de pré-requisitos, sem recalcular esse grafo durante a otimização.
+
+## Formulações
+
+| | Formulação 1 — Modelo por pares de conflitos | Formulação 2 — Modelo agregado com fortalecimento |
+|---|---|---|
+| Código | [`optimization.py`](modeling/formulation_1/optimization.py) | [`optimization.py`](modeling/formulation_2/optimization.py) |
+| Modelo matemático | [`model.md`](modeling/formulation_1/model.md) | [`model.md`](modeling/formulation_2/model.md) |
+| Grade de referência | Escolhe uma turma por disciplina com variáveis `y` e impõe compatibilidade entre pares. | Fixa a turma 1 como representante por simetria e usa restrições agregadas por período. |
+| Conflitos entre períodos | Usa `q` para escolher uma combinação de turmas para cada par. | Dispensa `q` quando ambas as disciplinas têm turma única e acrescenta cortes de capacidade válidos. |
+
+As duas formulações mantêm o mesmo objetivo: penalizar conflitos inevitáveis entre disciplinas de períodos diferentes, com pesos pela criticidade estrutural e pela distância entre períodos. Seus **valores ótimos** podem ser comparados na mesma instância. Soluções interrompidas pelo tempo são incumbentes; objetivo menor, por si só, não comprova superioridade nem otimalidade.
+
+## Executar os modelos
+
+A partir da raiz do repositório, com o ambiente ativado:
+
+```bash
+python -m unittest discover -s tests -v
+
+python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --solver cbc
+python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --solver gurobi
+
+python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --solver cbc
+python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 300 --solver gurobi
+```
+
+Para testar a Formulação 2 com CBC nos sete períodos, troque `--solver gurobi` por `--solver cbc`. O argumento `--periodos` aceita qualquer seleção de períodos de 1 a 8; por padrão, inclui todos. `--tempo` limita o tempo do solver em segundos e vale 300 quando omitido. `--saida` altera a pasta de experimentos de cada formulação. A Formulação 2 também aceita `--threads`; por padrão, usa até quatro threads, conforme as CPUs disponíveis. O Gurobi requer licença ativa.
+
+Por padrão há uma turma por disciplina. Para configurar outras quantidades, use `--turmas caminho/para/turmas.csv` em qualquer formulação. O CSV deve conter:
+
+```csv
+codigo_disciplina,quantidade_turmas
+GAC124,2
+GCC241,3
+```
+
+Durante a resolução, a barra do terminal mostra **tempo consumido em relação ao limite**, não progresso de otimização. Se o solver atingir o limite, o programa registra o melhor incumbente viável, quando existir, sem classificá-lo como ótimo comprovado.
+
+## Saídas e documentação
+
+- Formulação 1: [`experiments/formulation_1/metrics.csv`](experiments/formulation_1/metrics.csv) e subpastas em `experiments/formulation_1/runs/`. Cada execução salva `instancia.lp`, log e `horarios.csv` quando há solução viável.
+- Formulação 2: [`experiments/formulation_2/metrics.csv`](experiments/formulation_2/metrics.csv) e subpastas em `experiments/formulation_2/runs/`. Cada execução salva log, métricas próprias, `horarios.csv` e `conflitos.csv` quando há solução viável.
+- O [guia dos experimentos](experiments/README_experiments.md) documenta o hardware dos registros históricos e explica como localizar seus logs.
+- Documentos de entrega e relatório futuro: [`docs/README.md`](docs/README.md). O relatório experimental atual **ainda não foi produzido**.
+
+O gap relativo é calculado a partir do objetivo viável e do melhor limite conhecido. Quando uma solução tem `z=1`, ela recebe a penalização registrada no objetivo; em uma execução interrompida, esse indicador pode ainda exceder os conflitos efetivos dos horários exportados. As hipóteses e limitações matemáticas estão nos dois arquivos `model.md`.
