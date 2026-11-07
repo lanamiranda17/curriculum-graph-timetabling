@@ -75,7 +75,8 @@ class TesteGurobi(unittest.TestCase):
             self.assertEqual(linha['solver'], 'gurobi')
             self.assertEqual(linha['status'], 'otimo_comprovado')
             self.assertEqual(linha['gap_percentual'], '0.0')
-            arquivos = {p.name for p in Path(linha['pasta_execucao']).iterdir()}
+            self.assertTrue(linha['hardware_usado'])
+            arquivos = {p.name for p in (Path(pasta) / linha['log']).parent.iterdir()}
             self.assertEqual(arquivos, {'instancia.lp', 'gurobi.log', 'horarios.csv'})
 
 
@@ -83,14 +84,14 @@ class TesteMetricasSolver(unittest.TestCase):
     def test_metricas_anteriores_sao_identificadas_como_cbc(self):
         with tempfile.TemporaryDirectory() as pasta:
             arquivo = Path(pasta) / 'metricas.csv'
-            arquivo.write_text('status,objetivo,melhor_limite,gap,pasta_execucao\n'
-                               'otimo_comprovado,0,0,0,antiga\n')
-            atualizar_csv_metricas(arquivo, ['status', 'objetivo', 'melhor_limite', 'gap_percentual', 'pasta_execucao', 'solver'])
+            arquivo.write_text('status,objetivo,melhor_limite,gap\n'
+                               'otimo_comprovado,0,0,0\n')
+            atualizar_csv_metricas(arquivo, ['status', 'objetivo', 'melhor_limite', 'gap_percentual', 'hardware_usado', 'solver'])
             with arquivo.open(newline='') as f:
                 linha = next(csv.DictReader(f))
             self.assertEqual(linha['solver'], 'cbc')
             self.assertEqual(linha['gap_percentual'], '0.0')
-            self.assertEqual(linha['pasta_execucao'], 'antiga')
+            self.assertEqual(linha['hardware_usado'], 'não identificado')
 
 
 if __name__ == '__main__':

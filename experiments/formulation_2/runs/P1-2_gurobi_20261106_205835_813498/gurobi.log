@@ -1,0 +1,35 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov  6 20:58:36 2026
+
+Set parameter LogFile to value "/home/nina/curriculum-graph-timetabling/experiments/formulation_2/runs/P1-2_gurobi_20261106_205835_813498/gurobi.log"
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 24.04.4 LTS")
+
+CPU model: 13th Gen Intel(R) Core(TM) i7-13620H, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  120
+LogToConsole  0
+Threads  16
+
+Academic license 2882263 - for non-commercial use only - registered to la___@gmail.com
+Optimize a model with 1186 rows, 525 columns and 7010 nonzeros (Min)
+Model fingerprint: 0xf9eb9741
+Model has 30 linear objective coefficients
+Variable types: 0 continuous, 525 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [1e+00, 2e+01]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 3e+00]
+
+Loaded user MIP start with objective 0
+
+
+Explored 0 nodes (0 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%

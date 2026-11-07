@@ -27,6 +27,7 @@ if str(RAIZ) not in sys.path:
 from modeling.formulation_1.optimization import (DIAS, HORAS, acompanhar_solver,
                                                    carregar_disciplinas, interpretar_gurobi,
                                                    interpretar_log)
+from modeling.hardware import identificar_hardware
 
 
 def cliques_horarios(horas):
@@ -335,7 +336,8 @@ def main():
                     restricoes_capacidade=contagens['capacidade'], status=status,
                     objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
                     conflitos_efetivos=efetivos, conflitos_penalizados=penalizados,
-                    nos=nos, pasta_execucao=str(pasta), log=str(log))
+                    nos=nos, hardware_usado=identificar_hardware(),
+                    log=str(log.relative_to(args.saida)))
     with (pasta / 'metricas.csv').open('w', encoding='utf-8', newline='') as f:
         escritor = csv.DictWriter(f, fieldnames=metricas)
         escritor.writeheader()

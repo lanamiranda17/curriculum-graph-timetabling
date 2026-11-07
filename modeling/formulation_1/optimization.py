@@ -17,6 +17,10 @@ from pulp import (GUROBI, LpBinary, LpMinimize, LpProblem, LpSolutionIntegerFeas
                   LpSolutionOptimal, LpVariable, PULP_CBC_CMD, lpSum, value)
 
 RAIZ = Path(__file__).resolve().parents[2]
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+from modeling.hardware import identificar_hardware
+
 DIAS = range(5)
 HORAS = (7, 8, 9, 10, 13, 14, 15, 16, 17)
 
@@ -245,9 +249,9 @@ def atualizar_csv_metricas(arquivo, colunas_esperadas):
         formatos = [colunas_esperadas]
         if colunas_esperadas[-1] == 'solver':
             formatos.append(colunas_esperadas[:-1])
-            if len(colunas_esperadas) > 1 and colunas_esperadas[-2] == 'pasta_execucao':
+            if len(colunas_esperadas) > 1 and colunas_esperadas[-2] == 'hardware_usado':
                 formatos.append(colunas_esperadas[:-2])
-        elif colunas_esperadas[-1] == 'pasta_execucao':
+        elif colunas_esperadas[-1] == 'hardware_usado':
             formatos.append(colunas_esperadas[:-1])
         if colunas_atuais not in formatos:
             raise ValueError('Cabeçalho de métricas incompatível com o formato esperado.')
@@ -256,6 +260,8 @@ def atualizar_csv_metricas(arquivo, colunas_esperadas):
     for linha in linhas:
         if 'solver' in colunas_esperadas and 'solver' not in linha:
             linha['solver'] = 'cbc'
+        if 'hardware_usado' in colunas_esperadas and 'hardware_usado' not in linha:
+            linha['hardware_usado'] = 'não identificado'
         if 'gap' in linha:
             gap_antigo = linha.pop('gap')
             if linha.get('status') == 'otimo_comprovado':
@@ -370,7 +376,7 @@ def main():
                     disciplinas=len(disciplinas), **{f'variaveis_{n}': len(v) for n, v in zip(('a', 'y', 'q', 'z'), variaveis)},
                     variaveis_total=sum(map(len, variaveis)), **{f'restricoes_{k}': v for k, v in restricoes.items()},
                     restricoes_total=sum(restricoes.values()), status=status, objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
-                    log=str(log.relative_to(args.saida)), pasta_execucao=str(pasta), solver=args.solver)
+                    log=str(log.relative_to(args.saida)), hardware_usado=identificar_hardware(), solver=args.solver)
     arquivo = args.saida / 'metrics.csv'
     atualizar_csv_metricas(arquivo, list(metricas))
     with arquivo.open('a', encoding='utf-8', newline='') as f:
