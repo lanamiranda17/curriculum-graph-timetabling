@@ -1,0 +1,9 @@
+formulacao,periodos,numero_periodos,disciplinas,variaveis_a,variaveis_total,restricoes_total
+Formulação 1 — Modelo por pares de conflitos,1 2,2,11,495,566,6432
+Formulação 1 — Modelo por pares de conflitos,1 2 3,3,17,765,974,15855
+Formulação 1 — Modelo por pares de conflitos,1 2 3,3,17,765,974,4975
+Formulação 1 — Modelo por pares de conflitos,1 2 3 4,4,23,1035,1454,29454
+Formulação 2 — Modelo agregado com fortalecimento,1 2,2,11,495,525,1186
+Formulação 2 — Modelo agregado com fortalecimento,1 2 3,3,17,765,861,3568
+Formulação 2 — Modelo agregado com fortalecimento,1 2 3 4 5,5,29,1305,1641,12119
+Formulação 2 — Modelo agregado com fortalecimento,1 2 3 4 5 6 7,7,33,1485,1940,16394

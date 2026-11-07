@@ -86,7 +86,7 @@ Durante a resolução, a barra do terminal mostra **tempo consumido em relação
 
 - Formulação 1: [`experiments/formulation_1/metrics.csv`](experiments/formulation_1/metrics.csv) e subpastas em `experiments/formulation_1/runs/`. Cada execução salva `instancia.lp`, log e `horarios.csv` quando há solução viável.
 - Formulação 2: [`experiments/formulation_2/metrics.csv`](experiments/formulation_2/metrics.csv) e subpastas em `experiments/formulation_2/runs/`. Cada execução salva log, métricas próprias, `horarios.csv` e `conflitos.csv` quando há solução viável.
-- O [guia dos experimentos](experiments/README.md) documenta o hardware dos registros históricos e explica como localizar seus logs.
+- O [guia dos experimentos](experiments/README_experiments.md) documenta o hardware dos registros históricos e explica como localizar seus logs.
 - Documentos de entrega e relatório futuro: [`docs/README.md`](docs/README.md). O relatório experimental atual **ainda não foi produzido**.
 
 O gap relativo é calculado a partir do objetivo viável e do melhor limite conhecido. Quando uma solução tem `z=1`, ela recebe a penalização registrada no objetivo; em uma execução interrompida, esse indicador pode ainda exceder os conflitos efetivos dos horários exportados. As hipóteses e limitações matemáticas estão nos dois arquivos `model.md`.

@@ -1,4 +1,4 @@
-"""Descrição genérica do processador para metadados de experimentos."""
+"""Descrição genérica do processador para metadados de experimentos (metrics.csv)."""
 
 import os
 from pathlib import Path
