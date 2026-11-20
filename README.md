@@ -9,6 +9,7 @@ Projeto acadêmico da disciplina **GCC118 — Programação Matemática**, basea
 | [`data/`](data/) | PDF da matriz, scripts de preparação e CSVs curriculares gerados. |
 | [`modeling/formulation_1/`](modeling/formulation_1/) | **Formulação 1 — Modelo por pares de conflitos**: código e documentação matemática. |
 | [`modeling/formulation_2/`](modeling/formulation_2/) | **Formulação 2 — Modelo agregado com fortalecimento**: código e documentação matemática. |
+| [`heuristics/`](heuristics/) | Ordenação dinâmica de disciplinas para as heurísticas construtivas. |
 | [`modeling/decisions.md`](modeling/decisions.md) | Histórico das decisões metodológicas. |
 | [`experiments/`](experiments/) | Execuções, métricas e espaço para análise comparativa. Consulte o [guia dos experimentos](experiments/README.md) para localizar registros históricos. |
 | [`docs/`](docs/) | Enunciado, proposta, entregas anteriores e espaço para o relatório experimental. |
@@ -69,6 +70,8 @@ python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --sol
 python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --solver cbc
 python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 300 --solver gurobi
 ```
+
+Para inspecionar a ordenação dinâmica sem resolver o modelo, execute `python -m heuristics.show_order --periodos 1 2 3`. O comando lê os mesmos CSVs preparados para as formulações e exibe o grau ponderado no momento em que cada disciplina é escolhida. Sem `--periodos`, usa todos os períodos. O módulo `heuristics.constructive_order` também permite consultar, avançar e copiar o estado da ordenação durante uma construção futura.
 
 Para testar a Formulação 2 com CBC nos sete períodos, troque `--solver gurobi` por `--solver cbc`. O argumento `--periodos` aceita qualquer seleção de períodos de 1 a 8; por padrão, inclui todos. `--tempo` limita o tempo do solver em segundos e vale 300 quando omitido. `--saida` altera a pasta de experimentos de cada formulação. A Formulação 2 também aceita `--threads`; por padrão, usa até quatro threads, conforme as CPUs disponíveis. O Gurobi requer licença ativa.
 
