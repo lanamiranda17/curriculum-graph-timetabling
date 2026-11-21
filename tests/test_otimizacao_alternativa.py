@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pulp import PULP_CBC_CMD, value
 from modeling.formulation_2.optimization import (capacidade_sem_conflitos,
-                                                  consolidar_metricas, construir_modelo,
+                                                  construir_modelo, registrar_metricas,
                                                   inicializar_solucao, validar_e_exportar)
 from modeling.formulation_1.optimization import (carregar_disciplinas,
                                                   construir_modelo as construir_original)
@@ -21,21 +21,20 @@ class TesteAlternativa(unittest.TestCase):
     def test_metricas_consolidadas_incluem_historico_sem_duplicatas(self):
         with tempfile.TemporaryDirectory() as temp:
             raiz = Path(temp)
-            (raiz / 'runs').mkdir()
-            for nome, conteudo in (
-                ('execucao_1', 'periodos,objetivo\n1 2,0\n'),
-                ('execucao_2', 'periodos,objetivo,warm_start\n1 2 3,21,True\n'),
-            ):
-                pasta = raiz / 'runs' / nome
-                pasta.mkdir()
-                (pasta / 'metricas.csv').write_text(conteudo, encoding='utf-8')
-            self.assertEqual(consolidar_metricas(raiz, ['periodos', 'objetivo', 'warm_start']), 2)
-            self.assertEqual(consolidar_metricas(raiz, ['periodos', 'objetivo', 'warm_start']), 2)
+            primeira = {'periodos': '1 2', 'objetivo': 0, 'log': 'runs/execucao_1/cbc.log'}
+            segunda = {'periodos': '1 2 3', 'objetivo': 21, 'warm_start': True,
+                       'log': 'runs/execucao_2/cbc.log'}
+            self.assertTrue(registrar_metricas(raiz, primeira))
+            self.assertFalse(registrar_metricas(raiz, primeira))
+            self.assertTrue(registrar_metricas(raiz, segunda))
             with (raiz / 'metrics.csv').open(newline='') as f:
                 linhas = list(csv.DictReader(f))
             self.assertEqual(len(linhas), 2)
             self.assertEqual([r['objetivo'] for r in linhas], ['0', '21'])
             self.assertEqual([r['warm_start'] for r in linhas], ['', 'True'])
+            with self.assertRaisesRegex(ValueError, 'divergentes'):
+                registrar_metricas(raiz, {**primeira, 'objetivo': 2})
+            self.assertEqual(list(raiz.glob('runs/*/metricas.csv')), [])
 
     def test_conflito_e_exportacao(self):
         ds = {'A': disciplina(1), 'B': disciplina(2)}

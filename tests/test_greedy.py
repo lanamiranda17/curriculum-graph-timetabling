@@ -80,14 +80,15 @@ class TesteGulosa(unittest.TestCase):
         conflitos = validar_grade(resultado, dados, dias=(0,), horas=(7, 9))
         self.assertEqual(set(resultado['agenda']), {('A', 1), ('A', 2), ('B', 1)})
         with tempfile.TemporaryDirectory() as pasta:
-            exportar_resultado(Path(pasta), resultado, dados, conflitos)
-            exportar_metricas(Path(pasta), resultado, dados, conflitos, 0.5,
+            execucao = Path(pasta) / 'heuristic_h1/runs/P1-2_h1_teste'
+            exportar_resultado(execucao, resultado, dados, conflitos)
+            exportar_metricas(execucao, resultado, dados, conflitos, 0.5,
                               'valida')
-            with (Path(pasta) / 'horarios.csv').open(newline='') as arquivo:
+            with (execucao / 'horarios.csv').open(newline='') as arquivo:
                 horarios = list(csv.DictReader(arquivo))
-            with (Path(pasta) / 'conflitos.csv').open(newline='') as arquivo:
+            with (execucao / 'conflitos.csv').open(newline='') as arquivo:
                 pares = list(csv.DictReader(arquivo))
-            with (Path(pasta) / 'metricas.csv').open(newline='') as arquivo:
+            with (execucao.parent.parent / 'metrics.csv').open(newline='') as arquivo:
                 metricas = list(csv.DictReader(arquivo))
         self.assertEqual(len(horarios), 3)
         self.assertEqual(len(pares), 1)
