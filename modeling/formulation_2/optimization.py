@@ -238,30 +238,42 @@ def validar_e_exportar(pasta, disciplinas, variaveis, objetivo):
     return efetivos, penalizados
 
 
-def consolidar_metricas(saida, colunas):
-    """Reúne as métricas de todas as execuções sem duplicar linhas."""
+def registrar_metricas(saida, metricas):
+    """Acrescenta uma execução ao histórico consolidado sem duplicá-la."""
     saida = Path(saida)
-    colunas = list(colunas)
+    caminho = saida / 'metrics.csv'
+    colunas = list(metricas)
     linhas = []
-    for arquivo in sorted((saida / 'runs').glob('*/metricas.csv')):
-        with arquivo.open(encoding='utf-8-sig', newline='') as f:
+    if caminho.exists():
+        with caminho.open(encoding='utf-8-sig', newline='') as f:
             leitor = csv.DictReader(f)
             if not leitor.fieldnames:
-                raise ValueError(f'Cabeçalho ausente em {arquivo}.')
-            colunas.extend(c for c in leitor.fieldnames if c not in colunas)
-            linhas.extend(leitor)
+                raise ValueError(f'Cabeçalho ausente em {caminho}.')
+            colunas = list(leitor.fieldnames) + [c for c in colunas if c not in leitor.fieldnames]
+            linhas = list(leitor)
+        if any(None in linha for linha in linhas):
+            raise ValueError(f'Linha inválida em {caminho}.')
+    registro = {coluna: '' if valor is None else str(valor)
+                for coluna, valor in metricas.items()}
+    for linha in linhas:
+        if linha.get('log') == registro['log']:
+            if any(linha.get(coluna, '') != registro.get(coluna, '') for coluna in colunas):
+                raise ValueError(f'Métricas divergentes para {registro["log"]}.')
+            return False
+    saida.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', newline='',
                                      dir=saida, delete=False) as temporario:
         try:
             escritor = csv.DictWriter(temporario, fieldnames=colunas)
             escritor.writeheader()
             escritor.writerows(linhas)
+            escritor.writerow(registro)
             nome_temporario = temporario.name
         except BaseException:
             os.unlink(temporario.name)
             raise
-    os.replace(nome_temporario, saida / 'metrics.csv')
-    return len(linhas)
+    os.replace(nome_temporario, caminho)
+    return True
 
 
 def main():
@@ -338,11 +350,7 @@ def main():
                     conflitos_efetivos=efetivos, conflitos_penalizados=penalizados,
                     nos=nos, hardware_usado=identificar_hardware(),
                     log=str(log.relative_to(args.saida)))
-    with (pasta / 'metricas.csv').open('w', encoding='utf-8', newline='') as f:
-        escritor = csv.DictWriter(f, fieldnames=metricas)
-        escritor.writeheader()
-        escritor.writerow(metricas)
-    consolidar_metricas(args.saida, metricas)
+    registrar_metricas(args.saida, metricas)
     print(f'{status}; objetivo={objetivo}; limite={limite}; gap={gap}; '
           f'variaveis={metricas["variaveis_total"]}; restricoes={metricas["restricoes_total"]}; '
           f'construcao={construcao:.2f}s; resolucao={resolucao:.2f}s; '
