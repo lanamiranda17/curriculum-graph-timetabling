@@ -13,6 +13,7 @@ from pathlib import Path
 import time
 
 from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from experiments.heuristic_metrics import registrar_metrica
 from heuristics.constructive_order import OrdenacaoDinamica
 
 
@@ -35,16 +36,17 @@ def gerar_horarios_semanais(quantidade, dias=DIAS, horas=HORAS):
     if quantidade < 1 or quantidade > len(dias) or not horas:
         return []
     horarios = []
-    # combinations escolhe os dias sem repeti-los; product atribui um início a cada dia.
+    # combinations escolhe os dias sem repeti-los; product atribui um início a cada dia (podendo repetir).
     for dias_escolhidos in combinations(dias, quantidade):
-        for horas_escolhidas in product(horas, repeat=quantidade):
-            encontros = tuple(zip(dias_escolhidos, horas_escolhidas))
+        for horas_escolhidas in product(horas, repeat=quantidade):      # Exemplo: dias_escolhidos = (0, 2) e horas_escolhidas = (7, 8).
+            encontros = tuple(zip(dias_escolhidos, horas_escolhidas))   # zip associa cada dia à sua hora: ((0, 7), (2, 8)).
+                                                                        # tupla de encontros: segunda às 7h e quarta às 8h.
             horarios.append(encontros)
     return horarios
 
 
 def horarios_viaveis_referencia(horarios, periodo, agenda, disciplinas):
-    """Filtra choques da turma 1 com a grade já fixada do mesmo período."""
+    """Filtra choques da turma 1 com a grade já fixada do mesmo período - RESTRIÇÃO OBRIGATÓRIA"""
     viaveis = []
     for encontros in horarios:
         conflito = False
@@ -59,7 +61,7 @@ def horarios_viaveis_referencia(horarios, periodo, agenda, disciplinas):
 
 
 def combinacao_compativel(i, j, agenda, disciplinas):
-    """Encontra uma combinação de turmas sem choque; retorna None se não houver."""
+    """Encontra uma combinação de turmas sem choque; retorna None se não houver - CONFLITOS A MINIMIZAR NO OBJETIVO"""
     for turma_i in range(1, disciplinas[i]['turmas'] + 1):
         for turma_j in range(1, disciplinas[j]['turmas'] + 1):
             if not colidem(agenda[i, turma_i], agenda[j, turma_j]):
@@ -70,15 +72,16 @@ def combinacao_compativel(i, j, agenda, disciplinas):
 def custo_incremental(codigo, alternativa, agenda, disciplinas, pesos):
     """Soma o peso dos pares cuja totalidade das combinações de turmas colide."""
     parcial = agenda.copy()
-    for turma, encontros in enumerate(alternativa, 1):
+    for turma, encontros in enumerate(alternativa, 1): #enumerate() percorre uma sequência fornecendo a posição do elemento e o próprio elemento
         parcial[codigo, turma] = encontros
-    # Fraction conserva os mesmos pesos racionais da ordenação sem arredondar.
     custo = Fraction(0)
-    for anterior in disciplinas:
-        if (anterior, 1) not in agenda:
-            continue
+    for anterior in disciplinas:            #disciplinas é um dic cujas chaves são os códigos das disciplinas
+        
+        if (anterior, 1) not in agenda:     # (anterior,1) = chave formada pelo cód da disciplina e pelo número da turma 1
+            continue                        # Se a turma 1 dessa disciplina não está na agenda, significa que essa disciplina ainda não foi agendada (já que todas as turmas de uma disciplina são agendadas juntas).
         peso = pesos.peso(codigo, anterior)
-        if peso and combinacao_compativel(codigo, anterior, parcial, disciplinas) is None:
+
+        if peso and combinacao_compativel(codigo, anterior, parcial, disciplinas) is None:  # peso = 0 quando as disciplinas são do mesmo período -> nao precisa comparar
             custo += peso
     return custo
 
@@ -86,42 +89,51 @@ def custo_incremental(codigo, alternativa, agenda, disciplinas, pesos):
 def construir_grade(disciplinas, dias=DIAS, horas=HORAS):
     """Agenda cada disciplina na ordem dinâmica, escolhendo o menor custo imediato."""
     ordenacao = OrdenacaoDinamica(disciplinas)
-    ordem = []
+    ordem = []                  # tuplas (codigo, grau)
     while ordenacao.pendentes:
         ordem.append(ordenacao.proxima())
-    agenda = {}
-    objetivo = Fraction(0)
+        
+    agenda = {}                 # chave é a tupla (codigo, turma) / valor é a tupla dos encontros semanais (dia, horario_inicio), ...
+    objetivo = Fraction(0)      # Inicializa o valor da função objetivo em zero
+    
     for codigo, _ in ordem:
-        dados = disciplinas[codigo]
-        encontros = dados['creditos'] // 2
+        dados = disciplinas[codigo]            # Exemplo: dados = {"periodo": 1, "creditos": 6, "turmas": 1, "criticidade": 16}
+                                
+        encontros = dados['creditos'] // 2     # div inteira
         horarios = gerar_horarios_semanais(encontros, dias, horas)
-        referencias = horarios_viaveis_referencia(
-            horarios, dados['periodo'], agenda, disciplinas)
-        if not referencias:
+        referencias = horarios_viaveis_referencia(horarios, dados['periodo'], agenda, disciplinas)
+        
+        if not referencias: # Nenhuma alternativa viavel
             return {'agenda': agenda, 'ordem': ordem, 'pesos': ordenacao,
                     'objetivo': objetivo,
-                    'nao_alocada': codigo}
+                    'nao_alocada': codigo} # Execucao termina sem conseguir criar grade viável
+            
         melhor = None
         melhor_custo = None
-        # A turma 1 usa a grade de referência; outras turmas não têm essa restrição.
-        for referencia in referencias:
-            for outras in product(horarios, repeat=dados['turmas'] - 1):
+                                                                            # A turma 1 usa a grade de referência; outras turmas não têm essa restrição.
+        for referencia in referencias:                                      # Escolhe um possível horario para a turma 1
+            for outras in product(horarios, repeat=dados['turmas'] - 1):    # Definir horários para as outras turmas sem ser a 1 (referencia)
                 alternativa = (referencia,) + outras
-                custo = custo_incremental(codigo, alternativa, agenda,
-                                          disciplinas, ordenacao)
+                
+                custo = custo_incremental(codigo, alternativa, agenda, disciplinas, ordenacao)
+                
                 if melhor_custo is None or custo < melhor_custo:
                     melhor = alternativa
                     melhor_custo = custo
-                if custo == 0:
-                    break  # Zero é o menor custo possível; a primeira opção vence empates.
-            if melhor_custo == 0:
-                break
+                    
+                if custo == 0:      # Para de testar combinações de horarios das outras turmas, fixada a turma 1
+                    break           # Zero é o menor custo possível; a primeira opção vence empates.
+            if melhor_custo == 0:   # Para de testar horarios pra turma 1
+                break               # Sempre que entra num break, entra no outro
+            
         if melhor is None or melhor_custo is None:
             return {'agenda': agenda, 'ordem': ordem, 'pesos': ordenacao,
                     'objetivo': objetivo, 'nao_alocada': codigo}
+            
         for turma, agendamento in enumerate(melhor, 1):
             agenda[codigo, turma] = agendamento
         objetivo += melhor_custo
+        
     return {'agenda': agenda, 'ordem': ordem, 'pesos': ordenacao,
             'objetivo': objetivo,
             'nao_alocada': None}
@@ -194,18 +206,17 @@ def exportar_resultado(pasta, resultado, disciplinas, conflitos):
 
 
 def exportar_metricas(pasta, resultado, disciplinas, conflitos, duracao, status):
-    """Registra o resumo da execução, inclusive quando a construção falha."""
+    """Acrescenta o resumo da execução ao histórico consolidado da H1."""
     pasta.mkdir(parents=True, exist_ok=True)
     agendadas = len({codigo for codigo, _ in resultado['agenda']})
-    with (pasta / 'metricas.csv').open('w', encoding='utf-8', newline='') as arquivo:
-        escritor = csv.writer(arquivo)
-        escritor.writerow(['status_validacao', 'disciplinas_agendadas',
-                           'disciplinas_nao_agendadas', 'disciplina_nao_alocada',
-                           'objetivo', 'pares_penalizados', 'tempo_segundos'])
-        escritor.writerow([status, agendadas, len(disciplinas) - agendadas,
-                           resultado['nao_alocada'] or '',
-                           float(resultado['objetivo']) if status == 'valida' else '',
-                           len(conflitos) if status == 'valida' else '', duracao])
+    metrica = {'status_validacao': status,
+               'disciplinas_agendadas': agendadas,
+               'disciplinas_nao_agendadas': len(disciplinas) - agendadas,
+               'disciplina_nao_alocada': resultado['nao_alocada'] or '',
+               'objetivo': float(resultado['objetivo']) if status == 'valida' else '',
+               'pares_penalizados': len(conflitos) if status == 'valida' else '',
+               'tempo_segundos': duracao}
+    registrar_metrica(pasta, 'H1', metrica, disciplinas)
 
 
 def main():
