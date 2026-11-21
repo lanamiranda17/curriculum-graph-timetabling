@@ -20,9 +20,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 from modeling.hardware import identificar_hardware
-from data.load_courses import DIAS, carregar_disciplinas
-
-HORAS = (7, 8, 9, 10, 13, 14, 15, 16, 17)
+from data.load_courses import DIAS, HORAS, carregar_disciplinas
 
 
 def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):

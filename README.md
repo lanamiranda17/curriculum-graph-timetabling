@@ -73,6 +73,8 @@ python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 3
 
 Para inspecionar a ordenação dinâmica sem resolver o modelo, execute `python -m heuristics.show_order --periodos 1 2 3`. O comando lê os mesmos CSVs preparados para as formulações e exibe o grau ponderado no momento em que cada disciplina é escolhida. Sem `--periodos`, usa todos os períodos. O módulo `heuristics.constructive_order` também permite consultar, avançar e copiar o estado da ordenação durante uma construção futura.
 
+Para construir uma grade com a heurística gulosa H1, execute `python -m heuristics.greedy --periodos 1 2 3`. O comando aceita `--turmas` e `--saida`, como as formulações, e não executa solver. Cada execução grava `horarios.csv`, `conflitos.csv` e `metricas.csv` em `experiments/heuristic_h1/runs/`; se a construção não completar a grade, grava apenas as métricas e informa a primeira disciplina não alocada.
+
 Para testar a Formulação 2 com CBC nos sete períodos, troque `--solver gurobi` por `--solver cbc`. O argumento `--periodos` aceita qualquer seleção de períodos de 1 a 8; por padrão, inclui todos. `--tempo` limita o tempo do solver em segundos e vale 300 quando omitido. `--saida` altera a pasta de experimentos de cada formulação. A Formulação 2 também aceita `--threads`; por padrão, usa até quatro threads, conforme as CPUs disponíveis. O Gurobi requer licença ativa.
 
 Por padrão há uma turma por disciplina. Para configurar outras quantidades, use `--turmas caminho/para/turmas.csv` em qualquer formulação. O CSV deve conter:

@@ -6,6 +6,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 DIAS = range(5)
+HORAS = (7, 8, 9, 10, 13, 14, 15, 16, 17)
 
 
 def carregar_disciplinas(periodos, arquivo_turmas=None):
