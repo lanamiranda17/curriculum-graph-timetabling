@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import time
+from typing import cast
 
 from pulp import GUROBI, LpBinary, LpMinimize, LpProblem, LpVariable, PULP_CBC_CMD, lpSum
 
@@ -328,13 +329,15 @@ def main():
             nos = int(achado.group(1)) if achado else None
         else:
             status, objetivo, limite, gap = interpretar_gurobi(modelo)
-            nos = modelo.solverModel.NodeCount
+            # O PuLP adiciona solverModel ao problema durante a resolução.
+            nos = getattr(modelo, 'solverModel').NodeCount
     finally:
         if args.solver == 'gurobi':
-            if getattr(solver, 'model', None) is None:
-                solver.manage_env = False
+            gurobi_solver = cast(GUROBI, solver)
+            if getattr(gurobi_solver, 'model', None) is None:
+                gurobi_solver.manage_env = False
             else:
-                solver.close()
+                gurobi_solver.close()
     efetivos = penalizados = None
     if objetivo is not None:
         efetivos, penalizados = validar_e_exportar(pasta, disciplinas, variaveis, objetivo)
