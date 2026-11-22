@@ -66,10 +66,12 @@ python -m heuristics.local_search --estrategia combinada --tempo 20 --iteracoes 
 Para reproduzir a comparação de H1 e H2 em 3 e 7 períodos, sempre partindo da grade original de cada execução:
 
 ```bash
-python -m heuristics.local_search --comparar --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+python -m heuristics.local_search --comparar --politica-aceitacao varredura_completa --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 ```
 
-As grades melhoradas ficam em `local_search/runs/`, e `local_search/metrics.csv` mantém uma linha por busca. As comparações de todas as rodadas ficam juntas em `local_search/comparisons/results.csv`; `summary.csv` é recalculado automaticamente por rodada, heurística e estratégia. As auditorias ficam em `local_search/diagnostics/diagnostics.csv`, com o detalhe por iteração em `iterations.csv`. As primeiras colunas mostram método, instância, estratégia, objetivos, melhoria, tempo e parada; identificadores extensos ficam no final. O [guia da busca local](local_search/README.md) explica os identificadores, as rodadas históricas, os resultados e os comandos.
+As grades melhoradas ficam em `local_search/runs/`, e `local_search/metrics.csv` mantém uma linha por busca. As comparações de todas as rodadas ficam juntas em `local_search/comparisons/results.csv`; `summary.csv` é recalculado automaticamente por rodada, heurística, estratégia e política de aceitação. As auditorias ficam em `local_search/diagnostics/diagnostics.csv`, com o detalhe por iteração em `iterations.csv`. As primeiras colunas mostram método, instância, estratégia, objetivos, melhoria, tempo e parada; identificadores extensos ficam no final. O [guia da busca local](local_search/README.md) explica os identificadores, as rodadas históricas, os resultados e os comandos.
+
+A política atual `melhor_parcial` aproveita a melhor melhoria viável encontrada antes de um limite; `--politica-aceitacao varredura_completa` reproduz a política histórica. Use `--comparar --comparar-politicas` para executar ambas com a mesma grade inicial e os mesmos limites. Os históricos anteriores estão identificados como `varredura_completa`, e o resumo separa as políticas.
 
 ### Relocate seguido de Swap
 

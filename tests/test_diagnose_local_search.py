@@ -31,7 +31,8 @@ class TesteDiagnosticoBuscaLocal(unittest.TestCase):
 
     def test_limite_nao_certifica_otimo_local_nem_aceita_varredura_parcial(self):
         _, resumo = auditar(H1_7, 'swap', tempo=5,
-                           iteracoes=10, avaliacoes=1000)
+                           iteracoes=10, avaliacoes=1000,
+                           politica_aceitacao='varredura_completa')
         self.assertEqual(resumo['melhores'], 1)
         self.assertEqual(resumo['melhorias_aceitas'], 0)
         self.assertEqual(resumo['iteracoes_completas'], 0)

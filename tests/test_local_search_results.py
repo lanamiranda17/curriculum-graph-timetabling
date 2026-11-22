@@ -21,30 +21,35 @@ H2_3 = RAIZ / 'experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_08
 
 class TesteHistoricosBuscaLocal(unittest.TestCase):
     def test_ordem_colunas_e_resumo_separado_por_rodada(self):
-        inicio = ('heuristica', 'instancia', 'estrategia', 'selecao', 'n', 'k',
+        inicio = ('heuristica', 'instancia', 'estrategia', 'politica_aceitacao',
+                  'selecao', 'n', 'k',
                   'objetivo_inicial', 'objetivo_final', 'melhoria_absoluta',
                   'melhoria_percentual', 'tempo_busca_segundos', 'criterio_parada')
-        self.assertEqual(METRIC_COLUMNS[:12], inicio)
-        self.assertEqual(RESULT_COLUMNS[:12], inicio)
-        self.assertEqual(SUMMARY_COLUMNS[:9], (
-            'heuristica', 'estrategia', 'instancias', 'qtde_periodos',
+        self.assertEqual(METRIC_COLUMNS[:13], inicio)
+        self.assertEqual(RESULT_COLUMNS[:13], inicio)
+        self.assertEqual(SUMMARY_COLUMNS[:10], (
+            'heuristica', 'estrategia', 'politica_aceitacao',
+            'instancias', 'qtde_periodos',
             'melhoria_media_percentual',
             'melhoria_mediana_percentual', 'melhor_melhoria_percentual',
             'proporcao_melhoradas', 'tempo_medio_busca_segundos'))
         dados = [
             {'id_experimento': rodada, 'heuristica': 'H1', 'estrategia': 'swap',
+             'politica_aceitacao': politica,
              'instancia': instancia,
              'melhoria_percentual': melhoria, 'melhoria_absoluta': melhoria,
              'tempo_busca_segundos': '2', 'id_solucao_inicial': rodada}
-            for rodada, instancia, melhoria in (
-                ('rodada_1', 'P1-2-3', '0'),
-                ('rodada_1', 'P1-2-3-4-5-6-7', '20'),
-                ('rodada_2', 'P1-2-3', '20'))
+            for rodada, politica, instancia, melhoria in (
+                ('rodada_1', 'varredura_completa', 'P1-2-3', '0'),
+                ('rodada_1', 'varredura_completa', 'P1-2-3-4-5-6-7', '20'),
+                ('rodada_1', 'melhor_parcial', 'P1-2-3', '20'),
+                ('rodada_2', 'melhor_parcial', 'P1-2-3', '20'))
         ]
         resumo = resumir_resultados(dados)
-        self.assertEqual(len(resumo), 2)
-        self.assertEqual([r['melhoria_media_percentual'] for r in resumo], [10.0, 20.0])
-        self.assertEqual([r['qtde_periodos'] for r in resumo], ['3,7', '3'])
+        self.assertEqual(len(resumo), 3)
+        self.assertEqual([r['melhoria_media_percentual'] for r in resumo],
+                         [10.0, 20.0, 20.0])
+        self.assertEqual([r['qtde_periodos'] for r in resumo], ['3,7', '3', '3'])
 
     def test_novo_diagnostico_acrescenta_sem_criar_pastas(self):
         with tempfile.TemporaryDirectory() as temporario:

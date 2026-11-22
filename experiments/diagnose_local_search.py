@@ -16,7 +16,8 @@ from experiments.local_search_results import (
 )
 from heuristics.constructive_order import OrdenacaoDinamica
 from heuristics.greedy import avaliar_solucao, colidem, validar_grade
-from heuristics.local_search import (ESTRATEGIAS_SIMPLES, aplicar_movimento, carregar_solucao,
+from heuristics.local_search import (ESTRATEGIAS_SIMPLES, POLITICAS_ACEITACAO,
+                                     aplicar_movimento, carregar_solucao,
                                      gerar_movimentos, inverter_movimento,
                                      movimento_viavel)
 
@@ -50,7 +51,7 @@ def motivo_inviabilidade(agenda, movimento, disciplinas):
 
 
 def auditar(pasta, estrategia, *, tempo=30.0, iteracoes=30,
-            avaliacoes=20000):
+            avaliacoes=20000, politica_aceitacao='melhor_parcial'):
     """Reproduz a seleção determinística e conta todos os desfechos por varredura."""
     agenda, disciplinas, metrica, heuristica = carregar_solucao(pasta)
     configuracao = {
@@ -64,6 +65,7 @@ def auditar(pasta, estrategia, *, tempo=30.0, iteracoes=30,
     linhas = []
     completos = processados = melhorias_aceitas = 0
     parada = None
+    melhoria_parcial_aceita = False
     while parada is None:
         if completos >= iteracoes:
             parada = 'limite_iteracoes'
@@ -116,7 +118,9 @@ def auditar(pasta, estrategia, *, tempo=30.0, iteracoes=30,
                         'instancia': instancia_curta(metrica['periodos']),
                         'heuristica': heuristica, **configuracao,
                         'id_solucao_inicial': metrica['id_execucao'],
-                        'estrategia': estrategia, 'iteracao': completos + int(fim_varredura is not None),
+                        'estrategia': estrategia,
+                        'politica_aceitacao': politica_aceitacao,
+                        'iteracao': completos + int(fim_varredura is not None),
                         'tipo_movimento': tipo, 'objetivo_antes': float(objetivo),
                         'melhor_vizinho': float(melhor_valor),
                         'varredura_completa': int(fim_varredura is None),
@@ -125,7 +129,8 @@ def auditar(pasta, estrategia, *, tempo=30.0, iteracoes=30,
             linhas.append(registro)
         if fim_varredura is not None:
             parada = fim_varredura
-            break
+            if politica_aceitacao == 'varredura_completa' or melhor is None:
+                break
         if melhor is None:
             parada = 'otimo_local'
             break
@@ -133,13 +138,21 @@ def auditar(pasta, estrategia, *, tempo=30.0, iteracoes=30,
                        'objetivo': melhor_valor, 'pesos': pesos}, disciplinas)
         agenda, objetivo = melhor, melhor_valor
         melhorias_aceitas += 1
+        if fim_varredura is not None:
+            melhoria_parcial_aceita = True
+            break
     resumo = {nome: sum(linha[nome] for linha in linhas) for nome in CONTAGENS}
     resumo.update({'instancia': instancia_curta(metrica['periodos']),
                    'heuristica': heuristica, **configuracao,
                    'id_solucao_inicial': metrica['id_execucao'],
-                   'estrategia': estrategia, 'objetivo_inicial': float(metrica['objetivo']),
+                   'estrategia': estrategia,
+                   'politica_aceitacao': politica_aceitacao,
+                   'objetivo_inicial': float(metrica['objetivo']),
                    'objetivo_final': float(objetivo), 'melhorias_aceitas': melhorias_aceitas,
                    'iteracoes_completas': completos, 'criterio_parada': parada,
+                   'varredura_interrompida': int(parada in
+                                                ('limite_tempo', 'limite_avaliacoes')),
+                   'melhoria_parcial_aceita': int(melhoria_parcial_aceita),
                    'tempo_diagnostico_segundos': time.perf_counter() - inicio,
                    'limite_tempo_s': tempo, 'limite_iteracoes': iteracoes,
                    'limite_avaliacoes': avaliacoes,
@@ -159,6 +172,8 @@ def main():
     parser.add_argument('--tempo', type=float, default=30.0)
     parser.add_argument('--iteracoes', type=int, default=30)
     parser.add_argument('--avaliacoes', type=int, default=20000)
+    parser.add_argument('--politica-aceitacao', choices=POLITICAS_ACEITACAO,
+                        default='melhor_parcial')
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/local_search/diagnostics')
     args = parser.parse_args()
     if args.tempo <= 0 or args.iteracoes < 1 or args.avaliacoes < 1:
@@ -169,7 +184,9 @@ def main():
     for pasta in args.execucoes:
         for estrategia in ESTRATEGIAS_SIMPLES:
             linhas, resumo = auditar(pasta, estrategia, tempo=args.tempo,
-                                    iteracoes=args.iteracoes, avaliacoes=args.avaliacoes)
+                                    iteracoes=args.iteracoes,
+                                    avaliacoes=args.avaliacoes,
+                                    politica_aceitacao=args.politica_aceitacao)
             for linha in linhas:
                 linha.update({'id_auditoria': auditoria,
                               'data_hora': data_do_identificador(auditoria),

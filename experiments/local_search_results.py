@@ -10,9 +10,10 @@ import tempfile
 
 
 MAIN_COLUMNS = (
-    'heuristica', 'instancia', 'estrategia', 'selecao', 'n', 'k',
+    'heuristica', 'instancia', 'estrategia', 'politica_aceitacao', 'selecao', 'n', 'k',
     'objetivo_inicial', 'objetivo_final', 'melhoria_absoluta',
     'melhoria_percentual', 'tempo_busca_segundos', 'criterio_parada',
+    'varredura_interrompida', 'melhoria_parcial_aceita',
     'iteracoes', 'candidatos_avaliados', 'viaveis_avaliados',
     'melhorias_aceitas', 'tempo_total_segundos', 'tempo_construcao_segundos',
 )
@@ -30,22 +31,26 @@ RESULT_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS,
                   'limite_inferior', 'solver_exato', 'id_experimento',
                   'id_execucao', 'id_solucao_inicial', 'pasta_resultados',
                   'data_hora')
-SUMMARY_COLUMNS = ('heuristica', 'estrategia', 'instancias', 'qtde_periodos',
+SUMMARY_COLUMNS = ('heuristica', 'estrategia', 'politica_aceitacao',
+                   'instancias', 'qtde_periodos',
                    'melhoria_media_percentual', 'melhoria_mediana_percentual',
                    'melhor_melhoria_percentual', 'proporcao_melhoradas',
                    'tempo_medio_busca_segundos', 'instancias_melhoradas',
                    'tempo_mediano_busca_segundos', 'id_experimento',
                    'instancias_sem_melhoria')
-DIAGNOSTIC_COLUMNS = ('heuristica', 'instancia', 'estrategia', 'selecao', 'n', 'k',
+DIAGNOSTIC_COLUMNS = ('heuristica', 'instancia', 'estrategia', 'politica_aceitacao',
+                      'selecao', 'n', 'k',
                       'objetivo_inicial', 'objetivo_final', 'gerados', 'processados',
                       'inviaveis', 'viaveis', 'melhores', 'equivalentes', 'piores',
                       'carga', 'dia_repetido', 'horario_invalido',
                       'choque_referencia', 'melhorias_aceitas',
                       'iteracoes_completas', 'varreduras_parciais',
-                      'criterio_parada', 'tempo_diagnostico_segundos',
+                      'criterio_parada', 'varredura_interrompida',
+                      'melhoria_parcial_aceita', 'tempo_diagnostico_segundos',
                       'limite_tempo_s', 'limite_iteracoes', 'limite_avaliacoes',
                       'id_auditoria', 'id_solucao_inicial', 'data_hora')
-ITERATION_COLUMNS = ('heuristica', 'instancia', 'estrategia', 'selecao', 'n', 'k',
+ITERATION_COLUMNS = ('heuristica', 'instancia', 'estrategia',
+                     'politica_aceitacao', 'selecao', 'n', 'k',
                      'iteracao', 'tipo_movimento', 'objetivo_antes',
                      'melhor_vizinho', 'gerados', 'processados', 'inviaveis',
                      'viaveis', 'melhores', 'equivalentes', 'piores', 'carga',
@@ -91,7 +96,8 @@ def escrever_csv(caminho, linhas, colunas):
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', newline='',
                                      dir=caminho.parent, delete=False) as arquivo:
         temporario = Path(arquivo.name)
-        escritor = csv.DictWriter(arquivo, fieldnames=colunas)
+        escritor = csv.DictWriter(arquivo, fieldnames=colunas,
+                                  lineterminator='\n')
         escritor.writeheader()
         for linha in linhas:
             escritor.writerow({coluna: linha.get(coluna, '') for coluna in colunas})
@@ -113,15 +119,17 @@ def resumir_resultados(linhas):
     """Recalcula o resumo exclusivamente das linhas de results.csv."""
     grupos = {}
     for linha in linhas:
-        chave = (linha['id_experimento'], linha['heuristica'], linha['estrategia'])
+        chave = (linha['id_experimento'], linha['heuristica'], linha['estrategia'],
+                 linha['politica_aceitacao'])
         grupos.setdefault(chave, []).append(linha)
     resumo = []
-    for (experimento, heuristica, estrategia), grupo in grupos.items():
+    for (experimento, heuristica, estrategia, politica), grupo in grupos.items():
         melhorias = [float(linha['melhoria_percentual']) for linha in grupo]
         tempos = [float(linha['tempo_busca_segundos']) for linha in grupo]
         melhoradas = [linha for linha in grupo if float(linha['melhoria_absoluta']) > 0]
         resumo.append({
             'heuristica': heuristica, 'estrategia': estrategia,
+            'politica_aceitacao': politica,
             'instancias': len(grupo),
             'qtde_periodos': ','.join(str(len(instancia_curta(linha['instancia'])[1:].split('-')))
                                        for linha in grupo),

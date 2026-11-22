@@ -24,6 +24,7 @@ from heuristics.greedy import avaliar_solucao, colidem, exportar_resultado, vali
 RAIZ = Path(__file__).resolve().parents[1]
 ESTRATEGIAS_SIMPLES = ('swap', 'relocate', 'combinada')
 ESTRATEGIAS = (*ESTRATEGIAS_SIMPLES, 'relocate_swap')
+POLITICAS_ACEITACAO = ('melhor_parcial', 'varredura_completa')
 
 
 @dataclass(frozen=True)
@@ -108,16 +109,20 @@ def movimento_viavel(agenda, movimento, disciplinas, dias=DIAS, horas=HORAS):
 
 def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
            iteracoes=30, avaliacoes=10000, sequencias=10000,
-           dias=DIAS, horas=HORAS):
-    """Best improvement com varreduras completas e apenas melhorias estritas."""
+           politica_aceitacao='melhor_parcial', dias=DIAS, horas=HORAS):
+    """Best improvement; por padrão aproveita a melhor melhoria parcial."""
     if tempo <= 0 or iteracoes < 1 or avaliacoes < 1 or sequencias < 1:
         raise ValueError('Limites devem ser positivos.')
     if estrategia not in ESTRATEGIAS:
         raise ValueError(f'Estratégia desconhecida: {estrategia}')
+    if politica_aceitacao not in POLITICAS_ACEITACAO:
+        raise ValueError(f'Política de aceitação desconhecida: {politica_aceitacao}')
     if estrategia == 'relocate_swap':
         return buscar_composta(agenda_inicial, disciplinas, tempo=tempo,
                               iteracoes=iteracoes, avaliacoes=avaliacoes,
-                              sequencias=sequencias, dias=dias, horas=horas)
+                              sequencias=sequencias,
+                              politica_aceitacao=politica_aceitacao,
+                              dias=dias, horas=horas)
     pesos = OrdenacaoDinamica(disciplinas)
     agenda = {chave: tuple(sorted(encontros)) for chave, encontros in agenda_inicial.items()}
     objetivo, conflitos = avaliar_solucao(agenda, disciplinas, pesos)
@@ -128,6 +133,7 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
     completas = candidatos = viaveis = aceitas = 0
     historico = [objetivo]
     parada = None
+    varredura_interrompida = melhoria_parcial_aceita = False
     while parada is None:
         if completas >= iteracoes:
             parada = 'limite_iteracoes'
@@ -151,8 +157,11 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
                 melhor = (vizinha, pares)
                 melhor_objetivo = valor
         if parada is not None:
-            break  # Varredura parcial não certifica o melhor movimento.
-        completas += 1
+            varredura_interrompida = True
+            if politica_aceitacao == 'varredura_completa' or melhor is None:
+                break
+        else:
+            completas += 1
         if melhor is None:
             parada = 'otimo_local'
             break
@@ -163,6 +172,9 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
         agenda, objetivo, conflitos = vizinha, melhor_objetivo, pares
         aceitas += 1
         historico.append(objetivo)
+        if varredura_interrompida:
+            melhoria_parcial_aceita = True
+            break
     duracao = time.perf_counter() - inicio
     validar_grade({'agenda': agenda, 'nao_alocada': None,
                    'objetivo': objetivo, 'pesos': pesos}, disciplinas, dias, horas)
@@ -170,13 +182,16 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
             'objetivo': objetivo, 'conflitos': conflitos, 'iteracoes': completas,
             'candidatos_avaliados': candidatos, 'viaveis_avaliados': viaveis,
             'melhorias_aceitas': aceitas, 'criterio_parada': parada,
+            'politica_aceitacao': politica_aceitacao,
+            'varredura_interrompida': int(varredura_interrompida),
+            'melhoria_parcial_aceita': int(melhoria_parcial_aceita),
             'tempo_busca_segundos': duracao, 'nao_alocada': None,
             'historico_objetivos': historico}
 
 
 def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                    iteracoes=30, avaliacoes=10000, sequencias=10000,
-                   dias=DIAS, horas=HORAS):
+                   politica_aceitacao='melhor_parcial', dias=DIAS, horas=HORAS):
     """Busca Relocate neutro seguido de Swap melhorador, como uma transição."""
     pesos = OrdenacaoDinamica(disciplinas)
     agenda = {chave: tuple(sorted(encontros)) for chave, encontros in agenda_inicial.items()}
@@ -189,6 +204,7 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
     completas_viaveis = avaliadas = repetidas = melhorias = aceitas = 0
     historico = [objetivo]
     parada = None
+    varredura_interrompida = melhoria_parcial_aceita = False
     while parada is None:
         if completas >= iteracoes:
             parada = 'limite_iteracoes'
@@ -245,8 +261,11 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
             if parada is not None:
                 break
         if parada is not None:
-            break  # A varredura parcial não certifica o melhor par de movimentos.
-        completas += 1
+            varredura_interrompida = True
+            if politica_aceitacao == 'varredura_completa' or melhor is None:
+                break
+        else:
+            completas += 1
         if melhor is None:
             parada = 'otimo_local'
             break
@@ -257,6 +276,9 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
         agenda, objetivo, conflitos = final, melhor_objetivo, pares
         aceitas += 1
         historico.append(objetivo)
+        if varredura_interrompida:
+            melhoria_parcial_aceita = True
+            break
     duracao = time.perf_counter() - inicio
     validar_grade({'agenda': agenda, 'nao_alocada': None,
                    'objetivo': objetivo, 'pesos': pesos}, disciplinas, dias, horas)
@@ -264,6 +286,9 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
             'objetivo': objetivo, 'conflitos': conflitos, 'iteracoes': completas,
             'candidatos_avaliados': movimentos, 'viaveis_avaliados': viaveis,
             'melhorias_aceitas': aceitas, 'criterio_parada': parada,
+            'politica_aceitacao': politica_aceitacao,
+            'varredura_interrompida': int(varredura_interrompida),
+            'melhoria_parcial_aceita': int(melhoria_parcial_aceita),
             'tempo_busca_segundos': duracao, 'nao_alocada': None,
             'historico_objetivos': historico,
             'relocates_neutros_avaliados': neutros, 'swaps_apos_relocate': swaps,
@@ -349,12 +374,14 @@ def referencia_exata(periodos, disciplinas):
 
 
 def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
-             arquivo_turmas=None, sequencias=10000, id_experimento=None):
+             arquivo_turmas=None, sequencias=10000, id_experimento=None,
+             politica_aceitacao='melhor_parcial'):
     agenda, disciplinas, metrica, heuristica = carregar_solucao(
         pasta_origem, arquivo_turmas)
     resultado = buscar(agenda, disciplinas, estrategia, tempo=tempo,
                        iteracoes=iteracoes, avaliacoes=avaliacoes,
-                       sequencias=sequencias)
+                       sequencias=sequencias,
+                       politica_aceitacao=politica_aceitacao)
     identificador = (f'{Path(pasta_origem).name}_{estrategia}_'
                      f'{datetime.now():%Y%m%d_%H%M%S_%f}')
     destino = Path(raiz) / 'runs' / identificador
@@ -365,13 +392,16 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
                else 'custo' if heuristica == 'H2' else '')
     registro = {
         'heuristica': heuristica, 'instancia': instancia_curta(metrica['periodos']),
-        'estrategia': estrategia, 'selecao': selecao,
+        'estrategia': estrategia, 'politica_aceitacao': politica_aceitacao,
+        'selecao': selecao,
         'n': metrica.get('candidatos', ''), 'k': metrica.get('k', ''),
         'objetivo_inicial': float(inicial), 'objetivo_final': float(final),
         'melhoria_absoluta': float(inicial - final),
         'melhoria_percentual': float((inicial - final) / inicial * 100) if inicial else 0.0,
         'tempo_busca_segundos': resultado['tempo_busca_segundos'],
         'criterio_parada': resultado['criterio_parada'],
+        'varredura_interrompida': resultado['varredura_interrompida'],
+        'melhoria_parcial_aceita': resultado['melhoria_parcial_aceita'],
         'iteracoes': resultado['iteracoes'],
         'candidatos_avaliados': resultado['candidatos_avaliados'],
         'viaveis_avaliados': resultado['viaveis_avaliados'],
@@ -395,7 +425,8 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
 
 
 def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
-            sequencias=10000):
+            sequencias=10000, politica_aceitacao='melhor_parcial',
+            comparar_politicas=False):
     """Acrescenta uma rodada ao histórico comum e recalcula o resumo."""
     experimento = f'{datetime.now():%Y%m%d_%H%M%S_%f}'
     linhas = []
@@ -410,6 +441,7 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
                 'n': metrica.get('candidatos', ''), 'k': metrica.get('k', '')}
         construcao = float(metrica['tempo_segundos'])
         linhas.append({**base, **referencia, 'estrategia': 'sem_busca',
+                       'politica_aceitacao': '',
                        'objetivo_inicial': float(inicial), 'objetivo_final': float(inicial),
                        'melhoria_absoluta': 0.0, 'melhoria_percentual': 0.0,
                        'tempo_construcao_segundos': construcao,
@@ -417,18 +449,23 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
                        'candidatos_avaliados': 0, 'viaveis_avaliados': 0,
                        'melhorias_aceitas': 0, 'iteracoes': 0,
                        'criterio_parada': 'baseline', 'status_validacao': 'valida',
+                       'varredura_interrompida': 0, 'melhoria_parcial_aceita': 0,
                        'id_execucao': '', 'pasta_resultados': '',
                        'data_hora': data_do_identificador(experimento),
                        'limite_tempo_s': tempo, 'limite_iteracoes': iteracoes,
                        'limite_avaliacoes': avaliacoes, 'limite_sequencias': sequencias,
                        **{chave: '' for chave in COMPOUND_COLUMNS}})
+        politicas = POLITICAS_ACEITACAO if comparar_politicas else (politica_aceitacao,)
         for estrategia in ESTRATEGIAS:
-            registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
-                                avaliacoes, arquivo_turmas, sequencias, experimento)
-            linhas.append({**registro, **referencia})
+            for politica in politicas:
+                registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
+                                    avaliacoes, arquivo_turmas, sequencias,
+                                    experimento, politica)
+                linhas.append({**registro, **referencia})
     destino = Path(raiz) / 'comparisons'
     acrescentar_csv(destino / 'results.csv', linhas, RESULT_COLUMNS,
-                    ('id_experimento', 'id_solucao_inicial', 'estrategia'))
+                    ('id_experimento', 'id_solucao_inicial', 'estrategia',
+                     'politica_aceitacao'))
     resumo = resumir_resultados(ler_csv(destino / 'results.csv', RESULT_COLUMNS))
     escrever_csv(destino / 'summary.csv', resumo, SUMMARY_COLUMNS)
     return destino, linhas, [linha for linha in resumo if linha['id_experimento'] == experimento]
@@ -440,6 +477,10 @@ def main():
                         help='Pastas runs/ de soluções viáveis H1 ou H2')
     parser.add_argument('--estrategia', choices=ESTRATEGIAS, default='combinada')
     parser.add_argument('--comparar', action='store_true')
+    parser.add_argument('--comparar-politicas', action='store_true',
+                        help='Com --comparar, executa as duas políticas sobre cada grade inicial')
+    parser.add_argument('--politica-aceitacao', choices=POLITICAS_ACEITACAO,
+                        default='melhor_parcial')
     parser.add_argument('--tempo', type=float, default=30.0)
     parser.add_argument('--iteracoes', type=int, default=30)
     parser.add_argument('--avaliacoes', type=int, default=10000)
@@ -451,12 +492,16 @@ def main():
     args = parser.parse_args()
     if args.tempo <= 0 or args.iteracoes < 1 or args.avaliacoes < 1 or args.sequencias < 1:
         parser.error('--tempo, --iteracoes, --avaliacoes e --sequencias devem ser positivos')
+    if args.comparar_politicas and not args.comparar:
+        parser.error('--comparar-politicas requer --comparar')
     if args.comparar:
         destino, linhas, _ = comparar(args.execucoes, args.saida, args.tempo,
                                      args.iteracoes, args.avaliacoes, args.turmas,
-                                     args.sequencias)
+                                     args.sequencias, args.politica_aceitacao,
+                                     args.comparar_politicas)
         for linha in linhas:
-            print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]}: '
+            print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]} '
+                  f'{linha["politica_aceitacao"]}: '
                   f'{linha["objetivo_inicial"]:.6f} -> '
                   f'{linha["objetivo_final"]:.6f} ({linha["criterio_parada"]})')
         print(f'Tabelas: {destino}')
@@ -464,7 +509,8 @@ def main():
         for pasta in args.execucoes:
             registro = executar(pasta, args.estrategia, args.saida, args.tempo,
                                 args.iteracoes, args.avaliacoes, args.turmas,
-                                args.sequencias)
+                                args.sequencias,
+                                politica_aceitacao=args.politica_aceitacao)
             print(f'{registro["heuristica"]} {registro["id_solucao_inicial"]}: '
                   f'{registro["objetivo_inicial"]:.6f} -> '
                   f'{registro["objetivo_final"]:.6f} '
