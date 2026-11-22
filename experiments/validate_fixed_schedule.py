@@ -175,12 +175,15 @@ def pares_inevitaveis(horarios, disciplinas):
 
 def resolver_horarios_fixos(disciplinas, horarios):
     """Fixa todas as variáveis a em 0 ou 1 e otimiza somente q e z com CBC."""
-    from pulp import LpStatus, PULP_CBC_CMD, value
+    from pulp import LpAffineExpression, LpStatus, PULP_CBC_CMD, value
     from modeling.formulation_2.optimization import construir_modelo
 
     modelo, (a, q, z), _, _ = construir_modelo(disciplinas)
     # A expressão do PuLP associa cada variável z ao seu coeficiente no objetivo.
-    pesos_modelo = {(i, j): float(modelo.objective.get(variavel, 0))
+    objetivo_modelo = modelo.objective
+    if not isinstance(objetivo_modelo, LpAffineExpression):
+        raise RuntimeError('Modelo sem função objetivo válida.')
+    pesos_modelo = {(i, j): float(objetivo_modelo.get(variavel, 0))
                     for (i, j), variavel in z.items()}
     for chave, variavel in a.items():
         valor_fixo = int(chave in horarios)
@@ -192,8 +195,12 @@ def resolver_horarios_fixos(disciplinas, horarios):
     status = LpStatus[modelo.solve(solver)]
     if status != 'Optimal':
         return status, None, None, pesos_modelo
-    pares = {(i, j) for (i, j), variavel in z.items() if variavel.value() > 0.5}
-    objetivo = value(modelo.objective)
+    valores_z = {(i, j): variavel.value() for (i, j), variavel in z.items()}
+    if any(valor is None for valor in valores_z.values()):
+        raise RuntimeError('CBC não atribuiu valor a todas as variáveis z.')
+    pares = {(i, j) for (i, j), valor_z in valores_z.items()
+             if valor_z is not None and valor_z > 0.5}
+    objetivo = value(objetivo_modelo)
     return status, float(objetivo) if objetivo is not None else 0.0, pares, pesos_modelo
 
 

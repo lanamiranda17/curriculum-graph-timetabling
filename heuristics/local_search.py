@@ -4,7 +4,7 @@ import argparse
 import csv
 from dataclasses import dataclass
 from datetime import datetime
-from itertools import combinations
+from itertools import chain, combinations
 import math
 from pathlib import Path
 import time
@@ -220,24 +220,54 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
         categoria_melhor = None
         melhor_objetivo = objetivo
         valores_finais = {}
-        for relocate in gerar_movimentos(agenda, 'relocate', dias, horas):
-            if time.perf_counter() - inicio >= tempo:
-                parada = 'limite_tempo'
+        if permitir_relocate_nao_neutro:
+            # A classificação ocorre uma vez por varredura e usa o mesmo orçamento
+            # de movimentos; cada grupo preserva a ordem do gerador original.
+            grupos = {categoria: [] for categoria in categorias}
+            for relocate in gerar_movimentos(agenda, 'relocate', dias, horas):
+                if time.perf_counter() - inicio >= tempo:
+                    parada = 'limite_tempo'
+                    break
+                if movimentos >= avaliacoes:
+                    parada = 'limite_avaliacoes'
+                    break
+                movimentos += 1
+                intermediaria = aplicar_movimento(agenda, relocate)
+                if not movimento_viavel(intermediaria, relocate, disciplinas, dias, horas):
+                    continue
+                viaveis += 1
+                valor_intermediario, _ = avaliar_solucao(intermediaria, disciplinas, pesos)
+                categoria = ('neutro' if valor_intermediario == objetivo else
+                             'melhorador' if valor_intermediario < objetivo else 'piora')
+                relocates[categoria] += 1
+                grupos[categoria].append((intermediaria, categoria))
+            if parada is not None:
+                varredura_interrompida = True
                 break
-            if movimentos >= avaliacoes:
-                parada = 'limite_avaliacoes'
-                break
-            movimentos += 1
-            intermediaria = aplicar_movimento(agenda, relocate)
-            if not movimento_viavel(intermediaria, relocate, disciplinas, dias, horas):
-                continue
-            viaveis += 1
-            valor_intermediario, _ = avaliar_solucao(intermediaria, disciplinas, pesos)
-            if valor_intermediario != objetivo and not permitir_relocate_nao_neutro:
-                continue
-            categoria = ('neutro' if valor_intermediario == objetivo else
-                         'melhorador' if valor_intermediario < objetivo else 'piora')
-            relocates[categoria] += 1
+            candidatos_relocate = chain.from_iterable(grupos.values())
+        else:
+            candidatos_relocate = gerar_movimentos(agenda, 'relocate', dias, horas)
+        for candidato in candidatos_relocate:
+            if permitir_relocate_nao_neutro:
+                intermediaria, categoria = candidato
+            else:
+                relocate = candidato
+                if time.perf_counter() - inicio >= tempo:
+                    parada = 'limite_tempo'
+                    break
+                if movimentos >= avaliacoes:
+                    parada = 'limite_avaliacoes'
+                    break
+                movimentos += 1
+                intermediaria = aplicar_movimento(agenda, relocate)
+                if not movimento_viavel(intermediaria, relocate, disciplinas, dias, horas):
+                    continue
+                viaveis += 1
+                valor_intermediario, _ = avaliar_solucao(intermediaria, disciplinas, pesos)
+                if valor_intermediario != objetivo:  # Fraction: igualdade exata.
+                    continue
+                categoria = 'neutro'
+                relocates[categoria] += 1
             for swap in gerar_movimentos(intermediaria, 'swap', dias, horas):
                 if time.perf_counter() - inicio >= tempo:
                     parada = 'limite_tempo'

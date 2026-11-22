@@ -68,6 +68,40 @@ class TesteRelocateSwapAmplo(unittest.TestCase):
         self.assertEqual(amplo['sequencias_melhorias'], 3)
         self.assertEqual(self.agenda['A', 1], ((0, 7),))
 
+    def test_ordem_por_categoria_sem_reavaliar_relocates(self):
+        self.relocates = tuple(reversed(self.relocates))
+        ordem_swaps = []
+
+        def movimentos(agenda, estrategia, dias, horas):
+            if estrategia == 'swap':
+                ordem_swaps.append(agenda['A', 1][0])
+            return self.movimentos(agenda, estrategia, dias, horas)
+
+        with patch('heuristics.local_search.gerar_movimentos', side_effect=movimentos), \
+                patch('heuristics.local_search.avaliar_solucao', side_effect=self.avaliar) as avaliar, \
+                patch('heuristics.local_search.validar_grade'):
+            resultado = buscar(self.agenda, self.disciplinas, 'relocate_swap_amplo',
+                              tempo=5, iteracoes=1, avaliacoes=100,
+                              dias=range(3), horas=(7, 9, 11))
+        self.assertEqual(ordem_swaps, [(2, 7), (2, 9), (2, 11)])
+        self.assertEqual(resultado['objetivo'], 6)
+        self.assertEqual(resultado['candidatos_avaliados'], 6)
+        self.assertEqual(avaliar.call_count, 7)  # inicial, 3 Relocates, 3 grades finais
+
+    def test_classificacao_conta_no_limite_de_avaliacoes(self):
+        self.relocates = tuple(reversed(self.relocates))
+        with patch('heuristics.local_search.gerar_movimentos', side_effect=self.movimentos), \
+                patch('heuristics.local_search.avaliar_solucao', side_effect=self.avaliar), \
+                patch('heuristics.local_search.validar_grade'):
+            resultado = buscar(self.agenda, self.disciplinas, 'relocate_swap_amplo',
+                              tempo=5, iteracoes=1, avaliacoes=2,
+                              dias=range(3), horas=(7, 9, 11))
+        self.assertEqual(resultado['criterio_parada'], 'limite_avaliacoes')
+        self.assertEqual(resultado['candidatos_avaliados'], 2)
+        self.assertEqual(resultado['swaps_apos_relocate'], 0)
+        self.assertEqual(resultado['sequencias_aceitas'], 0)
+        self.assertEqual(resultado['varredura_interrompida'], 1)
+
     def test_politicas_e_limites_so_aceitam_sequencia_completa(self):
         with patch('heuristics.local_search.gerar_movimentos', side_effect=self.movimentos), \
                 patch('heuristics.local_search.avaliar_solucao', side_effect=self.avaliar), \
@@ -110,9 +144,10 @@ class TesteRelocateSwapAmplo(unittest.TestCase):
     def test_grade_real_permanece_valida(self):
         agenda, disciplinas, _, _ = carregar_solucao(H2_7)
         resultado = buscar(agenda, disciplinas, 'relocate_swap_amplo',
-                          tempo=5, iteracoes=1, avaliacoes=300,
-                          sequencias=300)
+                          tempo=10, iteracoes=1, avaliacoes=4000,
+                          sequencias=1000)
         validar_grade(resultado, disciplinas)
+        self.assertGreater(resultado['sequencias_avaliadas'], 0)
         self.assertEqual(avaliar_solucao(resultado['agenda'], disciplinas,
                                         resultado['pesos'])[0], resultado['objetivo'])
         self.assertLessEqual(resultado['objetivo'], resultado['objetivo_inicial'])
