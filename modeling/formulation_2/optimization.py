@@ -51,7 +51,7 @@ def capacidade_sem_conflitos(dias, horas):
     return len(dias) * por_dia
 
 
-def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
+def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False):
     inicio = time.perf_counter()
     dias, horas = tuple(dias), tuple(horas)
     if not dias or len(set(dias)) != len(dias):
@@ -75,7 +75,7 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
                     abs(disciplinas[i]['periodo'] - disciplinas[j]['periodo']) * z[i, j]
                     for i, j in pares)
     contagens = dict(encontros=0, diario=0, grade=0, combinacao=0, conflito=0,
-                     capacidade=0)
+                     capacidade=0, capacidade_arestas=0)
 
     for i in codigos:
         encontros = disciplinas[i]['creditos'] // 2
@@ -128,6 +128,26 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
             if pares_grupo:
                 modelo += lpSum(z[i, j] for i, j in pares_grupo) >= 1
                 contagens['capacidade'] += 1
+
+    if fortalecer_capacidade:
+        # Para um conjunto de M encontros, são necessárias ao menos M-B
+        # colisões entre encontros. Um par (i,j) produz no máximo min(m_i,m_j)
+        # colisões, pois cada turma tem no máximo um encontro por dia.
+        # Aplicar somente às turmas únicas: seus z representam exatamente a
+        # possível colisão das turmas que compõem a grade de referência.
+        for tamanho in range(2, len(periodos) + 1):
+            for grupo in combinations(periodos, tamanho):
+                cursos = [i for p in grupo for i in unicas[p]]
+                encontros = {i: disciplinas[i]['creditos'] // 2 for i in cursos}
+                excesso = sum(encontros.values()) - capacidade
+                if excesso <= 0:
+                    continue
+                pares_grupo = [(i, j) for i, j in combinations(sorted(cursos), 2)
+                               if (i, j) in z]
+                if pares_grupo:
+                    modelo += lpSum(min(encontros[i], encontros[j]) * z[i, j]
+                                    for i, j in pares_grupo) >= excesso
+                    contagens['capacidade_arestas'] += 1
     return modelo, (a, q, z), contagens, time.perf_counter() - inicio
 
 
@@ -272,11 +292,14 @@ def main():
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
+    parser.add_argument('--fortalecer-capacidade', action='store_true',
+                        help='adiciona cortes de capacidade por número de colisões')
     args = parser.parse_args()
     if args.tempo <= 0 or args.threads <= 0:
         parser.error('--tempo e --threads devem ser positivos')
     disciplinas = carregar_disciplinas(args.periodos, args.turmas)
-    modelo, variaveis, contagens, construcao = construir_modelo(disciplinas)
+    modelo, variaveis, contagens, construcao = construir_modelo(
+        disciplinas, fortalecer_capacidade=args.fortalecer_capacidade)
     warm_start = inicializar_solucao(disciplinas, variaveis)
     args.saida.mkdir(parents=True, exist_ok=True)
     pasta_execucoes = args.saida / 'runs'
@@ -328,12 +351,15 @@ def main():
         efetivos, penalizados = validar_e_exportar(pasta, disciplinas, variaveis, objetivo)
     metricas = dict(periodos=' '.join(map(str, sorted(set(args.periodos)))),
                     numero_periodos=len(set(args.periodos)), solver=args.solver,
-                    threads=args.threads, warm_start=warm_start, limite_tempo_s=args.tempo,
+                    threads=args.threads, warm_start=warm_start,
+                    fortalecer_capacidade=args.fortalecer_capacidade,
+                    limite_tempo_s=args.tempo,
                     tempo_construcao_s=construcao, tempo_resolucao_s=resolucao,
                     disciplinas=len(disciplinas), variaveis_a=len(variaveis[0]),
                     variaveis_q=len(variaveis[1]), variaveis_z=len(variaveis[2]),
                     variaveis_total=len(modelo.variables()), restricoes_total=len(modelo.constraints),
-                    restricoes_capacidade=contagens['capacidade'], status=status,
+                    restricoes_capacidade=contagens['capacidade'],
+                    restricoes_capacidade_arestas=contagens['capacidade_arestas'], status=status,
                     objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
                     conflitos_efetivos=efetivos, conflitos_penalizados=penalizados,
                     nos=nos, hardware_usado=identificar_hardware(),

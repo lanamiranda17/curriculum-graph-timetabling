@@ -172,6 +172,35 @@ q_{ijtu}\in\{0,1\}\ \ ((i,j)\in D^+),\qquad
 z_{ij}\in\{0,1\}\ \ ((i,j)\in D).
 $$
 
+### A9. Corte opcional por número de colisões
+
+Com `--fortalecer-capacidade`, para cada grupo de períodos $Q$ com
+$M(Q)>B$, acrescenta-se:
+
+$$
+\boxed{\sum_{\substack{i,j\in I^1(Q)\\i<j,\ p_i\ne p_j}}
+\min(m_i,m_j)z_{ij}\geq M(Q)-B.}
+$$
+
+**Validade.** Forme o grafo cujos vértices são os $M(Q)$ encontros das
+disciplinas de turma única e cujas arestas ligam encontros sobrepostos. Toda
+seleção de encontros sem arestas tem no máximo $B$ vértices. Um grafo com $M$
+vértices e $E$ arestas possui uma seleção sem arestas de pelo menos $M-E$
+vértices: remova uma extremidade de cada aresta. Logo, existem pelo menos
+$M(Q)-B$ arestas. A3 elimina arestas dentro do mesmo período. A2 garante que
+um par de disciplinas $(i,j)$ pode produzir no máximo $\min(m_i,m_j)$ arestas,
+pois cada turma tem no máximo um encontro por dia. Se houver uma aresta entre
+elas, A6 exige $z_{ij}=1$. Portanto, o lado esquerdo limita superiormente o
+número de arestas e a desigualdade é válida para toda solução inteira.
+
+O corte usa somente disciplinas de turma única. Para disciplinas com várias
+turmas, $z_{ij}$ pode ser zero graças a uma combinação diferente das turmas 1,
+então aplicar a desigualdade à grade de referência seria incorreto. Todos os
+grupos excedentes são considerados: ao contrário de A7, um grupo maior pode
+produzir um limite mais forte porque o excesso $M(Q)-B$ também aumenta.
+Esta é uma melhoria da relaxação linear, sem retirar soluções inteiras do
+modelo. A execução sem a opção mantém a formulação anterior.
+
 ## 7. Decisões de modelagem e justificativas
 
 | Decisão | Justificativa e consequência |
@@ -192,7 +221,7 @@ python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --sol
 python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 300 --solver gurobi
 ```
 
-Também estão disponíveis `--turmas` para o CSV de quantidades de turmas, `--threads` para o número de threads e `--saida` para o diretório de resultados. Sem `--tempo`, o limite padrão é **300 segundos**; não há execução sem limite configurada nessa interface. Por padrão, usam-se até quatro threads, respeitando a quantidade de CPUs informada pelo sistema.
+Também estão disponíveis `--turmas` para o CSV de quantidades de turmas, `--threads` para o número de threads, `--saida` para o diretório de resultados e `--fortalecer-capacidade` para ativar A9. Sem `--tempo`, o limite padrão é **300 segundos**; não há execução sem limite configurada nessa interface. Por padrão, usam-se até quatro threads, respeitando a quantidade de CPUs informada pelo sistema.
 
 Os resultados ficam em `experiments/formulation_2/`. Cada execução salva `metricas.csv`, o log do solver e, quando há solução viável, `horarios.csv` e `conflitos.csv`, dentro de `runs/`. O arquivo `experiments/formulation_2/metrics.csv` consolida as execuções. A barra no terminal mostra a fração do **limite de tempo consumida**, não o avanço da otimização. Quando o tempo acaba, o programa conserva o melhor incumbente, se existir, e registra limite inferior, gap e status sem declarar otimalidade indevida.
 

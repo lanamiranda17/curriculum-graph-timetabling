@@ -92,6 +92,44 @@ class TesteAlternativa(unittest.TestCase):
             else:
                 self.assertAlmostEqual(violacao, 0)
 
+    def test_corte_por_colisoes_fortalece_relaxacao_sem_mudar_otimo(self):
+        # Cada período ocupa as quatro posições disponíveis. Juntos, os oito
+        # encontros exigem pelo menos quatro colisões entre encontros.
+        ds = {i: disciplina(p, creditos=4)
+              for i, p in (('A', 1), ('B', 1), ('C', 2), ('D', 2))}
+        resultados = {}
+        for forte in (False, True):
+            modelo, (_, _, z), contagens, _ = construir_modelo(
+                ds, dias=(0, 1), horas=(7, 9), fortalecer_capacidade=forte)
+            self.assertEqual(contagens['capacidade_arestas'], int(forte))
+            self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+            resultados[forte] = value(modelo.objective)
+            self.assertEqual(sum(round(v.value()) for v in z.values()), 2)
+        self.assertEqual(resultados, {False: 6, True: 6})
+
+        limites = {}
+        for forte in (False, True):
+            modelo, _, _, _ = construir_modelo(
+                ds, dias=(0, 1), horas=(7, 9), fortalecer_capacidade=forte)
+            for variavel in modelo.variables():
+                variavel.cat = 'Continuous'
+            self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+            limites[forte] = value(modelo.objective)
+        self.assertEqual(limites, {False: 3, True: 6})
+
+    def test_corte_por_colisoes_preserva_escolha_de_turma(self):
+        ds = {'A': disciplina(1, turmas=2), 'C': disciplina(1),
+              'B': disciplina(2)}
+        modelo, (a, q, z), contagens, _ = construir_modelo(
+            ds, dias=(0,), horas=(7, 8, 9), fortalecer_capacidade=True)
+        for chave in (('A', 1, 0, 7), ('A', 2, 0, 9),
+                      ('C', 1, 0, 9), ('B', 1, 0, 7)):
+            modelo += a[chave] == 1
+        self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+        self.assertEqual(contagens['capacidade_arestas'], 0)
+        self.assertEqual(q['A', 'B', 2, 1].value(), 1)
+        self.assertEqual(z['A', 'B'].value(), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
