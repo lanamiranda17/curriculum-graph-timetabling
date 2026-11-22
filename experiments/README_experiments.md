@@ -46,6 +46,41 @@ python -m heuristics.lookahead --periodos 1 2 3 --k 2 --candidatos 10 --selecao 
 python -m heuristics.lookahead --periodos 1 2 3 --k 2 --candidatos 10 --selecao custo
 ```
 
+## Busca local sobre H1 e H2
+
+A busca local começa com uma grade **completa e válida** já exportada pela H1 ou H2. Ela reconstrói os encontros de cada turma a partir de `horarios.csv` e confere o objetivo com o `metrics.csv` da heurística. A solução original é preservada. O comando não executa a construção novamente nem usa o modelo exato para criar a solução inicial.
+
+Swap troca um encontro entre duas disciplinas; Relocate move um encontro para outro dia e horário permitido. Ambos preservam a quantidade de encontros, a distribuição em dias distintos e a ausência de choque entre disciplinas do mesmo período na grade de referência. A função objetivo é `avaliar_solucao`, compartilhada pelas construtivas. A busca escolhe o melhor movimento viável de cada varredura completa, aceita apenas reduções estritas e valida integralmente cada solução aceita. Na estratégia combinada, Relocate é enumerado antes de Swap; o primeiro movimento vence empates. A ordem é determinística.
+
+Depois de executar H1 ou H2 pelos comandos acima, passe a pasta `runs/` gerada para a busca local. Exemplos com execuções existentes:
+
+```bash
+python -m heuristics.local_search --estrategia swap --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310
+python -m heuristics.local_search --estrategia relocate --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310
+python -m heuristics.local_search --estrategia combinada --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310
+python -m heuristics.local_search --estrategia swap --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+python -m heuristics.local_search --estrategia relocate --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+python -m heuristics.local_search --estrategia combinada --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+```
+
+Para reproduzir a comparação de H1 e H2 em 3 e 7 períodos, sempre partindo da grade original de cada execução:
+
+```bash
+python -m heuristics.local_search --comparar --tempo 20 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+```
+
+As grades melhoradas ficam em `local_search/runs/`, e `local_search/metrics.csv` mantém uma linha por busca. As comparações de todas as rodadas ficam juntas em `local_search/comparisons/results.csv`; `summary.csv` é recalculado automaticamente por rodada, heurística e estratégia. As auditorias ficam em `local_search/diagnostics/diagnostics.csv`, com o detalhe por iteração em `iterations.csv`. As primeiras colunas mostram método, instância, estratégia, objetivos, melhoria, tempo e parada; identificadores extensos ficam no final. O [guia da busca local](local_search/README.md) explica os identificadores, as rodadas históricas, os resultados e os comandos.
+
+### Relocate seguido de Swap
+
+A opção `--estrategia relocate_swap` explora **Relocate viável e neutro → Swap viável**, aceitando os dois movimentos juntos somente quando a grade final melhora. A ordem e o desempate são determinísticos. O limite `--sequencias` conta grades finais distintas cujo objetivo é avaliado; `--avaliacoes` conta os candidatos a movimento processados. Para reproduzir a melhoria H2 de **56,0 para 55,75**:
+
+```bash
+.pm-venv/bin/python -m heuristics.local_search --estrategia relocate_swap --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+```
+
+Na H2 de 7 períodos, a melhoria de 0,25 custou cerca de 22,5 segundos de busca, contra 1,9 segundo da combinada simples. A estratégia composta não garante ótimo global.
+
 ## Validação cruzada
 
 A validação lê uma grade gerada pela H1 ou H2, fixa seus horários na Formulação 2 e usa o solver para conferir as restrições, o objetivo, os pares penalizados e seus pesos. Ela verifica a consistência da solução e dos arquivos exportados; não demonstra que a grade heurística é a melhor possível.
