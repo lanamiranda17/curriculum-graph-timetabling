@@ -1,0 +1,75 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Nov 22 09:26:28 2026
+
+Set parameter LogFile to value "/home/lana/Documentos/Ufla/6º período/PM/Trabalho PM/improve-model/experiments/formulation_2/second_stage/second_stage_20261122_092628_e06a17a6/P1-3_original/gurobi.log"
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 26.04.1 LTS")
+
+CPU model: Intel(R) Core(TM) i3-8130U CPU @ 2.20GHz, instruction set [SSE2|AVX|AVX2]
+Thread count: 2 physical cores, 4 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  2
+LogToConsole  0
+Seed  1
+Threads  1
+
+Optimize a model with 3568 rows, 861 columns and 19616 nonzeros (Min)
+Model fingerprint: 0x496da6c6
+Model has 96 linear objective coefficients
+Variable types: 0 continuous, 861 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [5e-01, 2e+01]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 3e+00]
+
+Loaded user MIP start with objective 21
+
+Presolve removed 1030 rows and 342 columns
+Presolve time: 0.04s
+Presolved: 2538 rows, 519 columns, 8419 nonzeros
+Variable types: 0 continuous, 519 integer (519 binary)
+
+Root relaxation: objective 5.000000e-01, 163 iterations, 0.01 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.50000    0   37   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   34   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   53   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   44   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   32   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   32   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   38   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   38   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   46   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   32   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   32   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   32   21.00000    0.50000  97.6%     -    0s
+     0     0    0.50000    0   28   21.00000    0.50000  97.6%     -    0s
+     0     2    0.50000    0   28   21.00000    0.50000  97.6%     -    0s
+H   15    11                      19.0000000    0.50000  97.4%  86.2    0s
+H   24    19                      18.0000000    0.50000  97.2%  86.1    0s
+H   24    19                      17.0000000    0.50000  97.1%  86.1    0s
+H   24    19                      16.0000000    0.50000  96.9%  86.1    0s
+H   24    19                      15.0000000    0.50000  96.7%  86.1    0s
+H  128   115                      14.5000000    0.50000  96.6%  55.5    1s
+
+Cutting planes:
+  Clique: 1
+  MIR: 3
+  Zero half: 14
+  RLT: 8
+  Relax-and-lift: 3
+  BQP: 9
+
+Explored 298 nodes (17486 simplex iterations) in 2.00 seconds (1.32 work units)
+Thread count was 1 (of 4 available processors)
+
+Solution count 7: 14.5 15 16 ... 21
+
+Time limit reached
+Best objective 1.450000000000e+01, best bound 5.000000000000e-01, gap 96.5517%
+
+User-callback calls 2227, time in user-callback 0.02 sec

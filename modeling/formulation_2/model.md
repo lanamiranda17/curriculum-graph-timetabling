@@ -201,6 +201,40 @@ produzir um limite mais forte porque o excesso $M(Q)-B$ também aumenta.
 Esta é uma melhoria da relaxação linear, sem retirar soluções inteiras do
 modelo. A execução sem a opção mantém a formulação anterior.
 
+### A10. Corte opcional para subconjuntos de disciplinas
+
+Para qualquer subconjunto $U\subseteq I^1$ de disciplinas de turma única,
+defina $M(U)=\sum_{i\in U}m_i$ e
+$D(U)=\{(i,j)\in D:i,j\in U\}$. Se $M(U)>B$, vale:
+
+$$
+\boxed{\sum_{(i,j)\in D(U)}\min(m_i,m_j)z_{ij}\geq M(U)-B.}
+$$
+
+**Prova.** Considere o grafo de sobreposições dos $M(U)$ encontros das
+turmas 1. Uma seleção de encontros sem sobreposição tem no máximo $B$
+vértices. Removendo uma extremidade de cada aresta, obtém-se uma seleção sem
+arestas; portanto o grafo tem pelo menos $M(U)-B$ arestas. A3 proíbe arestas
+dentro do mesmo período. A2 limita as arestas entre as disciplinas $i,j$ a
+$\min(m_i,m_j)$, e A6 obriga $z_{ij}=1$ se existir alguma. Logo, a soma à
+esquerda limita superiormente o número de arestas e a desigualdade é válida
+para toda solução inteira. A10 não altera a região inteira nem a função
+objetivo. Não se incluem disciplinas com várias turmas, pois a combinação
+que determina $z$ pode diferir das turmas 1.
+
+A10 amplia A9: A9 considera apenas uniões completas de períodos; A10 pode
+selecionar algumas disciplinas de cada período. Essa escolha pode retirar
+variáveis $z$ fracionárias do lado esquerdo e fortalecer a relaxação. Gerar
+todos os $2^{|I^1|}$ subconjuntos seria inviável. Com
+`--fortalecer-subconjuntos`, o código resolve uma cópia contínua do modelo
+com CBC e, em cada rodada, procura um subconjunto violado por uma busca
+gulosa iniciada em cada disciplina. Adiciona no máximo
+`--max-cortes-subconjuntos` cortes (padrão: 10), reotimizando o PL após cada
+corte. A busca não garante encontrar todos os cortes violados; todo corte
+encontrado continua matematicamente válido. O tempo dessas resoluções faz
+parte da construção do modelo e deve ser incluído na comparação de desempenho.
+Esta opção é independente de `--fortalecer-capacidade`.
+
 ## 7. Decisões de modelagem e justificativas
 
 | Decisão | Justificativa e consequência |
@@ -221,7 +255,7 @@ python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --sol
 python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --tempo 300 --solver gurobi
 ```
 
-Também estão disponíveis `--turmas` para o CSV de quantidades de turmas, `--threads` para o número de threads, `--saida` para o diretório de resultados e `--fortalecer-capacidade` para ativar A9. Sem `--tempo`, o limite padrão é **300 segundos**; não há execução sem limite configurada nessa interface. Por padrão, usam-se até quatro threads, respeitando a quantidade de CPUs informada pelo sistema.
+Também estão disponíveis `--turmas` para o CSV de quantidades de turmas, `--threads` para o número de threads, `--saida` para o diretório de resultados, `--fortalecer-capacidade` para ativar A9, `--fortalecer-subconjuntos` para ativar A10 e `--max-cortes-subconjuntos` para limitar a separação. Sem `--tempo`, o limite padrão é **300 segundos**; não há execução sem limite configurada nessa interface. Por padrão, usam-se até quatro threads, respeitando a quantidade de CPUs informada pelo sistema.
 
 Os resultados ficam em `experiments/formulation_2/`. Cada execução salva `metricas.csv`, o log do solver e, quando há solução viável, `horarios.csv` e `conflitos.csv`, dentro de `runs/`. O arquivo `experiments/formulation_2/metrics.csv` consolida as execuções. A barra no terminal mostra a fração do **limite de tempo consumida**, não o avanço da otimização. Quando o tempo acaba, o programa conserva o melhor incumbente, se existir, e registra limite inferior, gap e status sem declarar otimalidade indevida.
 

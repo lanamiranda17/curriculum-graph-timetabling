@@ -133,13 +133,14 @@ def unidades_trabalho_log(texto):
     return float(achado.group(1)) if achado else None
 
 
-def executar(periodos, forte, args, pasta, versao):
+def executar(periodos, forte, args, pasta, versao, subconjuntos=False):
     from gurobipy import GRB
 
     dados = carregar_disciplinas(range(1, periodos + 1))
     hash_dados = hashlib.sha256(json.dumps(dados, sort_keys=True).encode()).hexdigest()
     modelo, variaveis, contagens, construcao = construir_modelo(
-        dados, fortalecer_capacidade=forte)
+        dados, fortalecer_capacidade=forte, fortalecer_subconjuntos=subconjuntos,
+        max_cortes_subconjuntos=getattr(args, 'max_cortes', 10))
     if bool(contagens['capacidade_arestas']) != forte:
         raise RuntimeError('Ativação dos cortes diferente da configuração solicitada.')
     hash_objetivo = hashlib.sha256(json.dumps(
@@ -147,7 +148,11 @@ def executar(periodos, forte, args, pasta, versao):
     inicial = inicializar_solucao(dados, variaveis)
     total_binarias = sum(v.cat == LpInteger and v.lowBound == 0 and v.upBound == 1
                          for v in modelo.variables())
-    linha = dict(periodos=periodos, versao='fortalecida' if forte else 'original',
+    if subconjuntos:
+        nome_versao = 'ambos' if forte else 'subconjuntos'
+    else:
+        nome_versao = 'fortalecida' if forte else 'original'  # rótulos históricos
+    linha = dict(periodos=periodos, versao=nome_versao,
                  solver='Gurobi', gurobi_versao='.'.join(map(str, versao)),
                  threads=args.threads, seed=args.seed, tempo_limite_s=args.tempo,
                  mip_gap_parametro='default', tolerancias='default',
@@ -156,6 +161,7 @@ def executar(periodos, forte, args, pasta, versao):
                  disciplinas=len(dados), variaveis=len(modelo.variables()),
                  variaveis_binarias=total_binarias, restricoes=len(modelo.constraints),
                  cortes_adicionados=contagens['capacidade_arestas'],
+                 cortes_subconjuntos=contagens['subconjuntos'],
                  tempo_construcao_s=construcao, status='erro', pasta=str(pasta))
     (pasta / 'configuracao.json').write_text(
         json.dumps(linha, ensure_ascii=False, indent=2), encoding='utf-8')

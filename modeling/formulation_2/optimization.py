@@ -6,6 +6,7 @@ da grade do período: qualquer solução antiga pode ser renomeada dessa forma.
 """
 
 import argparse
+import copy
 import csv
 from datetime import datetime
 from itertools import combinations
@@ -51,7 +52,70 @@ def capacidade_sem_conflitos(dias, horas):
     return len(dias) * por_dia
 
 
-def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False):
+def separar_subconjunto_violado(disciplinas, codigos, z_relaxado, capacidade, usados):
+    """Busca gulosa determinística de um corte A10 violado na solução do PL."""
+    encontros = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    valores = {(i, j): z_relaxado[i, j].value() for i, j in z_relaxado}
+    melhor_violacao, melhor_subconjunto = 1e-6, None
+    for primeiro in codigos:
+        escolhidos = [primeiro]
+        restantes = set(codigos) - {primeiro}
+        excesso = encontros[primeiro] - capacidade
+        while restantes:
+            def ganho(i):
+                return encontros[i] - sum(
+                    min(encontros[i], encontros[j]) * valores[tuple(sorted((i, j)))]
+                    for j in escolhidos if disciplinas[i]['periodo'] != disciplinas[j]['periodo'])
+
+            proximo = max(restantes, key=lambda i: (ganho(i), i))
+            excesso += ganho(proximo)
+            escolhidos.append(proximo)
+            restantes.remove(proximo)
+            if (sum(encontros[i] for i in escolhidos) > capacidade and
+                    frozenset(escolhidos) not in usados and excesso > melhor_violacao):
+                melhor_violacao, melhor_subconjunto = excesso, tuple(sorted(escolhidos))
+    return melhor_subconjunto, melhor_violacao
+
+
+def adicionar_cortes_subconjuntos(modelo, disciplinas, z, capacidade, max_cortes):
+    """Separa cortes válidos A10 sobre uma cópia contínua do modelo."""
+    if max_cortes < 0:
+        raise ValueError('max_cortes_subconjuntos não pode ser negativo.')
+    if not max_cortes:
+        return 0
+    from pulp import PULP_CBC_CMD
+
+    codigos = [i for i in sorted(disciplinas) if disciplinas[i]['turmas'] == 1]
+    if sum(disciplinas[i]['creditos'] // 2 for i in codigos) <= capacidade:
+        return 0
+    relaxado = copy.deepcopy(modelo)
+    variaveis_relaxadas = {v.name: v for v in relaxado.variables()}
+    for variavel in variaveis_relaxadas.values():
+        variavel.cat = 'Continuous'
+    z_relaxado = {(i, j): variaveis_relaxadas[v.name] for (i, j), v in z.items()}
+    usados = set()
+    solver = PULP_CBC_CMD(msg=False, threads=1)
+    for numero in range(max_cortes):
+        if relaxado.solve(solver) != 1:
+            raise RuntimeError('Falha ao resolver o PL usado na separação de cortes.')
+        subconjunto, _ = separar_subconjunto_violado(
+            disciplinas, codigos, z_relaxado, capacidade, usados)
+        if subconjunto is None:
+            break
+        usados.add(frozenset(subconjunto))
+        encontros = {i: disciplinas[i]['creditos'] // 2 for i in subconjunto}
+        pares = [(i, j) for i, j in combinations(subconjunto, 2) if (i, j) in z]
+        excesso = sum(encontros.values()) - capacidade
+        nome = f'subconjunto_{numero}'
+        modelo += (lpSum(min(encontros[i], encontros[j]) * z[i, j] for i, j in pares)
+                   >= excesso, nome)
+        relaxado += (lpSum(min(encontros[i], encontros[j]) * z_relaxado[i, j]
+                           for i, j in pares) >= excesso, nome)
+    return len(usados)
+
+
+def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False,
+                     fortalecer_subconjuntos=False, max_cortes_subconjuntos=10):
     inicio = time.perf_counter()
     dias, horas = tuple(dias), tuple(horas)
     if not dias or len(set(dias)) != len(dias):
@@ -75,7 +139,7 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
                     abs(disciplinas[i]['periodo'] - disciplinas[j]['periodo']) * z[i, j]
                     for i, j in pares)
     contagens = dict(encontros=0, diario=0, grade=0, combinacao=0, conflito=0,
-                     capacidade=0, capacidade_arestas=0)
+                     capacidade=0, capacidade_arestas=0, subconjuntos=0)
 
     for i in codigos:
         encontros = disciplinas[i]['creditos'] // 2
@@ -148,6 +212,9 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
                     modelo += lpSum(min(encontros[i], encontros[j]) * z[i, j]
                                     for i, j in pares_grupo) >= excesso
                     contagens['capacidade_arestas'] += 1
+    if fortalecer_subconjuntos:
+        contagens['subconjuntos'] = adicionar_cortes_subconjuntos(
+            modelo, disciplinas, z, capacidade, max_cortes_subconjuntos)
     return modelo, (a, q, z), contagens, time.perf_counter() - inicio
 
 
@@ -294,12 +361,17 @@ def main():
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
     parser.add_argument('--fortalecer-capacidade', action='store_true',
                         help='adiciona cortes de capacidade por número de colisões')
+    parser.add_argument('--fortalecer-subconjuntos', action='store_true',
+                        help='separa cortes de colisão para subconjuntos de disciplinas')
+    parser.add_argument('--max-cortes-subconjuntos', type=int, default=10)
     args = parser.parse_args()
-    if args.tempo <= 0 or args.threads <= 0:
-        parser.error('--tempo e --threads devem ser positivos')
+    if args.tempo <= 0 or args.threads <= 0 or args.max_cortes_subconjuntos < 0:
+        parser.error('--tempo e --threads devem ser positivos; máximo de cortes não pode ser negativo')
     disciplinas = carregar_disciplinas(args.periodos, args.turmas)
     modelo, variaveis, contagens, construcao = construir_modelo(
-        disciplinas, fortalecer_capacidade=args.fortalecer_capacidade)
+        disciplinas, fortalecer_capacidade=args.fortalecer_capacidade,
+        fortalecer_subconjuntos=args.fortalecer_subconjuntos,
+        max_cortes_subconjuntos=args.max_cortes_subconjuntos)
     warm_start = inicializar_solucao(disciplinas, variaveis)
     args.saida.mkdir(parents=True, exist_ok=True)
     pasta_execucoes = args.saida / 'runs'
@@ -353,6 +425,8 @@ def main():
                     numero_periodos=len(set(args.periodos)), solver=args.solver,
                     threads=args.threads, warm_start=warm_start,
                     fortalecer_capacidade=args.fortalecer_capacidade,
+                    fortalecer_subconjuntos=args.fortalecer_subconjuntos,
+                    max_cortes_subconjuntos=args.max_cortes_subconjuntos,
                     limite_tempo_s=args.tempo,
                     tempo_construcao_s=construcao, tempo_resolucao_s=resolucao,
                     disciplinas=len(disciplinas), variaveis_a=len(variaveis[0]),
@@ -360,6 +434,7 @@ def main():
                     variaveis_total=len(modelo.variables()), restricoes_total=len(modelo.constraints),
                     restricoes_capacidade=contagens['capacidade'],
                     restricoes_capacidade_arestas=contagens['capacidade_arestas'], status=status,
+                    restricoes_subconjuntos=contagens['subconjuntos'],
                     objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
                     conflitos_efetivos=efetivos, conflitos_penalizados=penalizados,
                     nos=nos, hardware_usado=identificar_hardware(),

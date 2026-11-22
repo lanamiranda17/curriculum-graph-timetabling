@@ -1,0 +1,23 @@
+{
+  "periodos": 3,
+  "versao": "original",
+  "solver": "Gurobi",
+  "gurobi_versao": "13.0.3",
+  "threads": 1,
+  "seed": 1,
+  "tempo_limite_s": 2.0,
+  "mip_gap_parametro": "default",
+  "tolerancias": "default",
+  "warm_start": true,
+  "hash_dados": "38823403d92f3fe036309b8fcf120d8b907888d3170291aba427228caff20927",
+  "hash_objetivo": "9262d1ce9163f792b1c83013c9a82a8b6d6ad98dc36880c85223504aafd4b464",
+  "disciplinas": 17,
+  "variaveis": 861,
+  "variaveis_binarias": 861,
+  "restricoes": 3568,
+  "cortes_adicionados": 0,
+  "cortes_subconjuntos": 0,
+  "tempo_construcao_s": 0.1468346740002744,
+  "status": "erro",
+  "pasta": "/home/lana/Documentos/Ufla/6º período/PM/Trabalho PM/improve-model/experiments/formulation_2/second_stage/second_stage_20261122_092628_e06a17a6/P1-3_original"
+}
