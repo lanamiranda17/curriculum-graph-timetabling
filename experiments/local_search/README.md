@@ -30,9 +30,13 @@ Para comparar estratégias, filtre `results.csv` por `id_experimento`, `heuristi
 
 - `relocate_swap`: testa Relocate ****viável e neutro**** seguido de Swap ****viável****. Aceita os dois como uma única transição apenas se a grade final reduzir estritamente o objetivo.
 
+- `relocate_swap_amplo`: testa qualquer Relocate intermediário viável (neutro, melhorador ou de piora) seguido de Swap viável. Aceita somente a sequência completa quando o objetivo final é estritamente menor que o da grade antes do Relocate; o Swap pode piorar a grade intermediária.
+
 Cada estratégia usa **best improvement** com ordem determinística; empates mantêm o primeiro movimento ou sequência gerada. A busca composta calcula a igualdade de objetivos com `Fraction`, sem arredondamento. A grade intermediária é uma cópia e não vira solução definitiva. As soluções aceitas e a solução final passam pela validação completa.
 
 `--tempo` limita segundos de busca, `--iteracoes` limita varreduras completas e `--avaliacoes` limita movimentos candidatos processados. Na composta, `--sequencias` limita grades finais distintas avaliadas; grades finais duplicadas usam cache por iteração. `swaps_apos_relocate` inclui candidatos inviáveis; `sequencias_viaveis` inclui repetidas; `sequencias_avaliadas` conta as distintas; `sequencias_melhorias` conta sequências melhores encontradas, inclusive se a varredura for interrompida; `sequencias_aceitas` conta transições incorporadas.
+
+As colunas `relocates_*_avaliados` contam os Relocates intermediários viáveis explorados por categoria. `sequencias_melhorias_apos_relocate_*` conta as sequências viáveis cujo resultado final melhora a grade anterior ao Relocate, inclusive quando uma grade final repetida usa o cache. `sequencias_aceitas_apos_relocate_*` identifica a categoria do Relocate da melhor sequência incorporada. Nas linhas históricas, essas novas colunas ficam vazias; as contagens antigas são preservadas.
 
 `--politica-aceitacao melhor_parcial` é o padrão atual: se tempo, avaliações ou sequências interromperem uma varredura, aceita a melhor grade viável ****já encontrada**** se ela melhorar estritamente o objetivo e encerra. Na composta, somente uma sequência completa Relocate + Swap pode ser aceita; o Relocate neutro sozinho nunca é incorporado. `--politica-aceitacao varredura_completa` reproduz a regra histórica, que descarta a melhoria de uma varredura interrompida. As duas políticas fazem a mesma escolha quando a varredura termina normalmente. `varredura_interrompida=1` marca parada no meio da vizinhança; `melhoria_parcial_aceita=1` marca aceitação nesse ponto. `iteracoes` conta ****somente varreduras completas****, enquanto `melhorias_aceitas` inclui também eventual melhoria parcial. O `criterio_parada` continua sendo o limite atingido, mesmo quando uma melhoria parcial é aceita. `otimo_local` só significa que a vizinhança escolhida foi esgotada sem melhoria; não garante ótimo global.
 
@@ -86,13 +90,21 @@ Na raiz do repositório, execute uma estratégia sobre uma grade H1 ou H2 já sa
 
 ```
 
-O mesmo comando aceita `--estrategia swap`, `relocate` ou `combinada`. Para gerar automaticamente uma nova rodada comparativa, use `--comparar` com as pastas de entrada desejadas:
+O mesmo comando aceita `--estrategia swap`, `relocate`, `combinada` ou `relocate_swap_amplo`. Para gerar automaticamente uma nova rodada comparativa com todas as estratégias, use `--comparar` com as pastas de entrada desejadas:
 
 ```bash
 
 .pm-venv/bin/python -m heuristics.local_search --comparar --politica-aceitacao varredura_completa --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 
 ```
+
+Para comparar apenas as duas buscas compostas sobre a mesma grade e com os mesmos limites, use `--estrategias`:
+
+```bash
+.pm-venv/bin/python -m heuristics.local_search --comparar --estrategias relocate_swap relocate_swap_amplo --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+```
+
+O comando registra as duas buscas e uma linha `sem_busca` na mesma rodada em `comparisons/results.csv`. Use `--comparar-politicas` se também quiser executar as duas políticas de aceitação para cada estratégia.
 
 Para acrescentar uma auditoria, sem gerar novas grades:
 

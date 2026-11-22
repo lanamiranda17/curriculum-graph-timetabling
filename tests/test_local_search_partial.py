@@ -26,7 +26,8 @@ class TesteAceitacaoParcial(unittest.TestCase):
                        'B': {'periodo': 1, 'creditos': 2, 'turmas': 1, 'criticidade': 1},
                        'C': {'periodo': 2, 'creditos': 2, 'turmas': 1, 'criticidade': 1}}
         agenda = {('A', 1): ((0, 7),), ('B', 1): ((0, 9),), ('C', 1): ((0, 7),)}
-        for estrategia in ('swap', 'relocate', 'combinada', 'relocate_swap'):
+        for estrategia in ('swap', 'relocate', 'combinada', 'relocate_swap',
+                           'relocate_swap_amplo'):
             with self.subTest(estrategia=estrategia):
                 parametros = dict(tempo=5, iteracoes=10, avaliacoes=1000,
                                   sequencias=1000, dias=range(2), horas=(7, 9))
@@ -129,11 +130,11 @@ class TesteAceitacaoParcial(unittest.TestCase):
             raiz = Path(pasta_temp)
             destino, linhas, _ = comparar([H1_3], raiz, 5, 5, 660,
                                           comparar_politicas=True)
-            self.assertEqual(len(linhas), 9)
+            self.assertEqual(len(linhas), 11)
             metricas = ler_csv(raiz / 'metrics.csv', METRIC_COLUMNS)
             resultados = ler_csv(destino / 'results.csv', RESULT_COLUMNS)
             resumo = ler_csv(destino / 'summary.csv', SUMMARY_COLUMNS)
-            self.assertEqual((len(metricas), len(resultados), len(resumo)), (8, 9, 9))
+            self.assertEqual((len(metricas), len(resultados), len(resumo)), (10, 11, 11))
             self.assertEqual({r['politica_aceitacao'] for r in metricas},
                              {'melhor_parcial', 'varredura_completa'})
             chaves = {(r['estrategia'], r['politica_aceitacao']) for r in resumo}

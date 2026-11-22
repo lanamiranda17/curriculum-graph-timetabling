@@ -23,7 +23,8 @@ from heuristics.greedy import avaliar_solucao, colidem, exportar_resultado, vali
 
 RAIZ = Path(__file__).resolve().parents[1]
 ESTRATEGIAS_SIMPLES = ('swap', 'relocate', 'combinada')
-ESTRATEGIAS = (*ESTRATEGIAS_SIMPLES, 'relocate_swap')
+ESTRATEGIAS_COMPOSTAS = ('relocate_swap', 'relocate_swap_amplo')
+ESTRATEGIAS = (*ESTRATEGIAS_SIMPLES, *ESTRATEGIAS_COMPOSTAS)
 POLITICAS_ACEITACAO = ('melhor_parcial', 'varredura_completa')
 
 
@@ -117,10 +118,11 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
         raise ValueError(f'Estratégia desconhecida: {estrategia}')
     if politica_aceitacao not in POLITICAS_ACEITACAO:
         raise ValueError(f'Política de aceitação desconhecida: {politica_aceitacao}')
-    if estrategia == 'relocate_swap':
+    if estrategia in ESTRATEGIAS_COMPOSTAS:
         return buscar_composta(agenda_inicial, disciplinas, tempo=tempo,
                               iteracoes=iteracoes, avaliacoes=avaliacoes,
                               sequencias=sequencias,
+                              permitir_relocate_nao_neutro=(estrategia == 'relocate_swap_amplo'),
                               politica_aceitacao=politica_aceitacao,
                               dias=dias, horas=horas)
     pesos = OrdenacaoDinamica(disciplinas)
@@ -191,8 +193,9 @@ def buscar(agenda_inicial, disciplinas, estrategia, *, tempo=30.0,
 
 def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                    iteracoes=30, avaliacoes=10000, sequencias=10000,
-                   politica_aceitacao='melhor_parcial', dias=DIAS, horas=HORAS):
-    """Busca Relocate neutro seguido de Swap melhorador, como uma transição."""
+                   politica_aceitacao='melhor_parcial', dias=DIAS, horas=HORAS,
+                   permitir_relocate_nao_neutro=False):
+    """Busca Relocate seguido de Swap; o filtro intermediário é configurável."""
     pesos = OrdenacaoDinamica(disciplinas)
     agenda = {chave: tuple(sorted(encontros)) for chave, encontros in agenda_inicial.items()}
     objetivo, conflitos = avaliar_solucao(agenda, disciplinas, pesos)
@@ -200,7 +203,11 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                    'objetivo': objetivo, 'pesos': pesos}, disciplinas, dias, horas)
     inicial = objetivo
     inicio = time.perf_counter()
-    completas = movimentos = viaveis = neutros = swaps = 0
+    completas = movimentos = viaveis = swaps = 0
+    categorias = ('neutro', 'melhorador', 'piora')
+    relocates = {categoria: 0 for categoria in categorias}
+    melhorias_por_categoria = {categoria: 0 for categoria in categorias}
+    aceitas_por_categoria = {categoria: 0 for categoria in categorias}
     completas_viaveis = avaliadas = repetidas = melhorias = aceitas = 0
     historico = [objetivo]
     parada = None
@@ -210,6 +217,7 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
             parada = 'limite_iteracoes'
             break
         melhor = None
+        categoria_melhor = None
         melhor_objetivo = objetivo
         valores_finais = {}
         for relocate in gerar_movimentos(agenda, 'relocate', dias, horas):
@@ -225,9 +233,11 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                 continue
             viaveis += 1
             valor_intermediario, _ = avaliar_solucao(intermediaria, disciplinas, pesos)
-            if valor_intermediario != objetivo:  # Fraction: igualdade matemática exata.
+            if valor_intermediario != objetivo and not permitir_relocate_nao_neutro:
                 continue
-            neutros += 1
+            categoria = ('neutro' if valor_intermediario == objetivo else
+                         'melhorador' if valor_intermediario < objetivo else 'piora')
+            relocates[categoria] += 1
             for swap in gerar_movimentos(intermediaria, 'swap', dias, horas):
                 if time.perf_counter() - inicio >= tempo:
                     parada = 'limite_tempo'
@@ -255,9 +265,11 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                     avaliadas += 1
                 if valor < objetivo:
                     melhorias += 1
+                    melhorias_por_categoria[categoria] += 1
                 if valor < melhor_objetivo:
                     melhor = (final, pares)
                     melhor_objetivo = valor
+                    categoria_melhor = categoria
             if parada is not None:
                 break
         if parada is not None:
@@ -275,6 +287,7 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
                       disciplinas, dias, horas)
         agenda, objetivo, conflitos = final, melhor_objetivo, pares
         aceitas += 1
+        aceitas_por_categoria[categoria_melhor] += 1
         historico.append(objetivo)
         if varredura_interrompida:
             melhoria_parcial_aceita = True
@@ -291,12 +304,19 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
             'melhoria_parcial_aceita': int(melhoria_parcial_aceita),
             'tempo_busca_segundos': duracao, 'nao_alocada': None,
             'historico_objetivos': historico,
-            'relocates_neutros_avaliados': neutros, 'swaps_apos_relocate': swaps,
+            'relocates_neutros_avaliados': relocates['neutro'],
+            'relocates_melhoradores_avaliados': relocates['melhorador'],
+            'relocates_piora_avaliados': relocates['piora'],
+            'swaps_apos_relocate': swaps,
             'sequencias_viaveis': completas_viaveis,
             'sequencias_avaliadas': avaliadas,
             'sequencias_repetidas': repetidas,
             'sequencias_melhorias': melhorias,
             'sequencias_aceitas': aceitas,
+            **{f'sequencias_melhorias_apos_relocate_{categoria}':
+               melhorias_por_categoria[categoria] for categoria in categorias},
+            **{f'sequencias_aceitas_apos_relocate_{categoria}':
+               aceitas_por_categoria[categoria] for categoria in categorias},
             'limite_sequencias': sequencias}
 
 
@@ -426,7 +446,7 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
 
 def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
             sequencias=10000, politica_aceitacao='melhor_parcial',
-            comparar_politicas=False):
+            comparar_politicas=False, estrategias=None):
     """Acrescenta uma rodada ao histórico comum e recalcula o resumo."""
     experimento = f'{datetime.now():%Y%m%d_%H%M%S_%f}'
     linhas = []
@@ -456,7 +476,7 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
                        'limite_avaliacoes': avaliacoes, 'limite_sequencias': sequencias,
                        **{chave: '' for chave in COMPOUND_COLUMNS}})
         politicas = POLITICAS_ACEITACAO if comparar_politicas else (politica_aceitacao,)
-        for estrategia in ESTRATEGIAS:
+        for estrategia in ESTRATEGIAS if estrategias is None else estrategias:
             for politica in politicas:
                 registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
                                     avaliacoes, arquivo_turmas, sequencias,
@@ -477,6 +497,8 @@ def main():
                         help='Pastas runs/ de soluções viáveis H1 ou H2')
     parser.add_argument('--estrategia', choices=ESTRATEGIAS, default='combinada')
     parser.add_argument('--comparar', action='store_true')
+    parser.add_argument('--estrategias', nargs='+', choices=ESTRATEGIAS,
+                        help='Com --comparar, limita a rodada às estratégias indicadas')
     parser.add_argument('--comparar-politicas', action='store_true',
                         help='Com --comparar, executa as duas políticas sobre cada grade inicial')
     parser.add_argument('--politica-aceitacao', choices=POLITICAS_ACEITACAO,
@@ -494,11 +516,13 @@ def main():
         parser.error('--tempo, --iteracoes, --avaliacoes e --sequencias devem ser positivos')
     if args.comparar_politicas and not args.comparar:
         parser.error('--comparar-politicas requer --comparar')
+    if args.estrategias and not args.comparar:
+        parser.error('--estrategias requer --comparar')
     if args.comparar:
         destino, linhas, _ = comparar(args.execucoes, args.saida, args.tempo,
                                      args.iteracoes, args.avaliacoes, args.turmas,
                                      args.sequencias, args.politica_aceitacao,
-                                     args.comparar_politicas)
+                                     args.comparar_politicas, args.estrategias)
         for linha in linhas:
             print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]} '
                   f'{linha["politica_aceitacao"]}: '

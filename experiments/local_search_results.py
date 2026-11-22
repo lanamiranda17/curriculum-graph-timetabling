@@ -19,10 +19,18 @@ MAIN_COLUMNS = (
 )
 LIMIT_COLUMNS = ('limite_tempo_s', 'limite_iteracoes', 'limite_avaliacoes',
                  'limite_sequencias')
-COMPOUND_COLUMNS = ('relocates_neutros_avaliados', 'swaps_apos_relocate',
+COMPOUND_COLUMNS = ('relocates_neutros_avaliados',
+                    'relocates_melhoradores_avaliados',
+                    'relocates_piora_avaliados', 'swaps_apos_relocate',
                     'sequencias_viaveis', 'sequencias_avaliadas',
                     'sequencias_repetidas', 'sequencias_melhorias',
-                    'sequencias_aceitas')
+                    'sequencias_aceitas',
+                    'sequencias_melhorias_apos_relocate_neutro',
+                    'sequencias_melhorias_apos_relocate_melhorador',
+                    'sequencias_melhorias_apos_relocate_piora',
+                    'sequencias_aceitas_apos_relocate_neutro',
+                    'sequencias_aceitas_apos_relocate_melhorador',
+                    'sequencias_aceitas_apos_relocate_piora')
 METRIC_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS,
                   'status_validacao', 'id_experimento', 'id_execucao',
                   'id_solucao_inicial', 'pasta_resultados', 'data_hora')
