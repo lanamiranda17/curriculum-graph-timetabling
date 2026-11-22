@@ -87,6 +87,38 @@ deve usar `benchmark_third_stage.py` com Gurobi.
   o PL tem cerca de 60 mil linhas e cada nó é caro (154 nós em 300 s). Esses
   incumbentes não indicam a qualidade das formulações sob Gurobi.
 
+## Gurobi, 300 s, 1 thread, seed 1 (`benchmark_third_stage.py`)
+
+Execução `third_stage_20261122_170944_d94ef5a8`, na máquina da autora.
+
+| P | Configuração | Construção (s) | PL raiz | Bound raiz | Incumbente | Best bound | Gap | Nós | Status |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 3 | Agregada A9+A10 | 1,59 | 11,50 | 12,00 | 12,50 | 12,50 | 0% | 647 | Ótimo em 1,50 s |
+| 3 | Reduzida A9+A10+A11+A12 | 0,21 | 12,00 | — | 12,50 | 12,50 | 0% | 1 | Ótimo em 0,14 s |
+| 3 | Dia A9+A11+A12 | 0,08 | 12,00 | — | 12,50 | 12,50 | 0% | 1 | Ótimo em 0,17 s |
+| 3 | Dia A9+A10+A11+A12 | 0,24 | 12,00 | — | 12,50 | 12,50 | 0% | 1 | Ótimo em 0,19 s |
+| 7 | Agregada A9+A10 | 8,19 | 29,61 | 30,23 | 54,13 | 30,25 | 44,12% | 7.321 | Limite |
+| 7 | Reduzida A9+A10+A11+A12 | 18,34 | 34,97 | 36,22 | **52,67** | 36,27 | **31,14%** | 3.999 | Limite |
+| 7 | Dia A9+A11+A12 | 0,90 | 31,69 | 33,12 | 65,50 | 33,13 | 49,41% | 46 | Limite |
+| 7 | Dia A9+A10+A11+A12 | 92,02 | 36,95 | 38,25 | 60,78 | **38,33** | 36,93% | 24 | Limite |
+
+Em 3 períodos, a separação A10 não encontrou cortes violados após A11
+(`cortes_a10 = 0`).
+
+Leitura:
+
+- **3 períodos:** as três variantes novas provam o ótimo no nó raiz, cerca
+  de 10 vezes mais rápido que A9+A10.
+- **7 períodos:**
+  - *Reduzida:* melhor configuração global. Gap de 31,14% contra 44,12%, bound
+    +6,0 e o melhor incumbente em 300 s.
+  - *F2-D:* maior bound (38,33), mas cada nó custa cerca de 12 s (24 nós),
+    e o incumbente é pior.
+- **O gargalo permanece:** em todas as configurações o bound final quase não
+  sai do bound da raiz (36,22 → 36,27 e 38,25 → 38,33). O ganho vem da
+  formulação e dos cortes, não da árvore. Com o melhor incumbente conhecido
+  (51,78, 1 h, A9+A10), o gap mínimo possível com o melhor bound é de 26,0%.
+
 ## Limitações e próximos passos
 
 1. Rodar `benchmark_third_stage.py` com Gurobi: 300 s, 1 thread, seed 1, as
@@ -98,3 +130,33 @@ deve usar `benchmark_third_stage.py` com Gurobi.
 4. Mesmo com +25% no PL, o gap estrutural continua grande. Provar o ótimo de
    7 períodos provavelmente exige desigualdades sobre as classes de $y$
    (por exemplo, limites para empilhar $k$ disciplinas) ou decomposição.
+
+## Quarta etapa (em andamento): cortes estrela e projeção em z
+
+**Cortes estrela.** Para $i\in I^1$ e qualquer $S$:
+$\sum_{j\in S}z_{ij}-\sum_{j<k\in S}z_{jk}\le m_i$. A prova está em
+`projecao_z.py`. O corte vale para toda solução ótima, porque nela $z$ é o
+indicador exato de colisão, e exige horários disjuntos. A motivação veio do
+PL: por exemplo, GES101 (período 2, 2 encontros) aparecia com $z=1$ junto a
+5 disciplinas do período 4, o que é impossível na solução inteira.
+
+Separação gulosa no PL (HiGHS), 7 períodos:
+
+| Base | Antes | Depois | Rodadas | Cortes |
+|---|---:|---:|---:|---:|
+| Reduzida A9+A11 | 31,26 | 32,35 | 8 | 89 |
+| Reduzida A9+A10+A11 | 34,91 | 35,50 | 6 | 74 |
+| Dia A9+A11 | 31,39 | 32,13 | 3 | 36 |
+
+O ganho no PL é modesto, porque o PL redistribui o $z$ fracionário.
+
+**Projeção inteira em z.** Como o objetivo depende só de $z$,
+`projecao_z.py` resolve um mestre com $z$ binário, A11 e cobertura, e separa
+de forma exata A10 e as estrelas para $z$ inteiro. O resultado mede quanto
+essas famílias, juntas, conseguem limitar. Se o limite ficar próximo de 51,
+o caminho natural é uma **decomposição de Benders baseada em lógica**: o
+mestre escolhe $z$ e o subproblema verifica se existe uma grade cujas
+colisões estão contidas em $\{z=1\}$. Se não existir, entra o corte
+"no-good" $\sum_{z^*_{ij}=0}z_{ij}\ge1$ (restrito a um subconjunto
+inviável). Isso provaria o ótimo de forma exata. Em 3 períodos, a projeção
+fecha em 12,5 sem nenhum corte separado.
