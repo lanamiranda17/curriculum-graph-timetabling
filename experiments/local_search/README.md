@@ -86,25 +86,33 @@ O diagnóstico também encontrou uma limitação da função auxiliar de invers�
 Na raiz do repositório, execute uma estratégia sobre uma grade H1 ou H2 já salva:
 
 ```bash
+
 .pm-venv/bin/python -m heuristics.local_search --estrategia relocate_swap --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+
 ```
 
 O mesmo comando aceita `--estrategia swap`, `relocate` ou `combinada`. Para gerar automaticamente uma nova rodada comparativa com todas as estratégias, use `--comparar` com as pastas de entrada desejadas:
 
 ```bash
+
 .pm-venv/bin/python -m heuristics.local_search --comparar --politica-aceitacao varredura_completa --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+
 ```
 
 Para acrescentar uma auditoria, sem gerar novas grades:
 
 ```bash
+
 .pm-venv/bin/python -m experiments.diagnose_local_search --tempo 30 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+
 ```
 
 Para comparar **as duas políticas na mesma rodada**, sobre a mesma solução inicial e com limites iguais, use `--comparar-politicas` junto de `--comparar`. Por exemplo, uma rodada limitada por avaliações:
 
 ```bash
+
 .pm-venv/bin/python -m heuristics.local_search --comparar --comparar-politicas --tempo 10 --iteracoes 5 --avaliacoes 1000 --sequencias 1000 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+
 ```
 
 Para comparar um limite de tempo mais restrito, execute outra rodada com os mesmos arquivos de entrada e, por exemplo, `--tempo 1 --avaliacoes 20000 --sequencias 20000`. O `id_experimento` distingue as rodadas. `--comparar` sem `--comparar-politicas` executa apenas a política escolhida em `--politica-aceitacao` (por padrão, `melhor_parcial`). Os diagnósticos das vizinhanças simples também aceitam `--politica-aceitacao` e registram a política utilizada.

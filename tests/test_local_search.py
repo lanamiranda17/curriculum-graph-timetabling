@@ -114,19 +114,19 @@ class TesteBuscaLocal(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporario:
             raiz = Path(temporario) / 'local_search'
             pasta, linhas, resumo = comparar([H1, H2], raiz, 5, 5, 10000)
-            self.assertEqual(len(linhas), 12)
-            self.assertEqual(len(resumo), 12)
+            self.assertEqual(len(linhas), 10)
+            self.assertEqual(len(resumo), 10)
             for nome in ('results.csv', 'summary.csv'):
                 self.assertTrue((pasta / nome).is_file())
             self.assertFalse(any(item.is_dir() for item in pasta.iterdir()))
             with (pasta / 'results.csv').open(newline='') as arquivo:
                 resultados = list(csv.DictReader(arquivo))
-            self.assertEqual(len(resultados), 12)
+            self.assertEqual(len(resultados), 10)
             self.assertEqual(len({linha['id_experimento'] for linha in resultados}), 1)
-            self.assertEqual([linha['heuristica'] for linha in resultados[:6]], ['H1'] * 6)
-            self.assertEqual([linha['instancia'] for linha in resultados[:6]], ['P1-2-3'] * 6)
+            self.assertEqual([linha['heuristica'] for linha in resultados[:5]], ['H1'] * 5)
+            self.assertEqual([linha['instancia'] for linha in resultados[:5]], ['P1-2-3'] * 5)
             with (raiz / 'metrics.csv').open(newline='') as arquivo:
-                self.assertEqual(len(list(csv.DictReader(arquivo))), 10)
+                self.assertEqual(len(list(csv.DictReader(arquivo))), 8)
             for linha in linhas:
                 self.assertEqual(linha['status_validacao'], 'valida')
                 self.assertLessEqual(linha['objetivo_final'], linha['objetivo_inicial'])
@@ -137,11 +137,11 @@ class TesteBuscaLocal(unittest.TestCase):
             _, novas, _ = comparar([H1], raiz, 5, 5, 10000)
             with (pasta / 'results.csv').open(newline='') as arquivo:
                 acumulados = list(csv.DictReader(arquivo))
-            self.assertEqual(len(acumulados), 18)
+            self.assertEqual(len(acumulados), 15)
             self.assertEqual(len({linha['id_experimento'] for linha in acumulados}), 2)
             self.assertEqual(len({linha['id_experimento'] for linha in novas}), 1)
             with (pasta / 'summary.csv').open(newline='') as arquivo:
-                self.assertEqual(len(list(csv.DictReader(arquivo))), 18)
+                self.assertEqual(len(list(csv.DictReader(arquivo))), 15)
 
 
 if __name__ == '__main__':
