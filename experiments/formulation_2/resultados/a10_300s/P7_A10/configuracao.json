@@ -1,0 +1,23 @@
+{
+  "periodos": 7,
+  "versao": "subconjuntos",
+  "solver": "Gurobi",
+  "gurobi_versao": "13.0.3",
+  "threads": 1,
+  "seed": 1,
+  "tempo_limite_s": 300.0,
+  "mip_gap_parametro": "default",
+  "tolerancias": "default",
+  "warm_start": true,
+  "hash_dados": "fbba63b1f06f593f5908ed08c2661d3deae32f02c27aa22b555bd5c9576ac927",
+  "hash_objetivo": "0df610df288e8e25589eebe8a6fe01bb0dbdf656ec170ac15237dedc6dda3c58",
+  "disciplinas": 33,
+  "variaveis": 1940,
+  "variaveis_binarias": 1940,
+  "restricoes": 16404,
+  "cortes_adicionados": 0,
+  "cortes_subconjuntos": 10,
+  "tempo_construcao_s": 5.589843108988134,
+  "status": "erro",
+  "pasta": "a10_300s/P7_A10"
+}

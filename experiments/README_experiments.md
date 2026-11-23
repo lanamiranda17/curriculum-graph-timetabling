@@ -12,6 +12,8 @@ A [Formulação 1](../modeling/formulation_1/model.md) representa os conflitos e
 
 Os resultados ficam em `formulation_1/` e `formulation_2/`. Nas duas formulações, cada execução guarda o log e, quando há solução viável, `horarios.csv`; as métricas são registradas diretamente no respectivo `metrics.csv` consolidado. A Formulação 1 também guarda `instancia.lp`, e a Formulação 2 exporta `conflitos.csv` quando há solução viável.
 
+Os experimentos de fortalecimento da Formulação 2 (cortes A9–A11, reformulações e decomposição de Benders) estão em [`formulation_2/README.md`](formulation_2/README.md), com os resultados em `formulation_2/resultados/` e os scripts em `formulation_2/scripts/`.
+
 Na raiz do projeto, execute uma formulação de cada vez (exemplos):
 
 ```bash

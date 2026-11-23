@@ -1,4 +1,5 @@
 import csv
+from itertools import product
 import sys
 import tempfile
 import unittest
@@ -90,6 +91,89 @@ class TesteAlternativa(unittest.TestCase):
                 self.assertGreaterEqual(violacao, -1e-8)
             else:
                 self.assertAlmostEqual(violacao, 0)
+
+    def test_corte_por_colisoes_fortalece_relaxacao_sem_mudar_otimo(self):
+        # Cada período ocupa as quatro posições disponíveis. Juntos, os oito
+        # encontros exigem pelo menos quatro colisões entre encontros.
+        ds = {i: disciplina(p, creditos=4)
+              for i, p in (('A', 1), ('B', 1), ('C', 2), ('D', 2))}
+        resultados = {}
+        for forte in (False, True):
+            modelo, (_, _, z), contagens, _ = construir_modelo(
+                ds, dias=(0, 1), horas=(7, 9), fortalecer_capacidade=forte)
+            self.assertEqual(contagens['capacidade_arestas'], int(forte))
+            self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+            resultados[forte] = value(modelo.objective)
+            self.assertEqual(sum(round(v.value()) for v in z.values()), 2)
+        self.assertEqual(resultados, {False: 6, True: 6})
+
+        limites = {}
+        for forte in (False, True):
+            modelo, _, _, _ = construir_modelo(
+                ds, dias=(0, 1), horas=(7, 9), fortalecer_capacidade=forte)
+            for variavel in modelo.variables():
+                variavel.cat = 'Continuous'
+            self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+            limites[forte] = value(modelo.objective)
+        self.assertEqual(limites, {False: 3, True: 6})
+
+    def test_corte_por_colisoes_preserva_escolha_de_turma(self):
+        ds = {'A': disciplina(1, turmas=2), 'C': disciplina(1),
+              'B': disciplina(2)}
+        modelo, (a, q, z), contagens, _ = construir_modelo(
+            ds, dias=(0,), horas=(7, 8, 9), fortalecer_capacidade=True)
+        for chave in (('A', 1, 0, 7), ('A', 2, 0, 9),
+                      ('C', 1, 0, 9), ('B', 1, 0, 7)):
+            modelo += a[chave] == 1
+        self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+        self.assertEqual(contagens['capacidade_arestas'], 0)
+        self.assertEqual(q['A', 'B', 2, 1].value(), 1)
+        self.assertEqual(z['A', 'B'].value(), 0)
+
+    def test_subconjuntos_quatro_configuracoes_mantem_otimo(self):
+        ds = {i: disciplina(p, creditos=4)
+              for i, p in (('A', 1), ('B', 1), ('C', 2), ('D', 2))}
+        objetivos = {}
+        for capacidade, subconjuntos in product((False, True), repeat=2):
+            modelo, _, contagens, _ = construir_modelo(
+                ds, dias=(0, 1), horas=(7, 9),
+                fortalecer_capacidade=capacidade,
+                fortalecer_subconjuntos=subconjuntos, max_cortes_subconjuntos=2)
+            self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+            objetivos[capacidade, subconjuntos] = value(modelo.objective)
+            self.assertEqual(len(modelo.constraints), sum(contagens.values()))
+        self.assertEqual(set(objetivos.values()), {6})
+
+    def test_desigualdade_subconjunto_vale_para_horarios_enumerados(self):
+        # Quatro disciplinas com dois encontros cada, em dois dias e duas
+        # posições. As turmas 1 do mesmo período ocupam horários diferentes.
+        encontros = {'A': 2, 'B': 2, 'C': 2, 'D': 2}
+        pares = (('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D'))
+        avaliados = 0
+        for escolhas in product((7, 9), repeat=4):
+            oposto = lambda h: 9 if h == 7 else 7
+            agenda = {'A': (escolhas[0], escolhas[2]),
+                      'B': (oposto(escolhas[0]), oposto(escolhas[2])),
+                      'C': (escolhas[1], escolhas[3]),
+                      'D': (oposto(escolhas[1]), oposto(escolhas[3]))}
+            penalizados = sum(any(agenda[i][s] == agenda[j][s] for s in (0, 1))
+                              for i, j in pares)
+            self.assertGreaterEqual(2 * penalizados, sum(encontros.values()) - 4)
+            avaliados += 1
+        self.assertEqual(avaliados, 16)
+
+    def test_subconjuntos_nao_usa_turma_multipla_como_referencia(self):
+        ds = {'A': disciplina(1, turmas=2), 'C': disciplina(1),
+              'B': disciplina(2)}
+        modelo, (a, q, z), contagens, _ = construir_modelo(
+            ds, dias=(0,), horas=(7, 8, 9), fortalecer_subconjuntos=True)
+        for chave in (('A', 1, 0, 7), ('A', 2, 0, 9),
+                      ('C', 1, 0, 9), ('B', 1, 0, 7)):
+            modelo += a[chave] == 1
+        self.assertEqual(modelo.solve(PULP_CBC_CMD(msg=False, threads=1)), 1)
+        self.assertEqual(contagens['subconjuntos'], 0)
+        self.assertEqual(q['A', 'B', 2, 1].value(), 1)
+        self.assertEqual(z['A', 'B'].value(), 0)
 
 
 if __name__ == '__main__':

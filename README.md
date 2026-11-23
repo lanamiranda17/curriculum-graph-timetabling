@@ -61,3 +61,5 @@ python modeling/formulation_2/optimization.py --periodos 1 2 3 --tempo 120 --sol
 ```
 
 As execuções acrescentam métricas aos CSVs consolidados em `experiments/` e guardam as grades exportadas nas respectivas pastas `runs/`. Para localizar todos os arquivos, executar a validação cruzada e reproduzir comparações, consulte o [guia dos experimentos](experiments/README_experiments.md). O código experimental que não integra mais a versão atual, como a ILS, está identificado no [histórico da busca local](experiments/local_search/README.md).
+
+Os experimentos de fortalecimento da Formulação 2 (cortes A9–A11, reformulações e decomposição de Benders) estão descritos em [`experiments/formulation_2/README.md`](experiments/formulation_2/README.md).

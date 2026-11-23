@@ -6,6 +6,7 @@ da grade do período: qualquer solução antiga pode ser renomeada dessa forma.
 """
 
 import argparse
+import copy
 import csv
 from datetime import datetime
 from itertools import combinations
@@ -52,7 +53,293 @@ def capacidade_sem_conflitos(dias, horas):
     return len(dias) * por_dia
 
 
-def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
+def reduzir_horarios(horas):
+    """Representantes gulosos e mapa h -> representante (dominância exata).
+
+    O guloso escolhe o menor horário livre r e salta todo h <= r+1. A pré-imagem
+    de r é {r, r+1} ∩ H, uma clique; representantes distintos diferem em mais de
+    uma hora e não colidem. Ao mover todos os encontros para o representante, um
+    par só colide depois se já colidia antes, e choques na grade de referência
+    não são criados. Logo existe solução ótima usando só os representantes.
+    """
+    representantes, mapa, atual = [], {}, None
+    for h in sorted(horas):
+        if atual is None or h - atual > 1:
+            atual = h
+            representantes.append(h)
+        mapa[h] = atual
+    return tuple(representantes), mapa
+
+
+def separar_subconjunto_violado(disciplinas, codigos, z_relaxado, capacidade, usados):
+    """Busca gulosa determinística de um corte A10 violado na solução do PL."""
+    encontros = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    valores = {(i, j): z_relaxado[i, j].value() for i, j in z_relaxado}
+    melhor_violacao, melhor_subconjunto = 1e-6, None
+    for primeiro in codigos:
+        escolhidos = [primeiro]
+        restantes = set(codigos) - {primeiro}
+        excesso = encontros[primeiro] - capacidade
+        while restantes:
+            def ganho(i):
+                return encontros[i] - sum(
+                    min(encontros[i], encontros[j]) * valores[tuple(sorted((i, j)))]
+                    for j in escolhidos if disciplinas[i]['periodo'] != disciplinas[j]['periodo'])
+
+            proximo = max(restantes, key=lambda i: (ganho(i), i))
+            excesso += ganho(proximo)
+            escolhidos.append(proximo)
+            restantes.remove(proximo)
+            if (sum(encontros[i] for i in escolhidos) > capacidade and
+                    frozenset(escolhidos) not in usados and excesso > melhor_violacao):
+                melhor_violacao, melhor_subconjunto = excesso, tuple(sorted(escolhidos))
+    return melhor_subconjunto, melhor_violacao
+
+
+def adicionar_cortes_subconjuntos(modelo, disciplinas, z, capacidade, max_cortes):
+    """Separa cortes válidos A10 sobre uma cópia contínua do modelo."""
+    if max_cortes < 0:
+        raise ValueError('max_cortes_subconjuntos não pode ser negativo.')
+    if not max_cortes:
+        return 0
+    from pulp import PULP_CBC_CMD
+
+    codigos = [i for i in sorted(disciplinas) if disciplinas[i]['turmas'] == 1]
+    if sum(disciplinas[i]['creditos'] // 2 for i in codigos) <= capacidade:
+        return 0
+    relaxado = copy.deepcopy(modelo)
+    variaveis_relaxadas = {v.name: v for v in relaxado.variables()}
+    for variavel in variaveis_relaxadas.values():
+        variavel.cat = 'Continuous'
+    z_relaxado = {(i, j): variaveis_relaxadas[v.name] for (i, j), v in z.items()}
+    usados = set()
+    solver = PULP_CBC_CMD(msg=False, threads=1)
+    for numero in range(max_cortes):
+        if relaxado.solve(solver) != 1:
+            raise RuntimeError('Falha ao resolver o PL usado na separação de cortes.')
+        subconjunto, _ = separar_subconjunto_violado(
+            disciplinas, codigos, z_relaxado, capacidade, usados)
+        if subconjunto is None:
+            break
+        usados.add(frozenset(subconjunto))
+        encontros = {i: disciplinas[i]['creditos'] // 2 for i in subconjunto}
+        pares = [(i, j) for i, j in combinations(subconjunto, 2) if (i, j) in z]
+        excesso = sum(encontros.values()) - capacidade
+        nome = f'subconjunto_{numero}'
+        modelo += (lpSum(min(encontros[i], encontros[j]) * z[i, j] for i, j in pares)
+                   >= excesso, nome)
+        relaxado += (lpSum(min(encontros[i], encontros[j]) * z_relaxado[i, j]
+                           for i, j in pares) >= excesso, nome)
+    return len(usados)
+
+
+def adicionar_cortes_lider(modelo, disciplinas, z, capacidade, orientacoes=(1, -1)):
+    """A11: cortes líder/seguidor para disciplinas de turma única.
+
+    Exige horários disjuntos (cada clique é um único horário). Em cada posição
+    (dia, horário) ocupada, a líder é a disciplina de maior chave de período
+    (chave = sinal * período); as demais são seguidoras. g_ij conta encontros de
+    i que seguem a líder j. Ver a prova em model.md (A11).
+    """
+    codigos = [i for i in sorted(disciplinas) if disciplinas[i]['turmas'] == 1]
+    m = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    p = {i: disciplinas[i]['periodo'] for i in codigos}
+    total = 0
+    variaveis = {}
+    for sinal in orientacoes:
+        chave = {i: sinal * p[i] for i in codigos}
+        rotulo = 'gM' if sinal > 0 else 'gm'
+        g = {(i, j): LpVariable(f'{rotulo}_{i}_{j}', lowBound=0)
+             for i in codigos for j in codigos if chave[i] < chave[j]}
+        variaveis[rotulo] = g
+        seguidas = {i: [] for i in codigos}
+        lideradas = {j: [] for j in codigos}
+        for (i, j), var in g.items():
+            seguidas[i].append(var)
+            lideradas[j].append(var)
+            modelo += var <= min(m[i], m[j]) * z[tuple(sorted((i, j)))]
+            total += 1
+        for i in codigos:
+            if seguidas[i]:
+                modelo += lpSum(seguidas[i]) <= m[i]
+                total += 1
+        for j in codigos:
+            abaixo = len({p[i] for i in codigos if chave[i] < chave[j]})
+            if lideradas[j]:
+                modelo += lpSum(lideradas[j]) <= abaixo * (m[j] - lpSum(g[j, k] for k in codigos
+                                                                         if (j, k) in g))
+                total += 1
+        for limiar in sorted(set(chave.values())):
+            superior = {i for i in codigos if chave[i] >= limiar}
+            excesso = sum(m[i] for i in superior) - capacidade
+            if excesso > 0:
+                modelo += lpSum(v for (i, _), v in g.items() if i in superior) >= excesso
+                total += 1
+    return total, variaveis
+
+
+def adicionar_cortes_capacidade(modelo, disciplinas, z, capacidade, fortalecer_capacidade):
+    """A7 (sempre) e A9 (opcional) sobre as disciplinas de turma única."""
+    periodos = sorted({d['periodo'] for d in disciplinas.values()})
+    unicas = {p: [i for i in sorted(disciplinas) if disciplinas[i]['periodo'] == p
+                  and disciplinas[i]['turmas'] == 1] for p in periodos}
+    encontros_p = {p: sum(disciplinas[i]['creditos'] // 2 for i in unicas[p]) for p in periodos}
+    a7 = a9 = 0
+    for tamanho in range(2, len(periodos) + 1):
+        for grupo in combinations(periodos, tamanho):
+            cursos = [i for p in grupo for i in unicas[p]]
+            encontros = {i: disciplinas[i]['creditos'] // 2 for i in cursos}
+            excesso = sum(encontros.values()) - capacidade
+            if excesso <= 0:
+                continue
+            pares_grupo = [(i, j) for i, j in combinations(sorted(cursos), 2) if (i, j) in z]
+            if not pares_grupo:
+                continue
+            # A7: só grupos minimamente excedentes.
+            if not any(sum(encontros_p[p] for p in sub) > capacidade
+                       for sub in combinations(grupo, tamanho - 1)):
+                modelo += lpSum(z[i, j] for i, j in pares_grupo) >= 1
+                a7 += 1
+            if fortalecer_capacidade:
+                modelo += lpSum(min(encontros[i], encontros[j]) * z[i, j]
+                                for i, j in pares_grupo) >= excesso
+                a9 += 1
+    return a7, a9
+
+
+def disciplina_ancora(disciplinas):
+    """Disciplina de turma única com mais encontros (desempate pelo código)."""
+    candidatas = [i for i in disciplinas if disciplinas[i]['turmas'] == 1]
+    if not candidatas:
+        return None
+    return min(candidatas, key=lambda i: (-disciplinas[i]['creditos'], i))
+
+
+def construir_modelo_dia(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False,
+                         fortalecer_subconjuntos=False, max_cortes_subconjuntos=10,
+                         cortes_lider=False, quebrar_simetria=False):
+    """F2-D: reformulação por dia, sem identidade de horário (ver model.md, seção 9).
+
+    x_is: i tem encontro no dia s. y_ijs: i e j ocupam o mesmo horário no dia s.
+    Cada classe de equivalência de y num dia é um horário; o número de classes é
+    contado pelas líderes (disciplina de maior período da classe).
+    """
+    inicio = time.perf_counter()
+    dias = tuple(dias)
+    if any(d['turmas'] != 1 for d in disciplinas.values()):
+        raise ValueError('A formulação por dia exige uma turma por disciplina.')
+    representantes, _ = reduzir_horarios(horas)
+    por_dia = len(representantes)
+    capacidade = len(dias) * por_dia
+    codigos = sorted(disciplinas)
+    per = {i: disciplinas[i]['periodo'] for i in codigos}
+    m = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    periodos = sorted(set(per.values()))
+    pares = [(i, j) for i, j in combinations(codigos, 2) if per[i] != per[j]]
+    modelo = LpProblem('grade_curricular_por_dia', LpMinimize)
+    x = {(i, s): LpVariable(f'x_{i}_{s}', cat=LpBinary) for i in codigos for s in dias}
+    y = {(i, j, s): LpVariable(f'y_{i}_{j}_{s}', cat=LpBinary) for i, j in pares for s in dias}
+    l = {(i, s): LpVariable(f'l_{i}_{s}', lowBound=0, upBound=1) for i in codigos for s in dias}
+    z = {(i, j): LpVariable(f'z_{i}_{j}', cat=LpBinary) for i, j in pares}
+    modelo += lpSum((1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) /
+                    abs(per[i] - per[j]) * z[i, j] for i, j in pares)
+    contagens = dict(encontros=0, vinculo=0, parceiro=0, triangulo=0, lider=0, conflito=0,
+                     capacidade=0, capacidade_arestas=0, subconjuntos=0, cortes_lider=0)
+
+    def yy(i, j, s):
+        return y[(i, j, s)] if i < j else y[(j, i, s)]
+
+    for i in codigos:
+        if m[i] < 1 or m[i] > len(dias):
+            raise ValueError(f'Créditos incompatíveis com os dias: {i}')
+        modelo += lpSum(x[i, s] for s in dias) == m[i]
+        contagens['encontros'] += 1
+    for i, j in pares:
+        for s in dias:
+            modelo += y[i, j, s] <= x[i, s]
+            modelo += y[i, j, s] <= x[j, s]
+            modelo += y[i, j, s] <= z[i, j]
+            contagens['vinculo'] += 2
+            contagens['conflito'] += 1
+    # Cada encontro divide horário com no máximo uma disciplina de cada outro período.
+    for j in codigos:
+        for p in periodos:
+            outros = [i for i in codigos if per[i] == p]
+            if p == per[j] or not outros:
+                continue
+            for s in dias:
+                modelo += lpSum(yy(i, j, s) for i in outros) <= x[j, s]
+                contagens['parceiro'] += 1
+    # Transitividade nas triplas de três períodos distintos.
+    for i, j, k in combinations(codigos, 3):
+        if len({per[i], per[j], per[k]}) < 3:
+            continue
+        for s in dias:
+            modelo += yy(i, j, s) + yy(j, k, s) - yy(i, k, s) <= 1
+            modelo += yy(i, j, s) + yy(i, k, s) - yy(j, k, s) <= 1
+            modelo += yy(i, k, s) + yy(j, k, s) - yy(i, j, s) <= 1
+            contagens['triangulo'] += 3
+    # No máximo |representantes| horários por dia: conta-se uma líder por classe.
+    for s in dias:
+        for i in codigos:
+            acima = [yy(i, j, s) for j in codigos if per[j] > per[i]]
+            modelo += l[i, s] >= x[i, s] - lpSum(acima)
+        modelo += lpSum(l[i, s] for i in codigos) <= por_dia
+        contagens['lider'] += len(codigos) + 1
+    if quebrar_simetria:
+        ancora = disciplina_ancora(disciplinas)
+        for indice, s in enumerate(dias):
+            modelo += x[ancora, s] == int(indice < m[ancora])
+    contagens['capacidade'], contagens['capacidade_arestas'] = adicionar_cortes_capacidade(
+        modelo, disciplinas, z, capacidade, fortalecer_capacidade)
+    if cortes_lider:
+        contagens['cortes_lider'], _ = adicionar_cortes_lider(modelo, disciplinas, z, capacidade)
+    if fortalecer_subconjuntos:
+        contagens['subconjuntos'] = adicionar_cortes_subconjuntos(
+            modelo, disciplinas, z, capacidade, max_cortes_subconjuntos)
+    return modelo, (x, y, l, z), contagens, time.perf_counter() - inicio
+
+
+class _Valor:
+    """Valor fixo com a interface .value() das variáveis PuLP."""
+
+    def __init__(self, valor):
+        self._valor = valor
+
+    def value(self):
+        return self._valor
+
+
+def solucao_dia_para_grade(disciplinas, variaveis, dias=DIAS, horas=HORAS):
+    """Converte (x, y) em a[i,1,s,h]: cada classe de y recebe um horário representante."""
+    x, y, _, z = variaveis
+    representantes, _ = reduzir_horarios(horas)
+    a = {}
+    for s in dias:
+        presentes = sorted(i for i in disciplinas if x[i, s].value() > 0.5)
+        pai = {i: i for i in presentes}
+
+        def raiz(i):
+            while pai[i] != i:
+                pai[i] = pai[pai[i]]
+                i = pai[i]
+            return i
+
+        for (i, j, dia), var in y.items():
+            if dia == s and var.value() > 0.5:
+                pai[raiz(i)] = raiz(j)
+        classes = sorted({raiz(i) for i in presentes})
+        if len(classes) > len(representantes):
+            raise ValueError(f'Dia {s} com mais classes que horários disponíveis.')
+        horario = {c: representantes[k] for k, c in enumerate(classes)}
+        for i in presentes:
+            a[i, 1, s, horario[raiz(i)]] = _Valor(1)
+    return a, {}, z
+
+
+def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False,
+                     fortalecer_subconjuntos=False, max_cortes_subconjuntos=10,
+                     cortes_lider=False, quebrar_simetria=False):
     inicio = time.perf_counter()
     dias, horas = tuple(dias), tuple(horas)
     if not dias or len(set(dias)) != len(dias):
@@ -76,7 +363,8 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
                     abs(disciplinas[i]['periodo'] - disciplinas[j]['periodo']) * z[i, j]
                     for i, j in pares)
     contagens = dict(encontros=0, diario=0, grade=0, combinacao=0, conflito=0,
-                     capacidade=0)
+                     capacidade=0, capacidade_arestas=0, subconjuntos=0, cortes_lider=0,
+                     simetria=0)
 
     for i in codigos:
         encontros = disciplinas[i]['creditos'] // 2
@@ -129,12 +417,121 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
             if pares_grupo:
                 modelo += lpSum(z[i, j] for i, j in pares_grupo) >= 1
                 contagens['capacidade'] += 1
+
+    if fortalecer_capacidade:
+        # Para um conjunto de M encontros, são necessárias ao menos M-B
+        # colisões entre encontros. Um par (i,j) produz no máximo min(m_i,m_j)
+        # colisões, pois cada turma tem no máximo um encontro por dia.
+        # Aplicar somente às turmas únicas: seus z representam exatamente a
+        # possível colisão das turmas que compõem a grade de referência.
+        for tamanho in range(2, len(periodos) + 1):
+            for grupo in combinations(periodos, tamanho):
+                cursos = [i for p in grupo for i in unicas[p]]
+                encontros = {i: disciplinas[i]['creditos'] // 2 for i in cursos}
+                excesso = sum(encontros.values()) - capacidade
+                if excesso <= 0:
+                    continue
+                pares_grupo = [(i, j) for i, j in combinations(sorted(cursos), 2)
+                               if (i, j) in z]
+                if pares_grupo:
+                    modelo += lpSum(min(encontros[i], encontros[j]) * z[i, j]
+                                    for i, j in pares_grupo) >= excesso
+                    contagens['capacidade_arestas'] += 1
+    if cortes_lider:
+        # A11 só é válido quando horários distintos nunca colidem.
+        if any(len(c) > 1 for c in cliques):
+            raise ValueError('Cortes líder/seguidor exigem horários reduzidos (disjuntos).')
+        contagens['cortes_lider'], _ = adicionar_cortes_lider(modelo, disciplinas, z, capacidade)
+    if quebrar_simetria:
+        # Dias são intercambiáveis; com horários disjuntos, os horários de um dia também.
+        ancora = disciplina_ancora(disciplinas)
+        if ancora is not None:
+            encontros = disciplinas[ancora]['creditos'] // 2
+            disjuntos = all(len(c) == 1 for c in cliques)
+            for indice, s in enumerate(dias):
+                no_dia = lpSum(a[ancora, 1, s, h] for h in horas)
+                modelo += no_dia == int(indice < encontros)
+                if disjuntos and indice < encontros:
+                    modelo += a[ancora, 1, s, horas[0]] == 1
+            contagens['simetria'] = len(dias)
+    if fortalecer_subconjuntos:
+        contagens['subconjuntos'] = adicionar_cortes_subconjuntos(
+            modelo, disciplinas, z, capacidade, max_cortes_subconjuntos)
     return modelo, (a, q, z), contagens, time.perf_counter() - inicio
 
 
-def inicializar_solucao(disciplinas, variaveis, dias=DIAS, horas=HORAS):
-    """Entrega um incumbente viável ao MIP; o solver continua a otimizá-lo."""
+def inicializar_solucao(disciplinas, variaveis, dias=DIAS, horas=HORAS, reduzir=False,
+                        normalizar=False):
+    """Entrega um incumbente viável ao MIP; o solver continua a otimizá-lo.
+
+    Com reduzir=True, a agenda gulosa é construída nos horários completos e
+    mapeada para os representantes (nenhuma colisão nova; objetivo não piora).
+    Com normalizar=True, dias e horários são permutados para satisfazer a
+    quebra de simetria da disciplina âncora.
+    """
+    agenda = construir_agenda(disciplinas, dias, horas)
+    if agenda is None:
+        return False
+    dias = tuple(dias)
+    if reduzir:
+        representantes, mapa = reduzir_horarios(horas)
+        agenda = {k: [(s, mapa[h]) for s, h in v] for k, v in agenda.items()}
+        horas = representantes
+    if normalizar:
+        agenda = normalizar_agenda(disciplinas, agenda, dias, horas)
     a, q, z = variaveis
+    return _aplicar_agenda(disciplinas, agenda, a, q, z)
+
+
+def inicializar_solucao_dia(disciplinas, variaveis, dias=DIAS, horas=HORAS, normalizar=False):
+    """Mesma agenda gulosa, expressa nas variáveis x, y, l, z da formulação por dia."""
+    agenda = construir_agenda(disciplinas, dias, horas)
+    if agenda is None:
+        return False
+    representantes, mapa = reduzir_horarios(horas)
+    agenda = {k: [(s, mapa[h]) for s, h in v] for k, v in agenda.items()}
+    if normalizar:
+        agenda = normalizar_agenda(disciplinas, agenda, tuple(dias), representantes)
+    x, y, l, z = variaveis
+    posicao = {i: dict(agenda[i, 1]) for i in disciplinas}
+    for (i, s), var in x.items():
+        var.setInitialValue(int(s in posicao[i]))
+    for (i, j, s), var in y.items():
+        var.setInitialValue(int(s in posicao[i] and posicao[i][s] == posicao[j].get(s)))
+    for (i, j), var in z.items():
+        var.setInitialValue(int(any(posicao[j].get(s) == h for s, h in posicao[i].items())))
+    for (i, s), var in l.items():
+        lider = s in posicao[i] and not any(
+            disciplinas[j]['periodo'] > disciplinas[i]['periodo'] and posicao[j].get(s) == posicao[i][s]
+            for j in disciplinas)
+        var.setInitialValue(int(lider))
+    return True
+
+
+def normalizar_agenda(disciplinas, agenda, dias, horas):
+    """Permuta dias (e horários, se disjuntos) para a âncora ocupar o início."""
+    ancora = disciplina_ancora(disciplinas)
+    if ancora is None:
+        return agenda
+    dias_ancora = sorted(s for s, _ in agenda[ancora, 1])
+    ordem = dias_ancora + [s for s in dias if s not in dias_ancora]
+    novo_dia = {antigo: dias[k] for k, antigo in enumerate(ordem)}
+    horario_ancora = dict(agenda[ancora, 1])
+    disjuntos = all(abs(h - k) > 1 for h, k in combinations(sorted(horas), 2))
+
+    def novo_horario(s, h):
+        if not disjuntos or s not in horario_ancora:
+            return h
+        alvo = horas[0]
+        if h == horario_ancora[s]:
+            return alvo
+        return horario_ancora[s] if h == alvo else h
+
+    return {k: [(novo_dia[s], novo_horario(s, h)) for s, h in v] for k, v in agenda.items()}
+
+
+def construir_agenda(disciplinas, dias=DIAS, horas=HORAS):
+    """Agenda gulosa {(i, t): [(s, h), ...]} ou None se a construção falhar."""
     dias, horas = tuple(dias), tuple(sorted(horas))
     agenda = {}
     periodos = sorted({d['periodo'] for d in disciplinas.values()})
@@ -149,7 +546,7 @@ def inicializar_solucao(disciplinas, variaveis, dias=DIAS, horas=HORAS):
                 candidatos = [(len(ocupados[s]), s, h) for s in dias if s not in usados
                               for h in horas if all(abs(h - k) > 1 for k in ocupados[s])]
                 if not candidatos:
-                    return False
+                    return None
                 def custo(candidato):
                     carga, s, h = candidato
                     adicional = 0.0
@@ -170,7 +567,10 @@ def inicializar_solucao(disciplinas, variaveis, dias=DIAS, horas=HORAS):
     for i, dados in disciplinas.items():
         for t in range(2, dados['turmas'] + 1):
             agenda[i, t] = [(s, horas[0]) for s in dias[:dados['creditos'] // 2]]
+    return agenda
 
+
+def _aplicar_agenda(disciplinas, agenda, a, q, z):
     def colidem(i, t, j, u):
         return any(s == v and abs(h - k) <= 1
                    for s, h in agenda[i, t] for v, k in agenda[j, u])
@@ -285,12 +685,45 @@ def main():
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
+    parser.add_argument('--fortalecer-capacidade', action='store_true',
+                        help='adiciona cortes de capacidade por número de colisões')
+    parser.add_argument('--fortalecer-subconjuntos', action='store_true',
+                        help='separa cortes de colisão para subconjuntos de disciplinas')
+    parser.add_argument('--max-cortes-subconjuntos', type=int, default=10)
+    parser.add_argument('--formulacao', choices=('agregada', 'dia'), default='agregada',
+                        help='agregada: modelo original (a, q, z); dia: reformulação F2-D')
+    parser.add_argument('--horarios-reduzidos', action='store_true',
+                        help='usa só os horários representantes (dominância exata)')
+    parser.add_argument('--cortes-lider', action='store_true',
+                        help='adiciona cortes líder/seguidor A11 (exige horários disjuntos)')
+    parser.add_argument('--quebrar-simetria', action='store_true',
+                        help='fixa dias (e horários, se disjuntos) da disciplina âncora')
+    parser.add_argument('--gurobi-param', action='append', default=[], metavar='NOME=VALOR',
+                        help='parâmetro extra do Gurobi, por exemplo Symmetry=2')
     args = parser.parse_args()
-    if args.tempo <= 0 or args.threads <= 0:
-        parser.error('--tempo e --threads devem ser positivos')
+    if args.tempo <= 0 or args.threads <= 0 or args.max_cortes_subconjuntos < 0:
+        parser.error('--tempo e --threads devem ser positivos; máximo de cortes não pode ser negativo')
     disciplinas = carregar_disciplinas(args.periodos, args.turmas)
-    modelo, variaveis, contagens, construcao = construir_modelo(disciplinas)
-    warm_start = inicializar_solucao(disciplinas, variaveis)
+    opcoes = dict(fortalecer_capacidade=args.fortalecer_capacidade,
+                  fortalecer_subconjuntos=args.fortalecer_subconjuntos,
+                  max_cortes_subconjuntos=args.max_cortes_subconjuntos,
+                  cortes_lider=args.cortes_lider, quebrar_simetria=args.quebrar_simetria)
+    if args.formulacao == 'dia':
+        modelo, variaveis, contagens, construcao = construir_modelo_dia(disciplinas, **opcoes)
+        warm_start = inicializar_solucao_dia(disciplinas, variaveis,
+                                             normalizar=args.quebrar_simetria)
+    else:
+        horas = reduzir_horarios(HORAS)[0] if args.horarios_reduzidos else HORAS
+        modelo, variaveis, contagens, construcao = construir_modelo(
+            disciplinas, horas=horas, **opcoes)
+        warm_start = inicializar_solucao(disciplinas, variaveis, reduzir=args.horarios_reduzidos,
+                                         normalizar=args.quebrar_simetria)
+    extras = {}
+    for item in args.gurobi_param:
+        nome, _, valor = item.partition('=')
+        if not nome or not valor:
+            parser.error(f'--gurobi-param inválido: {item}')
+        extras[nome] = float(valor) if re.fullmatch(r'-?\d*\.\d+(e-?\d+)?', valor) else int(valor)
     args.saida.mkdir(parents=True, exist_ok=True)
     pasta_execucoes = args.saida / 'runs'
     pasta_execucoes.mkdir(exist_ok=True)
@@ -306,7 +739,7 @@ def main():
         solver = GUROBI(msg=False, timeLimit=args.tempo, logPath=str(log),
                         warmStart=warm_start,
                         manageEnv=True, envOptions={'LogToConsole': 0},
-                        OutputFlag=1, LogToConsole=0, Threads=args.threads)
+                        OutputFlag=1, LogToConsole=0, Threads=args.threads, **extras)
     print('A barra representa o tempo utilizado do limite, não o progresso da otimização.', flush=True)
     inicio = time.perf_counter()
     parar = threading.Event()
@@ -340,15 +773,27 @@ def main():
                 gurobi_solver.close()
     efetivos = penalizados = None
     if objetivo is not None:
-        efetivos, penalizados = validar_e_exportar(pasta, disciplinas, variaveis, objetivo)
+        grade = (solucao_dia_para_grade(disciplinas, variaveis) if args.formulacao == 'dia'
+                 else variaveis)
+        efetivos, penalizados = validar_e_exportar(pasta, disciplinas, grade, objetivo)
     metricas = dict(periodos=' '.join(map(str, sorted(set(args.periodos)))),
                     numero_periodos=len(set(args.periodos)), solver=args.solver,
-                    threads=args.threads, warm_start=warm_start, limite_tempo_s=args.tempo,
+                    threads=args.threads, warm_start=warm_start,
+                    fortalecer_capacidade=args.fortalecer_capacidade,
+                    fortalecer_subconjuntos=args.fortalecer_subconjuntos,
+                    max_cortes_subconjuntos=args.max_cortes_subconjuntos,
+                    formulacao=args.formulacao, horarios_reduzidos=args.horarios_reduzidos,
+                    cortes_lider=args.cortes_lider, quebrar_simetria=args.quebrar_simetria,
+                    gurobi_params=' '.join(args.gurobi_param),
+                    restricoes_lider=contagens['cortes_lider'],
+                    limite_tempo_s=args.tempo,
                     tempo_construcao_s=construcao, tempo_resolucao_s=resolucao,
                     disciplinas=len(disciplinas), variaveis_a=len(variaveis[0]),
-                    variaveis_q=len(variaveis[1]), variaveis_z=len(variaveis[2]),
+                    variaveis_q=len(variaveis[1]), variaveis_z=len(variaveis[-1]),
                     variaveis_total=len(modelo.variables()), restricoes_total=len(modelo.constraints),
-                    restricoes_capacidade=contagens['capacidade'], status=status,
+                    restricoes_capacidade=contagens['capacidade'],
+                    restricoes_capacidade_arestas=contagens['capacidade_arestas'], status=status,
+                    restricoes_subconjuntos=contagens['subconjuntos'],
                     objetivo=objetivo, melhor_limite=limite, gap_percentual=gap,
                     conflitos_efetivos=efetivos, conflitos_penalizados=penalizados,
                     nos=nos, hardware_usado=identificar_hardware(),
