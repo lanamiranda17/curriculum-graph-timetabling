@@ -418,6 +418,16 @@ preguiçosas em cada solução inteira, e como cortes de usuário no nó raiz.
 **Subproblema (CP-SAT).** Dado $z^\*$ inteiro sem cortes violados, existe
 uma grade com horários representantes (A1–A3, A12) em que só colidem pares
 com $z^\*_{ij}=1$?
+
+O subproblema é modelado em CP-SAT na forma por dia da seção 9.3, com $y$
+apenas para os pares permitidos: transitividade, no máximo uma parceira por
+período, até $|R|$ líderes por dia e dias da âncora fixados. Ele não tem
+simetria entre horários. A versão inicial, com posições explícitas, não
+decidia em 60 s na instância de 7 períodos.
+
+Se o CP-SAT não decide dentro do limite, a execução é **interrompida com
+erro**; uma solução nunca é aceita sem certificado. No filtro de remoção, uma
+disciplina só é retirada quando o restante é *provadamente* inviável.
 - **Se existe:** a solução é aceita. A grade colide no máximo nesses pares,
   então o seu custo real é no máximo $w\cdot z^\*$.
 - **Se não existe:** o filtro de remoção encontra um subconjunto inviável
