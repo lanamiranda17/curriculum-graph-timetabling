@@ -70,8 +70,10 @@ Na raiz de cada experimento estão `metricas.csv` e, quando existem,
 `relaxacoes.csv` (valor do PL) e os gráficos `P7_best_bound.png` e
 `P7_gap_percentual.png`.
 
-Os experimentos 6 a 8 foram executados na máquina da autora. Deles estão
-versionados os CSVs de resultado e um trecho do log final do F2-B.
+Os experimentos 6 a 8 foram executados na máquina da autora.
+`reformulacoes_300s/` tem uma subpasta por configuração, com log e grade.
+`benders_30min/` tem o `gurobi.log` completo e a grade validada
+(`horarios.csv`, `conflitos.csv`).
 
 As execuções intermediárias e repetidas, os relatórios gerados
 automaticamente e os gráficos secundários foram retirados da árvore, mas
