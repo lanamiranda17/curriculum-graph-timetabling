@@ -1,0 +1,80 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Nov 22 17:09:45 2026
+
+Set parameter LogFile to value "/home/lana/Documentos/Ufla/6º período/PM/Trabalho PM/improve-model/experiments/formulation_2/third_stage/third_stage_20261122_170944_d94ef5a8/P3_agregada_A9A10/gurobi.log"
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 26.04.1 LTS")
+
+CPU model: Intel(R) Core(TM) i3-8130U CPU @ 2.20GHz, instruction set [SSE2|AVX|AVX2]
+Thread count: 2 physical cores, 4 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  300
+LogToConsole  0
+Seed  1
+Threads  1
+
+Optimize a model with 3579 rows, 861 columns and 20381 nonzeros (Min)
+Model fingerprint: 0x01be5409
+Model has 96 linear objective coefficients
+Variable types: 0 continuous, 861 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+00]
+  Objective range  [5e-01, 2e+01]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 9e+00]
+
+Loaded user MIP start with objective 21
+
+Presolve removed 1031 rows and 342 columns
+Presolve time: 0.04s
+Presolved: 2548 rows, 519 columns, 9068 nonzeros
+Variable types: 0 continuous, 519 integer (519 binary)
+
+Root relaxation: objective 1.150000e+01, 201 iterations, 0.01 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   11.50000    0   29   21.00000   11.50000  45.2%     -    0s
+     0     0   11.50000    0   53   21.00000   11.50000  45.2%     -    0s
+     0     0   11.50000    0   35   21.00000   11.50000  45.2%     -    0s
+     0     0   11.50000    0   46   21.00000   11.50000  45.2%     -    0s
+     0     0   11.50000    0   46   21.00000   11.50000  45.2%     -    0s
+H    0     0                      20.0000000   11.50000  42.5%     -    0s
+H    0     0                      14.0000000   11.50000  17.9%     -    0s
+     0     0   12.00000    0   46   14.00000   12.00000  14.3%     -    0s
+     0     0   12.00000    0   41   14.00000   12.00000  14.3%     -    0s
+     0     0   12.00000    0   10   14.00000   12.00000  14.3%     -    0s
+H    0     0                      13.0000000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   24   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   31   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   21   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   12   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   10   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   12   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   12   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   12   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   16   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   13   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0    6   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   19   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   14   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   14   13.00000   12.00000  7.69%     -    0s
+     0     0   12.00000    0   14   13.00000   12.00000  7.69%     -    0s
+     0     2   12.00000    0   14   13.00000   12.00000  7.69%     -    0s
+H  644   161                      12.5000000   12.00000  4.00%  24.5    1s
+
+Explored 647 nodes (20548 simplex iterations) in 1.50 seconds (1.07 work units)
+Thread count was 1 (of 4 available processors)
+
+Solution count 5: 12.5 13 14 ... 21
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.250000000000e+01, best bound 1.250000000000e+01, gap 0.0000%
+
+User-callback calls 2506, time in user-callback 0.01 sec

@@ -20,3 +20,9 @@ gurobi*/
 *.lic
 *.pem
 *.key
+# Resultados individuais dos experimentos
+experiments/formulation_1/runs/
+experiments/formulation_2/runs/
+experiments/heuristic_h1/runs/
+experiments/heuristic_h2/runs/
+experiments/local_search/runs
