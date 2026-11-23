@@ -671,7 +671,7 @@ def main():
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/resultados/execucoes_avulsas')
     parser.add_argument('--fortalecer-capacidade', action='store_true',
                         help='adiciona cortes de capacidade por número de colisões')
     parser.add_argument('--fortalecer-subconjuntos', action='store_true',

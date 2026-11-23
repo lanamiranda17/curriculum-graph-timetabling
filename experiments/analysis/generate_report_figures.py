@@ -21,7 +21,7 @@ TABELAS = ANALISE / 'tables'
 FIGURAS = ANALISE / 'figures'
 FONTES = (
     ('Formulação 1 — Modelo por pares de conflitos', RAIZ / 'experiments/formulation_1/metrics.csv'),
-    ('Formulação 2 — Modelo agregado com fortalecimento', RAIZ / 'experiments/formulation_2/metrics.csv'),
+    ('Formulação 2 — Modelo agregado com fortalecimento', RAIZ / 'experiments/formulation_2/resultados/execucoes_avulsas/metrics.csv'),
 )
 COLUNAS = (
     'execucao_id', 'formulacao', 'numero_periodos', 'periodos', 'solver',

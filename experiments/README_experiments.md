@@ -4,8 +4,8 @@
 |---|---|
 | `formulation_1/runs/` | Execuções da **Formulação 1 — Modelo por pares de conflitos**, com instância LP, logs e horários disponíveis. |
 | `formulation_1/metrics.csv` | Métricas consolidadas da Formulação 1. |
-| `formulation_2/runs/` | Execuções da **Formulação 2 — Modelo agregado com fortalecimento**, com logs, horários, conflitos e métricas individuais. |
-| `formulation_2/metrics.csv` | Métricas consolidadas da Formulação 2. |
+| `formulation_2/README.md` | Guia da **Formulação 2 — Modelo agregado com fortalecimento**: melhorias implementadas, scripts, pastas de resultados e conclusões. |
+| `formulation_2/resultados/execucoes_avulsas/` | Execuções avulsas da Formulação 2 (`runs/`) e métricas consolidadas (`metrics.csv`). |
 | `analysis/figures/` e `analysis/tables/` | Figuras e tabelas da análise experimental. |
 
 ## Colunas dos arquivos de métricas

@@ -368,11 +368,11 @@ def main():
                         help='horarios.csv de outra execução, usado como solução inicial')
     parser.add_argument('--workers-subproblema', type=int, default=4,
                         help='threads do CP-SAT no subproblema')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/benders')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes')
     args = parser.parse_args()
     periodos = list(range(1, args.periodos[0] + 1)) if len(args.periodos) == 1 else args.periodos
     d = carregar_disciplinas(periodos)
-    pasta = args.saida / f'P{len(periodos)}_{datetime.now():%Y%m%d_%H%M%S}'
+    pasta = args.saida / f'benders_P{len(periodos)}_{datetime.now():%Y%m%d_%H%M%S}'
     pasta.mkdir(parents=True)
     resultado, z, grade = resolver(d, tempo=args.tempo, threads=args.threads, seed=args.seed,
                                    log=pasta / 'gurobi.log',

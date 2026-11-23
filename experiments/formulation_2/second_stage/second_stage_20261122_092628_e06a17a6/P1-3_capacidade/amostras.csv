@@ -1,9 +1,0 @@
-tempo_s,tipo,incumbent,best_bound,gap_percentual,nos,solucoes
-0,amostra,,,,,
-10,fora_da_execucao,,,,,
-30,fora_da_execucao,,,,,
-60,fora_da_execucao,,,,,
-120,fora_da_execucao,,,,,
-180,fora_da_execucao,,,,,
-240,fora_da_execucao,,,,,
-300,fora_da_execucao,,,,,

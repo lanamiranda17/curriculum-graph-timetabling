@@ -85,7 +85,7 @@ Durante a resolução, a barra do terminal mostra **tempo consumido em relação
 ## Saídas e documentação
 
 - Formulação 1: [`experiments/formulation_1/metrics.csv`](experiments/formulation_1/metrics.csv) e subpastas em `experiments/formulation_1/runs/`. Cada execução salva `instancia.lp`, log e `horarios.csv` quando há solução viável.
-- Formulação 2: [`experiments/formulation_2/metrics.csv`](experiments/formulation_2/metrics.csv) e subpastas em `experiments/formulation_2/runs/`. Cada execução salva log, métricas próprias, `horarios.csv` e `conflitos.csv` quando há solução viável.
+- Formulação 2: [`experiments/formulation_2/resultados/execucoes_avulsas/metrics.csv`](experiments/formulation_2/resultados/execucoes_avulsas/metrics.csv) e subpastas em `experiments/formulation_2/resultados/execucoes_avulsas/runs/`; experimentos de fortalecimento descritos em [`experiments/formulation_2/README.md`](experiments/formulation_2/README.md). Cada execução salva log, métricas próprias, `horarios.csv` e `conflitos.csv` quando há solução viável.
 - O [guia dos experimentos](experiments/README_experiments.md) documenta o hardware dos registros históricos e explica como localizar seus logs.
 - Documentos de entrega e relatório futuro: [`docs/README.md`](docs/README.md). O relatório experimental atual **ainda não foi produzido**.
 
