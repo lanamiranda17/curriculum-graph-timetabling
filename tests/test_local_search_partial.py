@@ -128,7 +128,9 @@ class TesteAceitacaoParcial(unittest.TestCase):
         with tempfile.TemporaryDirectory() as pasta_temp:
             raiz = Path(pasta_temp)
             destino, linhas, _ = comparar([H1_3], raiz, 5, 5, 660,
-                                          comparar_politicas=True)
+                                          comparar_politicas=True,
+                                          estrategias=('swap', 'relocate',
+                                                       'combinada', 'relocate_swap'))
             self.assertEqual(len(linhas), 9)
             metricas = ler_csv(raiz / 'metrics.csv', METRIC_COLUMNS)
             resultados = ler_csv(destino / 'results.csv', RESULT_COLUMNS)

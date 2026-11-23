@@ -19,14 +19,27 @@ MAIN_COLUMNS = (
 )
 LIMIT_COLUMNS = ('limite_tempo_s', 'limite_iteracoes', 'limite_avaliacoes',
                  'limite_sequencias')
-COMPOUND_COLUMNS = ('relocates_neutros_avaliados', 'swaps_apos_relocate',
+COMPOUND_COLUMNS = ('relocates_neutros_avaliados',
+                    'relocates_melhoradores_avaliados',
+                    'relocates_piora_avaliados', 'swaps_apos_relocate',
                     'sequencias_viaveis', 'sequencias_avaliadas',
                     'sequencias_repetidas', 'sequencias_melhorias',
-                    'sequencias_aceitas')
-METRIC_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS,
+                    'sequencias_aceitas',
+                    'sequencias_melhorias_apos_relocate_neutro',
+                    'sequencias_melhorias_apos_relocate_melhorador',
+                    'sequencias_melhorias_apos_relocate_piora',
+                    'sequencias_aceitas_apos_relocate_neutro',
+                    'sequencias_aceitas_apos_relocate_melhorador',
+                    'sequencias_aceitas_apos_relocate_piora')
+ILS_COLUMNS = ('ils_seed', 'ils_estrategia_interna', 'ils_perturbacoes',
+               'ils_iteracoes', 'ils_perturbacoes_bem_sucedidas',
+               'ils_melhorias_globais', 'ils_perturbacoes_incompletas',
+               'ils_tentativas', 'ils_limite_iteracoes',
+               'ils_limite_tentativas_perturbacao')
+METRIC_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS, *ILS_COLUMNS,
                   'status_validacao', 'id_experimento', 'id_execucao',
                   'id_solucao_inicial', 'pasta_resultados', 'data_hora')
-RESULT_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS,
+RESULT_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS, *ILS_COLUMNS,
                   'status_validacao', 'objetivo_exato', 'status_exato',
                   'limite_inferior', 'solver_exato', 'id_experimento',
                   'id_execucao', 'id_solucao_inicial', 'pasta_resultados',

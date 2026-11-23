@@ -113,7 +113,9 @@ class TesteBuscaLocal(unittest.TestCase):
     def test_comparacao_exporta_ambas_heuristicas(self):
         with tempfile.TemporaryDirectory() as temporario:
             raiz = Path(temporario) / 'local_search'
-            pasta, linhas, resumo = comparar([H1, H2], raiz, 5, 5, 10000)
+            pasta, linhas, resumo = comparar(
+                [H1, H2], raiz, 5, 5, 10000,
+                estrategias=('swap', 'relocate', 'combinada', 'relocate_swap'))
             self.assertEqual(len(linhas), 10)
             self.assertEqual(len(resumo), 10)
             for nome in ('results.csv', 'summary.csv'):
@@ -134,7 +136,9 @@ class TesteBuscaLocal(unittest.TestCase):
                     saida = raiz / 'runs' / linha['id_execucao']
                     self.assertTrue((saida / 'horarios.csv').is_file())
                     self.assertTrue((saida / 'conflitos.csv').is_file())
-            _, novas, _ = comparar([H1], raiz, 5, 5, 10000)
+            _, novas, _ = comparar(
+                [H1], raiz, 5, 5, 10000,
+                estrategias=('swap', 'relocate', 'combinada', 'relocate_swap'))
             with (pasta / 'results.csv').open(newline='') as arquivo:
                 acumulados = list(csv.DictReader(arquivo))
             self.assertEqual(len(acumulados), 15)

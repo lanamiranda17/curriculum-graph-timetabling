@@ -26,6 +26,11 @@ Para comparar estratégias, filtre `results.csv` por `id_experimento`, `heuristi
 - `relocate`: realoca um encontro para outro início permitido.
 - `combinada`: escolhe o melhor movimento de Swap ou Relocate em cada varredura.
 - `relocate_swap`: testa Relocate **viável e neutro** seguido de Swap **viável**. Aceita os dois como uma única transição apenas se a grade final reduzir estritamente o objetivo.
+- `ils`: executa a busca local interna, perturba a melhor grade com Relocates ou Swaps viáveis e intensifica novamente. A melhor grade global é preservada mesmo quando uma perturbação piora o objetivo.
+
+Na ILS, `--estrategia-interna` escolhe `combinada` (padrão), `swap`, `relocate` ou `relocate_swap`. `--perturbacoes` define quantos movimentos viáveis formam cada perturbação; `--iteracoes-ils` limita os ciclos externos; `--seed` torna a seleção pseudoaleatória reproduzível; `--tentativas-perturbacao` limita as tentativas por ciclo. Se a perturbação não puder ser completada, a incumbente permanece válida e a falha aparece em `ils_perturbacoes_incompletas` e no critério de parada. O movimento inverso imediato é evitado.
+
+O limite `--tempo` cobre a ILS inteira. Os limites `--avaliacoes`, `--iteracoes` e, quando a estratégia interna é composta, `--sequencias` são compartilhados entre todas as buscas locais internas. `iteracoes` e `candidatos_avaliados` somam o trabalho dessas buscas; `ils_iteracoes`, `ils_perturbacoes_bem_sucedidas` e `ils_melhorias_globais` descrevem o ciclo externo. Os movimentos tentados na perturbação são registrados em `ils_tentativas`. Os registros antigos mantêm as mesmas informações e têm as novas colunas da ILS vazias.
 
 Cada estratégia usa *best improvement* com ordem determinística; empates mantêm o primeiro movimento ou sequência gerada. A busca composta calcula a igualdade de objetivos com `Fraction`, sem arredondamento. A grade intermediária é uma cópia e não vira solução definitiva. As soluções aceitas e a solução final passam pela validação completa.
 
@@ -84,6 +89,18 @@ O diagnóstico também encontrou uma limitação da função auxiliar de invers�
 ## Comandos
 
 Na raiz do repositório, execute uma estratégia sobre uma grade H1 ou H2 já salva:
+
+```bash
+.pm-venv/bin/python -m heuristics.local_search --estrategia ils --estrategia-interna combinada --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --iteracoes-ils 5 --perturbacoes 2 --tentativas-perturbacao 100 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+```
+
+Para comparar ILS e a busca local `combinada` sobre a mesma grade, use os mesmos limites de busca local e selecione apenas essas estratégias:
+
+```bash
+.pm-venv/bin/python -m heuristics.local_search --comparar --estrategias combinada ils --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --iteracoes-ils 5 --perturbacoes 2 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+```
+
+A execução individual acrescenta uma linha em `metrics.csv`. A comparação acrescenta linhas também em `comparisons/results.csv` e atualiza `comparisons/summary.csv`. As grades finais ficam em `runs/`.
 
 ```bash
 
