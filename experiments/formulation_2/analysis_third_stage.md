@@ -203,5 +203,35 @@ O best bound de 40,95 é o melhor limite inferior válido obtido até agora: era
 ocorreram no filtro de remoção, onde são tratados de forma segura (a
 disciplina permanece no núcleo).
 
-Próxima rodada: `--inicial` com a grade de 51,78 da execução de 1 h, que
-continua valendo 51,78 nos horários reduzidos.
+**Evolução no fim da execução (log do Gurobi).** Entre 1.675 s e 1.795 s, o
+best bound passou de 40,933 para 40,942 (+0,01), com 1.900 nós explorados.
+Cerca de 25 mil nós continuavam abertos, a maioria com limite entre 41 e 45.
+O bound estagnou: mais tempo de execução não fecharia o gap de forma prática.
+
+## Conclusões para o relatório
+
+1. **Diagnóstico.** O gargalo da Formulação 2 é estrutural. Nas instâncias
+   padrão não há disciplinas com várias turmas; o problema é empacotar 66
+   encontros em 25 posições sem colisões. A relaxação só enxerga capacidade
+   agregada e ignora que $k$ disciplinas num mesmo horário geram
+   $\binom{k}{2}$ conflitos. Também havia simetria entre dias e horários.
+2. **Contribuições, todas com prova de validade e testes de exatidão:**
+   - redução exata dos horários (seção 9.1);
+   - cortes líder/seguidor A11;
+   - quebra de simetria A12;
+   - formulação por dia F2-D;
+   - cortes estrela e cobertura;
+   - Benders baseado em lógica F2-B, com subproblema CP-SAT por dia.
+3. **3 períodos.** Ótimo 12,5 provado no nó raiz em menos de 0,4 s (A9+A10
+   levava 1,5 s e 647 nós).
+4. **7 períodos, limite inferior.** De 30,27 (A9+A10, 1 h) para 40,95 (F2-B,
+   30 min), +35%. O gap provado em relação ao melhor incumbente conhecido
+   (51,78) caiu de 41,6% para 20,9%.
+5. **Limitação.** O ótimo de 7 períodos não foi provado. Nas melhores
+   configurações, o bound para de subir depois da fase inicial, então o gap
+   restante exige desigualdades mais fortes, e não mais tempo. Caminhos
+   promissores: separar A10 de forma exata nos nós da árvore, cortes no-good
+   mais fortes (núcleos menores, em vários conjuntos de pares) e
+   desigualdades sobre a estrutura de classes do subproblema por dia. A
+   opção `--inicial` (grade de 51,78) foi implementada, mas não chegou a ser
+   executada.
