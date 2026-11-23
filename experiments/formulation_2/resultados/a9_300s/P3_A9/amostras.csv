@@ -1,0 +1,9 @@
+tempo_s,tipo,incumbent,best_bound,gap_percentual,nos,solucoes
+0,amostra,,,,,
+10,amostra,13.0,7.0,46.15384615384615,1950,8
+30,amostra,13.0,7.0,46.15384615384615,7067,8
+60,amostra,12.5,7.0,44.0,15194,9
+120,amostra,12.5,7.0,44.0,33604,9
+180,amostra,12.5,7.0,44.0,50573,9
+240,amostra,12.5,7.0,44.0,64894,9
+300,amostra,12.5,7.0,44.0,81652,9
