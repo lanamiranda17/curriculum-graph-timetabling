@@ -10,7 +10,8 @@ import tempfile
 
 
 MAIN_COLUMNS = (
-    'heuristica', 'instancia', 'estrategia', 'politica_aceitacao', 'selecao', 'n', 'k',
+    'heuristica', 'instancia', 'estrategia', 'busca_interna',
+    'politica_aceitacao', 'selecao', 'n', 'k',
     'objetivo_inicial', 'objetivo_final', 'melhoria_absoluta',
     'melhoria_percentual', 'tempo_busca_segundos', 'criterio_parada',
     'varredura_interrompida', 'melhoria_parcial_aceita',
@@ -34,7 +35,8 @@ COMPOUND_COLUMNS = ('relocates_neutros_avaliados',
 ILS_COLUMNS = ('ils_seed', 'ils_estrategia_interna', 'ils_perturbacoes',
                'ils_iteracoes', 'ils_perturbacoes_bem_sucedidas',
                'ils_melhorias_globais', 'ils_perturbacoes_incompletas',
-               'ils_tentativas', 'ils_limite_iteracoes',
+               'ils_tentativas', 'ils_avaliacoes_busca_local',
+               'ils_avaliacoes_perturbacao', 'ils_limite_iteracoes',
                'ils_limite_tentativas_perturbacao')
 METRIC_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS, *ILS_COLUMNS,
                   'status_validacao', 'id_experimento', 'id_execucao',
@@ -44,7 +46,7 @@ RESULT_COLUMNS = (*MAIN_COLUMNS, *LIMIT_COLUMNS, *COMPOUND_COLUMNS, *ILS_COLUMNS
                   'limite_inferior', 'solver_exato', 'id_experimento',
                   'id_execucao', 'id_solucao_inicial', 'pasta_resultados',
                   'data_hora')
-SUMMARY_COLUMNS = ('heuristica', 'estrategia', 'politica_aceitacao',
+SUMMARY_COLUMNS = ('heuristica', 'estrategia', 'busca_interna', 'politica_aceitacao',
                    'instancias', 'qtde_periodos',
                    'melhoria_media_percentual', 'melhoria_mediana_percentual',
                    'melhor_melhoria_percentual', 'proporcao_melhoradas',
@@ -133,15 +135,16 @@ def resumir_resultados(linhas):
     grupos = {}
     for linha in linhas:
         chave = (linha['id_experimento'], linha['heuristica'], linha['estrategia'],
-                 linha['politica_aceitacao'])
+                 linha.get('busca_interna', ''), linha['politica_aceitacao'])
         grupos.setdefault(chave, []).append(linha)
     resumo = []
-    for (experimento, heuristica, estrategia, politica), grupo in grupos.items():
+    for (experimento, heuristica, estrategia, interna, politica), grupo in grupos.items():
         melhorias = [float(linha['melhoria_percentual']) for linha in grupo]
         tempos = [float(linha['tempo_busca_segundos']) for linha in grupo]
         melhoradas = [linha for linha in grupo if float(linha['melhoria_absoluta']) > 0]
         resumo.append({
             'heuristica': heuristica, 'estrategia': estrategia,
+            'busca_interna': interna,
             'politica_aceitacao': politica,
             'instancias': len(grupo),
             'qtde_periodos': ','.join(str(len(instancia_curta(linha['instancia'])[1:].split('-')))

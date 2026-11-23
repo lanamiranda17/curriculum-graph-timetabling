@@ -11,7 +11,7 @@ from heuristics.local_search import (aplicar_movimento, buscar, gerar_movimentos
 
 
 def perturbar(agenda, disciplinas, pesos, rng, quantidade, tentativas_maximas,
-             prazo, dias=DIAS, horas=HORAS):
+             prazo, dias=DIAS, horas=HORAS, avaliacoes_restantes=None):
     """Aplica movimentos viáveis; evita voltar imediatamente à grade anterior."""
     atual = agenda
     anterior = None
@@ -27,6 +27,8 @@ def perturbar(agenda, disciplinas, pesos, rng, quantidade, tentativas_maximas,
         for movimento in movimentos:
             if time.perf_counter() >= prazo:
                 return None, tentativas, 'limite_tempo'
+            if avaliacoes_restantes is not None and tentativas >= avaliacoes_restantes:
+                return None, tentativas, 'limite_avaliacoes'
             if tentativas >= tentativas_maximas:
                 break
             tentativas += 1
@@ -72,6 +74,7 @@ def buscar_ils(agenda_inicial, disciplinas, *, tempo=30.0, iteracoes=30,
               'sequencias_avaliadas': 0, 'varredura_interrompida': 0,
               'melhoria_parcial_aceita': 0}
     externas = perturbacoes_sucesso = melhorias_globais = incompletas = tentativas = 0
+    avaliacoes_busca_local = 0
     parada = None
 
     def limite_restante():
@@ -87,7 +90,8 @@ def buscar_ils(agenda_inicial, disciplinas, *, tempo=30.0, iteracoes=30,
         return None
 
     def intensificar(grade):
-        nonlocal melhor_agenda, melhor_objetivo, melhores_conflitos, melhorias_globais
+        nonlocal melhor_agenda, melhor_objetivo, melhores_conflitos
+        nonlocal melhorias_globais, avaliacoes_busca_local
         restante = prazo - time.perf_counter()
         resultado = buscar(grade, disciplinas, estrategia_interna,
                            tempo=max(restante, 1e-9),
@@ -99,6 +103,7 @@ def buscar_ils(agenda_inicial, disciplinas, *, tempo=30.0, iteracoes=30,
         for chave in ('iteracoes', 'candidatos_avaliados', 'viaveis_avaliados',
                       'melhorias_aceitas', 'sequencias_avaliadas'):
             totais[chave] += resultado.get(chave, 0)
+        avaliacoes_busca_local += resultado['candidatos_avaliados']
         for chave in ('varredura_interrompida', 'melhoria_parcial_aceita'):
             totais[chave] = max(totais[chave], resultado[chave])
         if resultado['objetivo'] < melhor_objetivo:
@@ -117,8 +122,10 @@ def buscar_ils(agenda_inicial, disciplinas, *, tempo=30.0, iteracoes=30,
         externas += 1
         perturbada, usadas, motivo = perturbar(
             melhor_agenda, disciplinas, pesos, rng, perturbacoes,
-            tentativas_perturbacao, prazo, dias, horas)
+            tentativas_perturbacao, prazo, dias, horas,
+            avaliacoes_restantes=avaliacoes - totais['candidatos_avaliados'])
         tentativas += usadas
+        totais['candidatos_avaliados'] += usadas
         if motivo is not None:
             incompletas += 1
             parada = motivo
@@ -150,5 +157,7 @@ def buscar_ils(agenda_inicial, disciplinas, *, tempo=30.0, iteracoes=30,
             'ils_melhorias_globais': melhorias_globais,
             'ils_perturbacoes_incompletas': incompletas,
             'ils_tentativas': tentativas,
+            'ils_avaliacoes_busca_local': avaliacoes_busca_local,
+            'ils_avaliacoes_perturbacao': tentativas,
             'ils_limite_iteracoes': iteracoes_ils,
             'ils_limite_tentativas_perturbacao': tentativas_perturbacao}

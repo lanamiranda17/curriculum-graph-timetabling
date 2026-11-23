@@ -1,4 +1,7 @@
 from pathlib import Path
+from contextlib import redirect_stdout
+import io
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -7,7 +10,7 @@ from experiments.local_search_results import (ILS_COLUMNS, METRIC_COLUMNS,
                                               RESULT_COLUMNS, SUMMARY_COLUMNS, ler_csv)
 from heuristics.greedy import avaliar_solucao, validar_grade
 from heuristics.iterated_local_search import perturbar
-from heuristics.local_search import buscar, carregar_solucao, comparar, executar
+from heuristics.local_search import buscar, carregar_solucao, comparar, executar, main
 
 
 H1_3 = (Path(__file__).resolve().parents[1] / 'experiments/heuristic_h1/runs/'
@@ -76,7 +79,7 @@ class TesteILS(unittest.TestCase):
         self.assertEqual(resultado['objetivo'], melhor['objetivo'])
         self.assertEqual(resultado['ils_melhorias_globais'], 1)
         self.assertEqual(resultado['candidatos_avaliados'],
-                         melhor['candidatos_avaliados'] + pior['candidatos_avaliados'])
+                         melhor['candidatos_avaliados'] + pior['candidatos_avaliados'] + 1)
         validar_grade(resultado, disciplinas)
 
     def test_melhoria_da_perturbacao_tambem_e_preservada(self):
@@ -133,6 +136,45 @@ class TesteILS(unittest.TestCase):
         self.assertEqual(tentativas, 1)
         self.assertEqual(agenda, carregar_solucao(H1_3)[0])
 
+    def test_limite_de_avaliacoes_tambem_conta_perturbacao(self):
+        agenda, disciplinas, _, _ = carregar_solucao(H1_3)
+        pesos = buscar(agenda, disciplinas, 'swap', tempo=1,
+                      iteracoes=1, avaliacoes=1)['pesos']
+        from random import Random
+        perturbada, tentativas, motivo = perturbar(
+            agenda, disciplinas, pesos, Random(4), quantidade=2,
+            tentativas_maximas=100, prazo=float('inf'), avaliacoes_restantes=1)
+        self.assertIsNone(perturbada)
+        self.assertEqual(tentativas, 1)
+        self.assertEqual(motivo, 'limite_avaliacoes')
+
+    def test_avaliacoes_e_sequencias_restantes_passam_a_busca_seguinte(self):
+        agenda, disciplinas, _, _ = carregar_solucao(H1_3)
+        objetivo, conflitos = avaliar_solucao(agenda, disciplinas,
+                                              buscar(agenda, disciplinas, 'swap',
+                                                     tempo=1, iteracoes=1,
+                                                     avaliacoes=1)['pesos'])
+        def resultado(candidatos, sequencias):
+            return {'agenda': agenda, 'objetivo': objetivo, 'conflitos': conflitos,
+                    'iteracoes': 0, 'candidatos_avaliados': candidatos,
+                    'viaveis_avaliados': candidatos, 'melhorias_aceitas': 0,
+                    'sequencias_avaliadas': sequencias,
+                    'varredura_interrompida': 1, 'melhoria_parcial_aceita': 0}
+        with patch('heuristics.iterated_local_search.buscar',
+                   side_effect=(resultado(2, 2), resultado(1, 1))) as interna, \
+                patch('heuristics.iterated_local_search.perturbar',
+                      return_value=(agenda, 1, None)):
+            final = buscar(agenda, disciplinas, 'ils', tempo=10,
+                          iteracoes=5, avaliacoes=4, sequencias=3,
+                          iteracoes_ils=1, perturbacoes=1,
+                          estrategia_interna='relocate_swap')
+        self.assertEqual(interna.call_args_list[1].kwargs['avaliacoes'], 1)
+        self.assertEqual(interna.call_args_list[1].kwargs['sequencias'], 1)
+        self.assertEqual(final['candidatos_avaliados'], 4)
+        self.assertEqual(final['ils_avaliacoes_busca_local'], 3)
+        self.assertEqual(final['ils_avaliacoes_perturbacao'], 1)
+        self.assertEqual(final['sequencias_avaliadas'], 3)
+
     def test_exportacao_e_comparacao_usam_csvs_existentes(self):
         with tempfile.TemporaryDirectory() as temporario:
             raiz = Path(temporario)
@@ -149,6 +191,36 @@ class TesteILS(unittest.TestCase):
             self.assertEqual(len(ler_csv(destino / 'summary.csv', SUMMARY_COLUMNS)), 2)
             self.assertEqual(len(ler_csv(raiz / 'metrics.csv', METRIC_COLUMNS)), 2)
             self.assertTrue(all(coluna in METRIC_COLUMNS for coluna in ILS_COLUMNS))
+
+    def test_comparacao_identifica_as_quatro_configuracoes(self):
+        with tempfile.TemporaryDirectory() as temporario:
+            raiz = Path(temporario)
+            destino, linhas, _ = comparar(
+                [H1_3], raiz, tempo=5, iteracoes=2, avaliacoes=1000,
+                sequencias=1000, estrategias=('combinada', 'relocate_swap', 'ils'),
+                comparar_buscas_internas=True, iteracoes_ils=1, perturbacoes=1)
+            pares = {(r['estrategia'], r['busca_interna']) for r in linhas}
+            self.assertEqual(pares, {('sem_busca', ''), ('combinada', ''),
+                                     ('relocate_swap', ''), ('ils', 'combinada'),
+                                     ('ils', 'relocate_swap')})
+            resumo = ler_csv(destino / 'summary.csv', SUMMARY_COLUMNS)
+            self.assertEqual(len(resumo), 5)
+            self.assertEqual({(r['estrategia'], r['busca_interna']) for r in resumo},
+                             pares)
+            ids = [r['id_execucao'] for r in linhas if r['estrategia'] == 'ils']
+            self.assertTrue(any('_ils_combinada_' in nome for nome in ids))
+            self.assertTrue(any('_ils_relocate_swap_' in nome for nome in ids))
+
+    def test_cli_estrategia_interna_relocate_swap(self):
+        with tempfile.TemporaryDirectory() as temporario:
+            argumentos = ['local_search', '--estrategia', 'ils',
+                          '--estrategia-interna', 'relocate_swap', '--tempo', '5',
+                          '--iteracoes', '2', '--avaliacoes', '100',
+                          '--sequencias', '100', '--saida', temporario, str(H1_3)]
+            with patch.object(sys, 'argv', argumentos), redirect_stdout(io.StringIO()):
+                main()
+            registros = ler_csv(Path(temporario) / 'metrics.csv', METRIC_COLUMNS)
+            self.assertEqual(registros[0]['busca_interna'], 'relocate_swap')
 
 
 if __name__ == '__main__':

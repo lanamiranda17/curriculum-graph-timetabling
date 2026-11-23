@@ -21,14 +21,15 @@ H2_3 = RAIZ / 'experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_08
 
 class TesteHistoricosBuscaLocal(unittest.TestCase):
     def test_ordem_colunas_e_resumo_separado_por_rodada(self):
-        inicio = ('heuristica', 'instancia', 'estrategia', 'politica_aceitacao',
+        inicio = ('heuristica', 'instancia', 'estrategia', 'busca_interna',
+                  'politica_aceitacao',
                   'selecao', 'n', 'k',
                   'objetivo_inicial', 'objetivo_final', 'melhoria_absoluta',
                   'melhoria_percentual', 'tempo_busca_segundos', 'criterio_parada')
-        self.assertEqual(METRIC_COLUMNS[:13], inicio)
-        self.assertEqual(RESULT_COLUMNS[:13], inicio)
-        self.assertEqual(SUMMARY_COLUMNS[:10], (
-            'heuristica', 'estrategia', 'politica_aceitacao',
+        self.assertEqual(METRIC_COLUMNS[:14], inicio)
+        self.assertEqual(RESULT_COLUMNS[:14], inicio)
+        self.assertEqual(SUMMARY_COLUMNS[:11], (
+            'heuristica', 'estrategia', 'busca_interna', 'politica_aceitacao',
             'instancias', 'qtde_periodos',
             'melhoria_media_percentual',
             'melhoria_mediana_percentual', 'melhor_melhoria_percentual',

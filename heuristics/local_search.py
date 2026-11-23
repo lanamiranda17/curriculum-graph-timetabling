@@ -398,7 +398,9 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
                        iteracoes_ils=iteracoes_ils, perturbacoes=perturbacoes,
                        seed=seed, estrategia_interna=estrategia_interna,
                        tentativas_perturbacao=tentativas_perturbacao)
-    identificador = (f'{Path(pasta_origem).name}_{estrategia}_'
+    nome_estrategia = (f'ils_{estrategia_interna}' if estrategia == 'ils'
+                      else estrategia)
+    identificador = (f'{Path(pasta_origem).name}_{nome_estrategia}_'
                      f'{datetime.now():%Y%m%d_%H%M%S_%f}')
     destino = Path(raiz) / 'runs' / identificador
     exportar_resultado(destino, resultado, disciplinas, resultado['conflitos'])
@@ -408,7 +410,9 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
                else 'custo' if heuristica == 'H2' else '')
     registro = {
         'heuristica': heuristica, 'instancia': instancia_curta(metrica['periodos']),
-        'estrategia': estrategia, 'politica_aceitacao': politica_aceitacao,
+        'estrategia': estrategia,
+        'busca_interna': estrategia_interna if estrategia == 'ils' else '',
+        'politica_aceitacao': politica_aceitacao,
         'selecao': selecao,
         'n': metrica.get('candidatos', ''), 'k': metrica.get('k', ''),
         'objetivo_inicial': float(inicial), 'objetivo_final': float(final),
@@ -447,7 +451,7 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
             sequencias=10000, politica_aceitacao='melhor_parcial',
             comparar_politicas=False, estrategias=None, iteracoes_ils=10,
             perturbacoes=2, seed=0, estrategia_interna='combinada',
-            tentativas_perturbacao=100):
+            tentativas_perturbacao=100, comparar_buscas_internas=False):
     """Acrescenta uma rodada ao histórico comum e recalcula o resumo."""
     experimento = f'{datetime.now():%Y%m%d_%H%M%S_%f}'
     linhas = []
@@ -462,6 +466,7 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
                 'n': metrica.get('candidatos', ''), 'k': metrica.get('k', '')}
         construcao = float(metrica['tempo_segundos'])
         linhas.append({**base, **referencia, 'estrategia': 'sem_busca',
+                       'busca_interna': '',
                        'politica_aceitacao': '',
                        'objetivo_inicial': float(inicial), 'objetivo_final': float(inicial),
                        'melhoria_absoluta': 0.0, 'melhoria_percentual': 0.0,
@@ -478,17 +483,21 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
                        **{chave: '' for chave in (*COMPOUND_COLUMNS, *ILS_COLUMNS)}})
         politicas = POLITICAS_ACEITACAO if comparar_politicas else (politica_aceitacao,)
         for estrategia in ESTRATEGIAS if estrategias is None else estrategias:
-            for politica in politicas:
-                registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
-                                    avaliacoes, arquivo_turmas, sequencias,
-                                    experimento, politica, iteracoes_ils,
-                                    perturbacoes, seed, estrategia_interna,
-                                    tentativas_perturbacao)
-                linhas.append({**registro, **referencia})
+            internas = (('combinada', 'relocate_swap')
+                        if estrategia == 'ils' and comparar_buscas_internas
+                        else (estrategia_interna,))
+            for interna in internas:
+                for politica in politicas:
+                    registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
+                                        avaliacoes, arquivo_turmas, sequencias,
+                                        experimento, politica, iteracoes_ils,
+                                        perturbacoes, seed, interna,
+                                        tentativas_perturbacao)
+                    linhas.append({**registro, **referencia})
     destino = Path(raiz) / 'comparisons'
     acrescentar_csv(destino / 'results.csv', linhas, RESULT_COLUMNS,
                     ('id_experimento', 'id_solucao_inicial', 'estrategia',
-                     'politica_aceitacao'))
+                     'busca_interna', 'politica_aceitacao'))
     resumo = resumir_resultados(ler_csv(destino / 'results.csv', RESULT_COLUMNS))
     escrever_csv(destino / 'summary.csv', resumo, SUMMARY_COLUMNS)
     return destino, linhas, [linha for linha in resumo if linha['id_experimento'] == experimento]
@@ -504,6 +513,8 @@ def main():
                         help='Com --comparar, executa apenas as estratégias indicadas')
     parser.add_argument('--comparar-politicas', action='store_true',
                         help='Com --comparar, executa as duas políticas sobre cada grade inicial')
+    parser.add_argument('--comparar-buscas-internas', action='store_true',
+                        help='Com --comparar, executa ILS com combinada e relocate_swap')
     parser.add_argument('--politica-aceitacao', choices=POLITICAS_ACEITACAO,
                         default='melhor_parcial')
     parser.add_argument('--tempo', type=float, default=30.0)
@@ -527,6 +538,8 @@ def main():
         parser.error('--comparar-politicas requer --comparar')
     if args.estrategias and not args.comparar:
         parser.error('--estrategias requer --comparar')
+    if args.comparar_buscas_internas and not args.comparar:
+        parser.error('--comparar-buscas-internas requer --comparar')
     if (args.iteracoes_ils < 1 or args.perturbacoes < 1 or
             args.tentativas_perturbacao < 1):
         parser.error('Limites da ILS devem ser positivos')
@@ -537,10 +550,11 @@ def main():
                                      args.comparar_politicas, args.estrategias,
                                      args.iteracoes_ils, args.perturbacoes,
                                      args.seed, args.estrategia_interna,
-                                     args.tentativas_perturbacao)
+                                     args.tentativas_perturbacao,
+                                     args.comparar_buscas_internas)
         for linha in linhas:
             print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]} '
-                  f'{linha["politica_aceitacao"]}: '
+                  f'{linha["busca_interna"]} {linha["politica_aceitacao"]}: '
                   f'{linha["objetivo_inicial"]:.6f} -> '
                   f'{linha["objetivo_final"]:.6f} ({linha["criterio_parada"]})')
         print(f'Tabelas: {destino}')

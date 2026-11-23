@@ -16,9 +16,9 @@ local_search/
     └── iterations.csv          detalhes por iteração e tipo de movimento
 ```
 
-As primeiras colunas de `metrics.csv` e `comparisons/results.csv` mostram heurística, instância curta, estratégia, **política de aceitação**, parâmetros H2, objetivos, melhoria, tempo de busca e parada. As colunas extensas de identificação e caminhos ficam no final. `id_execucao` liga uma linha ao `runs/<id_execucao>/`; `id_solucao_inicial` identifica a execução H1/H2 original. `id_experimento` separa as rodadas comparativas. `sem_busca` é a referência construtiva: aparece em `results.csv`, com política vazia, mas não gera run nem linha em `metrics.csv`. Uma busca sem melhoria ainda exporta sua grade final e registra uma linha no histórico.
+As primeiras colunas de `metrics.csv` e `comparisons/results.csv` mostram heurística, instância curta, estratégia, busca interna da ILS, política de aceitação, parâmetros H2, objetivos, melhoria, tempo de busca e parada. As colunas extensas de identificação e caminhos ficam no final. `id_execucao` liga uma linha ao `runs/<id_execucao>/`; `id_solucao_inicial` identifica a execução H1/H2 original. `id_experimento` separa as rodadas comparativas. `sem_busca` é a referência construtiva: aparece em `results.csv`, com política vazia, mas não gera run nem linha em `metrics.csv`. Uma busca sem melhoria ainda exporta sua grade final e registra uma linha no histórico.
 
-Para comparar estratégias, filtre `results.csv` por `id_experimento`, `heuristica` e `instancia`. O resumo é agrupado por **rodada + heurística + estratégia + política de aceitação**, para não misturar limites, configurações ou regras de aceitação diferentes. Logo após `instancias`, a coluna `qtde_periodos` lista, separadas por vírgula, as quantidades de períodos das instâncias incluídas no grupo (por exemplo, `3,7`). A referência exata (`objetivo_exato`, `limite_inferior`, `status_exato`, `solver_exato`) veio dos históricos das formulações; `viavel_sem_otimalidade_comprovada` não significa ótimo global. Para comparar políticas, filtre a mesma rodada, estratégia e solução inicial.
+Para comparar estratégias, filtre `results.csv` por `id_experimento`, `heuristica` e `instancia`. O resumo é agrupado por **rodada + heurística + estratégia + busca interna + política de aceitação**, para não misturar configurações da ILS. Logo após `instancias`, a coluna `qtde_periodos` lista, separadas por vírgula, as quantidades de períodos das instâncias incluídas no grupo (por exemplo, `3,7`). A referência exata (`objetivo_exato`, `limite_inferior`, `status_exato`, `solver_exato`) veio dos históricos das formulações; `viavel_sem_otimalidade_comprovada` não significa ótimo global. Para comparar políticas, filtre a mesma rodada, estratégia e solução inicial.
 
 ## Estratégias e limites
 
@@ -30,7 +30,7 @@ Para comparar estratégias, filtre `results.csv` por `id_experimento`, `heuristi
 
 Na ILS, `--estrategia-interna` escolhe `combinada` (padrão), `swap`, `relocate` ou `relocate_swap`. `--perturbacoes` define quantos movimentos viáveis formam cada perturbação; `--iteracoes-ils` limita os ciclos externos; `--seed` torna a seleção pseudoaleatória reproduzível; `--tentativas-perturbacao` limita as tentativas por ciclo. Se a perturbação não puder ser completada, a incumbente permanece válida e a falha aparece em `ils_perturbacoes_incompletas` e no critério de parada. O movimento inverso imediato é evitado.
 
-O limite `--tempo` cobre a ILS inteira. Os limites `--avaliacoes`, `--iteracoes` e, quando a estratégia interna é composta, `--sequencias` são compartilhados entre todas as buscas locais internas. `iteracoes` e `candidatos_avaliados` somam o trabalho dessas buscas; `ils_iteracoes`, `ils_perturbacoes_bem_sucedidas` e `ils_melhorias_globais` descrevem o ciclo externo. Os movimentos tentados na perturbação são registrados em `ils_tentativas`. Os registros antigos mantêm as mesmas informações e têm as novas colunas da ILS vazias.
+O limite `--tempo` cobre a ILS inteira. `--avaliacoes` inclui os candidatos das buscas internas **e as tentativas de perturbação**; `--iteracoes` limita as varreduras completas acumuladas. Com `relocate_swap` interna, `--sequencias` limita as grades finais distintas acumuladas entre as buscas; a perturbação usa movimentos isolados e não consome esse limite. `ils_avaliacoes_busca_local` e `ils_avaliacoes_perturbacao` mostram a divisão do orçamento. Os registros históricos mantêm seus valores; a nova coluna `busca_interna` identifica as ILS anteriores como `combinada`. Nas ILS antigas, `candidatos_avaliados` contava apenas as buscas internas, sem as tentativas de perturbação; considere essa diferença ao comparar o esforço computacional.
 
 Cada estratégia usa *best improvement* com ordem determinística; empates mantêm o primeiro movimento ou sequência gerada. A busca composta calcula a igualdade de objetivos com `Fraction`, sem arredondamento. A grade intermediária é uma cópia e não vira solução definitiva. As soluções aceitas e a solução final passam pela validação completa.
 
@@ -91,13 +91,13 @@ O diagnóstico também encontrou uma limitação da função auxiliar de invers�
 Na raiz do repositório, execute uma estratégia sobre uma grade H1 ou H2 já salva:
 
 ```bash
-.pm-venv/bin/python -m heuristics.local_search --estrategia ils --estrategia-interna combinada --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --iteracoes-ils 5 --perturbacoes 2 --tentativas-perturbacao 100 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+.pm-venv/bin/python -m heuristics.local_search --estrategia ils --estrategia-interna relocate_swap --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --sequencias 30000 --iteracoes-ils 5 --perturbacoes 2 --tentativas-perturbacao 100 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 ```
 
-Para comparar ILS e a busca local `combinada` sobre a mesma grade, use os mesmos limites de busca local e selecione apenas essas estratégias:
+Para comparar as quatro configurações sobre a mesma grade e com os mesmos limites, selecione as duas estratégias simples e as duas buscas internas da ILS:
 
 ```bash
-.pm-venv/bin/python -m heuristics.local_search --comparar --estrategias combinada ils --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --iteracoes-ils 5 --perturbacoes 2 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+.pm-venv/bin/python -m heuristics.local_search --comparar --estrategias combinada relocate_swap ils --comparar-buscas-internas --politica-aceitacao melhor_parcial --tempo 40 --iteracoes 10 --avaliacoes 30000 --sequencias 30000 --iteracoes-ils 5 --perturbacoes 2 --seed 7 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 ```
 
 A execução individual acrescenta uma linha em `metrics.csv`. A comparação acrescenta linhas também em `comparisons/results.csv` e atualiza `comparisons/summary.csv`. As grades finais ficam em `runs/`.
