@@ -160,3 +160,26 @@ colisões estão contidas em $\{z=1\}$. Se não existir, entra o corte
 "no-good" $\sum_{z^*_{ij}=0}z_{ij}\ge1$ (restrito a um subconjunto
 inviável). Isso provaria o ótimo de forma exata. Em 3 períodos, a projeção
 fecha em 12,5 sem nenhum corte separado.
+
+### Resultado da projeção em z (Gurobi, 1 thread, 1.800 s, na máquina da autora)
+
+- O mestre subiu de 32,07 (iteração 0) para **39,57** (iteração 15, mestre
+  ótimo). É um limite inferior válido e o melhor obtido até aqui; o anterior
+  era 38,33, da F2-D.
+- O processo **não convergiu**. Em todas as 17 iterações ainda havia A10
+  violado por 11 a 21 unidades, e cada iteração acrescentava um só corte,
+  resolvendo o mestre do zero, entre 20 e 300 s.
+- **Conclusão:** a família A10 está longe de se esgotar para $z$ inteiro. O
+  gargalo está na separação, e não na força das desigualdades.
+
+### F2-B (`modeling/formulation_2/benders.py`)
+
+Branch-and-cut único: A10 e estrelas como restrições preguiçosas e cortes de
+raiz, mais o subproblema CP-SAT com cortes no-good mínimos. É um método
+exato (model.md, seção 10.2).
+
+- Testado contra o modelo original em 8 instâncias aleatórias, com ótimos
+  idênticos, e no núcleo inviável mínimo.
+- Em 3 períodos, prova o ótimo 12,5 em 1,5 s.
+
+Instância de 7 períodos: a rodar na máquina da autora.

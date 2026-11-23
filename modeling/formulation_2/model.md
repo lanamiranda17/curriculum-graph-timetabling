@@ -386,3 +386,54 @@ transitividade, o custo $\binom{k}{2}$ de empilhar $k$ disciplinas. Aceita
 A7, A9, A10, A11 e A12, que dependem só de $z$, e A12 fixa os dias de $i^\*$.
 A solução é convertida para horários por `solucao_dia_para_grade` e validada
 pela mesma rotina de exportação.
+
+## 10. Quarta etapa: cortes estrela e decomposição de Benders (F2-B)
+
+### 10.1. Cortes estrela
+
+Com horários disjuntos e $i\in I^1$, para todo $S\subseteq I^1$:
+
+$$
+\boxed{\sum_{j\in S}z_{ij}-\sum_{j<k\in S}z_{jk}\le m_i.}
+$$
+
+**Prova.** Seja $T\subseteq S$ o conjunto de disciplinas que colidem com
+$i$. Cada $j\in T$ divide um dos $m_i$ horários de $i$; agrupe $T$ por
+horário, com tamanhos $n_1,\dots,n_c$ e $c\le m_i$. Disciplinas do mesmo
+grupo ocupam a mesma posição, logo colidem duas a duas e estão em períodos
+distintos. Assim, $\sum_{j<k\in S}z_{jk}\ge\sum_k\binom{n_k}{2}\ge\sum_k(n_k-1)$,
+e o lado esquerdo vale no máximo $|T|-\sum_k(n_k-1)=c\le m_i$. Usou-se
+$z_{ij}=1$ só quando $i$ e $j$ colidem. Isso vale em **toda solução ótima**,
+porque os pesos são positivos; soluções com $z$ "penalizado sem colisão" são
+dominadas. O corte preserva, portanto, todas as soluções ótimas e o valor
+ótimo. O caso $S=I_q$ (um período, sem arestas internas) dá a **cobertura**
+$\sum_{j\in I_q}z_{ij}\le m_i$.
+
+### 10.2. F2-B: Benders baseado em lógica (`modeling/formulation_2/benders.py`)
+
+**Mestre.** $\min\sum w_{ij}z_{ij}$ com $z$ binário, A7, A9, A11 e
+cobertura. A10 e as estrelas são separados de forma gulosa como restrições
+preguiçosas em cada solução inteira, e como cortes de usuário no nó raiz.
+
+**Subproblema (CP-SAT).** Dado $z^\*$ inteiro sem cortes violados, existe
+uma grade com horários representantes (A1–A3, A12) em que só colidem pares
+com $z^\*_{ij}=1$?
+- **Se existe:** a solução é aceita. A grade colide no máximo nesses pares,
+  então o seu custo real é no máximo $w\cdot z^\*$.
+- **Se não existe:** o filtro de remoção encontra um subconjunto inviável
+  $U$, mínimo por inclusão, e acrescenta o corte
+
+$$
+\sum_{i<j\in U,\ (i,j)\in D,\ z^\*_{ij}=0} z_{ij}\ \ge\ 1 .
+$$
+
+**Validade.** Toda solução viável com $z\ge$ colisões satisfaz o corte. Se
+nenhum par livre de $U$ colidisse, a restrição dessa grade a $U$ seria uma
+solução do subproblema em $U$, que é inviável.
+
+**Exatidão.** Todos os cortes do mestre valem para toda solução ótima
+(10.1, A9–A11, no-good), então o best bound do mestre é um limite inferior
+válido. Todo incumbente foi certificado pelo subproblema, e a grade é
+exportada e validada por `validar_e_exportar`. Com gap zero, o incumbente é
+ótimo para a Formulação 2 (seção 9.1). Requer uma turma por disciplina,
+`gurobipy` e `ortools`.

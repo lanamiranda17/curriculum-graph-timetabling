@@ -147,5 +147,47 @@ class TesteFormulacaoDia(unittest.TestCase):
             self.assertAlmostEqual(value(modelo.objective), objetivo_inicial, places=6)
 
 
+try:
+    import gurobipy  # noqa: F401
+    import ortools  # noqa: F401
+    TEM_BENDERS = True
+except ImportError:
+    TEM_BENDERS = False
+
+
+@unittest.skipUnless(TEM_BENDERS, 'requer gurobipy e ortools')
+class TesteBenders(unittest.TestCase):
+    def test_otimo_igual_ao_modelo_original(self):
+        from modeling.formulation_2.benders import resolver
+        nogoods = 0
+        for semente in range(8):
+            ds = instancia(semente, n=8, periodos=4)
+            base = otimo(construir_modelo(ds, DIAS_P, HORAS_P)[0])
+            resultado, z, grade = resolver(ds, DIAS_P, HORAS_P, tempo=60)
+            nogoods += resultado['lazy_nogood']
+            with self.subTest(semente=semente):
+                self.assertEqual(resultado['status'], 2)
+                self.assertAlmostEqual(resultado['incumbente'], base, places=5)
+                a = {(i, 1, s, h): _V(1) for i, enc in grade.items() for s, h in enc}
+                with tempfile.TemporaryDirectory() as temp:
+                    validar_e_exportar(Path(temp), ds, (a, {}, z), resultado['incumbente'])
+        self.nogoods = nogoods
+
+    def test_nogood_e_nucleo_inviavel(self):
+        from modeling.formulation_2.benders import Subproblema
+        # Três disciplinas de 3 encontros em períodos distintos, 3 dias x 2 horários.
+        ds = {f'D{k}': dict(periodo=k + 1, creditos=6, criticidade=0, turmas=1)
+              for k in range(3)}
+        ds['E'] = dict(periodo=1, creditos=2, criticidade=0, turmas=1)
+        sub = Subproblema(ds, DIAS_P, HORAS_P)
+        self.assertFalse(sub.resolver(list(ds), frozenset())[0])
+        nucleo = sub.nucleo_inviavel(frozenset())
+        self.assertFalse(sub.resolver(nucleo, frozenset())[0])
+        for c in nucleo:  # mínimo: remover qualquer disciplina torna viável
+            self.assertTrue(sub.resolver([i for i in nucleo if i != c], frozenset())[0])
+
+
+from modeling.formulation_2.optimization import _Valor as _V  # noqa: E402
+
 if __name__ == '__main__':
     unittest.main()
