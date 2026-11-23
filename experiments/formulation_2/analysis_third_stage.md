@@ -182,4 +182,26 @@ exato (model.md, seção 10.2).
   idênticos, e no núcleo inviável mínimo.
 - Em 3 períodos, prova o ótimo 12,5 em 1,5 s.
 
-Instância de 7 períodos: a rodar na máquina da autora.
+Instância de 7 períodos, Gurobi com 1 thread, CP-SAT com 4 workers,
+1.800 s, na máquina da autora, depois da correção do subproblema:
+
+| Métrica | Valor |
+|---|---:|
+| Status | Limite de tempo |
+| Incumbente | 53,50 |
+| **Best bound** | **40,95** |
+| Gap | 23,46% |
+| Nós | 34.209 |
+| Cortes lazy A10 / estrela / no-good | 2.843 / 2.416 / 41 |
+| Cortes de raiz A10 / estrela | 500 / 400 |
+| Subproblemas (indeterminados, só no filtro) | 1.403 (9) |
+| Tempo em subproblemas | 478 s |
+
+O best bound de 40,95 é o melhor limite inferior válido obtido até agora: era
+38,33 com a F2-D e 30,27 com A9+A10 em 1 h. Com o melhor incumbente conhecido
+(51,78), o gap provado cai para 20,9%. Os 9 subproblemas indeterminados
+ocorreram no filtro de remoção, onde são tratados de forma segura (a
+disciplina permanece no núcleo).
+
+Próxima rodada: `--inicial` com a grade de 51,78 da execução de 1 h, que
+continua valendo 51,78 nos horários reduzidos.

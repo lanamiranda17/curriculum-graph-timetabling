@@ -223,7 +223,7 @@ def construir_mestre(d, capacidade):
 
 
 def resolver(d, dias=DIAS, horas=HORAS, tempo=300.0, threads=1, seed=1, log=None,
-             tempo_subproblema=60.0, rodadas_raiz=50, extras=None, workers=4):
+             tempo_subproblema=60.0, rodadas_raiz=50, extras=None, workers=4, inicial=None):
     from gurobipy import GRB, quicksum
 
     if any(v['turmas'] != 1 for v in d.values()):
@@ -236,8 +236,20 @@ def resolver(d, dias=DIAS, horas=HORAS, tempo=300.0, threads=1, seed=1, log=None
                  rodadas_raiz=0, solucoes_aceitas=0)
     aceitas = {}
 
-    # Solução inicial: agenda gulosa mapeada para os representantes.
-    agenda = construir_agenda(d, dias, horas)
+    # Solução inicial: grade informada (CSV horarios.csv de outra execução) ou
+    # agenda gulosa, mapeada para os representantes (nenhuma colisão nova).
+    # Ela passa pelo callback como qualquer solução e é certificada.
+    if inicial is not None:
+        agenda = {}
+        with Path(inicial).open(encoding='utf-8') as arquivo:
+            for linha in csv.DictReader(arquivo):
+                if int(linha['turma']) == 1:
+                    agenda.setdefault((linha['codigo_disciplina'], 1), []).append(
+                        (int(linha['dia']) - 1, int(linha['hora'])))
+        if set(agenda) != {(i, 1) for i in d}:
+            raise ValueError('A grade inicial não cobre exatamente as disciplinas da instância.')
+    else:
+        agenda = construir_agenda(d, dias, horas)
     if agenda is not None:
         _, mapa = reduzir_horarios(horas)
         pos = {i: {s: mapa[h] for s, h in agenda[i, 1]} for i in d}
@@ -352,6 +364,8 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--tempo-subproblema', type=float, default=60)
     parser.add_argument('--rodadas-raiz', type=int, default=50)
+    parser.add_argument('--inicial', type=Path,
+                        help='horarios.csv de outra execução, usado como solução inicial')
     parser.add_argument('--workers-subproblema', type=int, default=4,
                         help='threads do CP-SAT no subproblema')
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/benders')
@@ -364,7 +378,7 @@ def main():
                                    log=pasta / 'gurobi.log',
                                    tempo_subproblema=args.tempo_subproblema,
                                    rodadas_raiz=args.rodadas_raiz,
-                                   workers=args.workers_subproblema)
+                                   workers=args.workers_subproblema, inicial=args.inicial)
     if grade is not None:
         a = {(i, 1, s, h): _Valor(1) for i, enc in grade.items() for s, h in enc}
         validar_e_exportar(pasta, d, (a, {}, z), resultado['incumbente'])
