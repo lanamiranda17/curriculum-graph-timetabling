@@ -13,6 +13,7 @@ from experiments.local_search_results import (
     DIAGNOSTIC_COLUMNS, ITERATION_COLUMNS, METRIC_COLUMNS, RESULT_COLUMNS,
     SUMMARY_COLUMNS, ler_csv, resumir_resultados,
 )
+from heuristics.local_search import ESTRATEGIAS
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -20,6 +21,23 @@ H2_3 = RAIZ / 'experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_08
 
 
 class TesteHistoricosBuscaLocal(unittest.TestCase):
+    def test_historico_ils_continua_legivel_sem_estrategia_executavel(self):
+        self.assertNotIn('ils', ESTRATEGIAS)
+        raiz = RAIZ / 'experiments/local_search'
+        metricas = ler_csv(raiz / 'metrics.csv', METRIC_COLUMNS)
+        resultados = ler_csv(raiz / 'comparisons/results.csv', RESULT_COLUMNS)
+        resumo = ler_csv(raiz / 'comparisons/summary.csv', SUMMARY_COLUMNS)
+        antigas = [linha for linha in metricas if linha['estrategia'] == 'ils']
+        self.assertEqual(len(antigas), 8)
+        self.assertEqual({linha['busca_interna'] for linha in antigas},
+                         {'combinada', 'relocate_swap'})
+        self.assertEqual(sum(linha['estrategia'] == 'ils' for linha in resultados), 6)
+        self.assertEqual(sum(linha['estrategia'] == 'ils' for linha in resumo), 6)
+        for linha in antigas:
+            pasta = raiz / linha['pasta_resultados']
+            self.assertTrue((pasta / 'horarios.csv').is_file())
+            self.assertTrue((pasta / 'conflitos.csv').is_file())
+
     def test_ordem_colunas_e_resumo_separado_por_rodada(self):
         inicio = ('heuristica', 'instancia', 'estrategia', 'busca_interna',
                   'politica_aceitacao',
