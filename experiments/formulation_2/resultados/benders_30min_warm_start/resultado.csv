@@ -1,0 +1,2 @@
+status,incumbente,best_bound,gap,nos,tempo_s,lazy_a10,lazy_estrela,lazy_nogood,user_a10,user_estrela,rodadas_raiz,solucoes_aceitas,subproblemas,subproblemas_indeterminados,tempo_subproblemas_s,periodos,threads,seed,tempo_limite_s
+9,51.78333333333333,41.266666666666666,20.308979723205663,64232,1800.098590883994,2085,1515,7,500,389,50,2,240,0,19.362030304058862,1 2 3 4 5 6 7,1,1,1800.0
