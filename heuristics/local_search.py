@@ -5,11 +5,15 @@ import csv
 from dataclasses import dataclass
 from datetime import datetime
 from itertools import combinations
+import json
 import math
 from pathlib import Path
 import time
 
-from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import (ARQUIVO_INSTANCIA, DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, conferir_instancia, configuracao_instancia,
+                               instancia_personalizada, parametros_instancia,
+                               quantidade_encontros, registrar_instancia)
 from experiments.heuristic_metrics import ler_consolidado
 from experiments.local_search_results import (
     COMPOUND_COLUMNS, METRIC_COLUMNS, RESULT_COLUMNS, SUMMARY_COLUMNS,
@@ -92,7 +96,7 @@ def movimento_viavel(agenda, movimento, disciplinas, dias=DIAS, horas=HORAS):
         movimento.primeira, movimento.segunda)
     for codigo, turma in afetadas:
         encontros = agenda[codigo, turma]
-        if len(encontros) != disciplinas[codigo]['creditos'] // 2:
+        if len(encontros) != quantidade_encontros(disciplinas[codigo]):
             return False
         if len({dia for dia, _ in encontros}) != len(encontros):
             return False
@@ -300,7 +304,8 @@ def buscar_composta(agenda_inicial, disciplinas, *, tempo=30.0,
             'limite_sequencias': sequencias}
 
 
-def carregar_solucao(pasta, arquivo_turmas=None):
+def carregar_solucao(pasta, arquivo_turmas=None, *, dias=DIAS, horas=HORAS,
+                     arquivo_encontros=None, arquivo_pesos=None):
     """Reconstrói uma grade H1/H2 salva e confere sua métrica original."""
     pasta = Path(pasta)
     raiz = pasta.parent.parent
@@ -315,8 +320,10 @@ def carregar_solucao(pasta, arquivo_turmas=None):
     if metrica['pasta_resultados'] != f'runs/{pasta.name}':
         raise ValueError('Pasta da execução diverge do histórico.')
     periodos = [int(valor) for valor in metrica['periodos'].split()]
-    disciplinas = carregar_disciplinas(periodos, arquivo_turmas)
-    horarios = ler_horarios(pasta, disciplinas, arquivo_turmas)
+    disciplinas = carregar_disciplinas(periodos, arquivo_turmas, dias=dias, horas=horas,
+                                         arquivo_encontros=arquivo_encontros, arquivo_pesos=arquivo_pesos)
+    horarios = ler_horarios(pasta, disciplinas, arquivo_turmas, dias=dias, horas=horas)
+    conferir_instancia(pasta, disciplinas, dias, horas)
     agenda = {}
     for codigo, turma, dia, hora in horarios:
         agenda.setdefault((codigo, turma), []).append((dia, hora))
@@ -332,7 +339,7 @@ def carregar_solucao(pasta, arquivo_turmas=None):
     pesos = OrdenacaoDinamica(disciplinas)
     objetivo, _ = avaliar_solucao(agenda, disciplinas, pesos)
     validar_grade({'agenda': agenda, 'nao_alocada': None,
-                   'objetivo': objetivo, 'pesos': pesos}, disciplinas)
+                   'objetivo': objetivo, 'pesos': pesos}, disciplinas, dias, horas)
     if not math.isclose(float(objetivo), float(metrica['objetivo']), abs_tol=1e-6):
         raise ValueError('Objetivo da grade difere da métrica original.')
     if int(metrica['disciplinas_nao_agendadas']) != 0:
@@ -340,11 +347,10 @@ def carregar_solucao(pasta, arquivo_turmas=None):
     return agenda, disciplinas, metrica, heuristica
 
 
-def referencia_exata(periodos, disciplinas):
+def referencia_exata(periodos, disciplinas, dias=DIAS, horas=HORAS):
     """Lê incumbente e limite inferior já registrados, sem chamar solver."""
-    if any(dados['turmas'] != 1 for dados in disciplinas.values()):
-        return {'objetivo_exato': '', 'status_exato': '', 'limite_inferior': '',
-                'solver_exato': ''}
+    personalizada = instancia_personalizada(disciplinas, dias, horas)
+    configuracao = configuracao_instancia(disciplinas, dias, horas)
     candidatos = []
     for formulacao in ('formulation_1', 'formulation_2'):
         caminho = RAIZ / 'experiments' / formulacao / 'metrics.csv'
@@ -356,7 +362,13 @@ def referencia_exata(periodos, disciplinas):
                         linha['status'] not in ('otimo_comprovado',
                                                 'viavel_sem_otimalidade_comprovada')):
                     continue
-                if formulacao == 'formulation_1':
+                arquivo_instancia = (caminho.parent / linha['log']).parent / ARQUIVO_INSTANCIA
+                if arquivo_instancia.is_file():
+                    if json.loads(arquivo_instancia.read_text(encoding='utf-8')) != configuracao:
+                        continue
+                elif personalizada:
+                    continue
+                elif formulacao == 'formulation_1':
                     turmas = linha['turmas'].replace(';', ' ').split()
                     if any(not item.endswith(':1') for item in turmas):
                         continue
@@ -375,17 +387,20 @@ def referencia_exata(periodos, disciplinas):
 
 def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
              arquivo_turmas=None, sequencias=10000, id_experimento=None,
-             politica_aceitacao='melhor_parcial'):
+             politica_aceitacao='melhor_parcial', *, dias=DIAS, horas=HORAS,
+             arquivo_encontros=None, arquivo_pesos=None):
     agenda, disciplinas, metrica, heuristica = carregar_solucao(
-        pasta_origem, arquivo_turmas)
+        pasta_origem, arquivo_turmas, dias=dias, horas=horas,
+        arquivo_encontros=arquivo_encontros, arquivo_pesos=arquivo_pesos)
     resultado = buscar(agenda, disciplinas, estrategia, tempo=tempo,
                        iteracoes=iteracoes, avaliacoes=avaliacoes,
                        sequencias=sequencias,
-                       politica_aceitacao=politica_aceitacao)
+                       politica_aceitacao=politica_aceitacao, dias=dias, horas=horas)
     identificador = (f'{Path(pasta_origem).name}_{estrategia}_'
                      f'{datetime.now():%Y%m%d_%H%M%S_%f}')
     destino = Path(raiz) / 'runs' / identificador
     exportar_resultado(destino, resultado, disciplinas, resultado['conflitos'])
+    registrar_instancia(destino, disciplinas, dias, horas)
     inicial, final = resultado['objetivo_inicial'], resultado['objetivo']
     construcao = float(metrica['tempo_segundos'])
     selecao = ('diversidade' if metrica['metodo'] == 'H2 - com diversidade'
@@ -427,14 +442,17 @@ def executar(pasta_origem, estrategia, raiz, tempo, iteracoes, avaliacoes,
 
 def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
             sequencias=10000, politica_aceitacao='melhor_parcial',
-            comparar_politicas=False, estrategias=None):
+            comparar_politicas=False, estrategias=None, *, dias=DIAS, horas=HORAS,
+            arquivo_encontros=None, arquivo_pesos=None):
     """Acrescenta uma rodada ao histórico comum e recalcula o resumo."""
     experimento = f'{datetime.now():%Y%m%d_%H%M%S_%f}'
     linhas = []
+    parametros = dict(dias=dias, horas=horas, arquivo_encontros=arquivo_encontros,
+                      arquivo_pesos=arquivo_pesos)
     for pasta in pastas:
-        agenda, disciplinas, metrica, heuristica = carregar_solucao(pasta, arquivo_turmas)
+        agenda, disciplinas, metrica, heuristica = carregar_solucao(pasta, arquivo_turmas, **parametros)
         inicial, _ = avaliar_solucao(agenda, disciplinas, OrdenacaoDinamica(disciplinas))
-        referencia = referencia_exata(metrica['periodos'], disciplinas)
+        referencia = referencia_exata(metrica['periodos'], disciplinas, dias, horas)
         base = {'instancia': instancia_curta(metrica['periodos']), 'heuristica': heuristica,
                 'id_solucao_inicial': metrica['id_execucao'], 'id_experimento': experimento,
                 'selecao': ('diversidade' if metrica['metodo'] == 'H2 - com diversidade'
@@ -462,7 +480,7 @@ def comparar(pastas, raiz, tempo, iteracoes, avaliacoes, arquivo_turmas=None,
             for politica in politicas:
                 registro = executar(pasta, estrategia, raiz, tempo, iteracoes,
                                     avaliacoes, arquivo_turmas, sequencias,
-                                    experimento, politica)
+                                    experimento, politica, **parametros)
                 linhas.append({**registro, **referencia})
     destino = Path(raiz) / 'comparisons'
     acrescentar_csv(destino / 'results.csv', linhas, RESULT_COLUMNS,
@@ -490,7 +508,7 @@ def main():
     parser.add_argument('--avaliacoes', type=int, default=10000)
     parser.add_argument('--sequencias', type=int, default=10000,
                         help='Máximo de soluções finais distintas avaliadas na busca composta')
-    parser.add_argument('--turmas', type=Path)
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--saida', type=Path,
                         default=RAIZ / 'experiments/local_search')
     args = parser.parse_args()
@@ -500,28 +518,32 @@ def main():
         parser.error('--comparar-politicas requer --comparar')
     if args.estrategias and not args.comparar:
         parser.error('--estrategias requer --comparar')
-    if args.comparar:
-        destino, linhas, _ = comparar(args.execucoes, args.saida, args.tempo,
-                                     args.iteracoes, args.avaliacoes, args.turmas,
-                                     args.sequencias, args.politica_aceitacao,
-                                     args.comparar_politicas, args.estrategias)
-        for linha in linhas:
-            print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]} '
-                  f'{linha["politica_aceitacao"]}: '
-                  f'{linha["objetivo_inicial"]:.6f} -> '
-                  f'{linha["objetivo_final"]:.6f} ({linha["criterio_parada"]})')
-        print(f'Tabelas: {destino}')
-    else:
-        for pasta in args.execucoes:
-            registro = executar(pasta, args.estrategia, args.saida, args.tempo,
-                                args.iteracoes, args.avaliacoes, args.turmas,
-                                args.sequencias,
-                                politica_aceitacao=args.politica_aceitacao)
-            print(f'{registro["heuristica"]} {registro["id_solucao_inicial"]}: '
-                  f'{registro["objetivo_inicial"]:.6f} -> '
-                  f'{registro["objetivo_final"]:.6f} '
-                  f'({registro["criterio_parada"]}) | '
-                  f'{Path(args.saida) / registro["pasta_resultados"]}')
+    try:
+        parametros = parametros_instancia(args)
+        if args.comparar:
+            destino, linhas, _ = comparar(args.execucoes, args.saida, args.tempo,
+                                         args.iteracoes, args.avaliacoes, args.turmas,
+                                         args.sequencias, args.politica_aceitacao,
+                                         args.comparar_politicas, args.estrategias, **parametros)
+            for linha in linhas:
+                print(f'{linha["heuristica"]} {linha["instancia"]} {linha["estrategia"]} '
+                      f'{linha["politica_aceitacao"]}: '
+                      f'{linha["objetivo_inicial"]:.6f} -> '
+                      f'{linha["objetivo_final"]:.6f} ({linha["criterio_parada"]})')
+            print(f'Tabelas: {destino}')
+        else:
+            for pasta in args.execucoes:
+                registro = executar(pasta, args.estrategia, args.saida, args.tempo,
+                                    args.iteracoes, args.avaliacoes, args.turmas,
+                                    args.sequencias,
+                                    politica_aceitacao=args.politica_aceitacao, **parametros)
+                print(f'{registro["heuristica"]} {registro["id_solucao_inicial"]}: '
+                      f'{registro["objetivo_inicial"]:.6f} -> '
+                      f'{registro["objetivo_final"]:.6f} '
+                      f'({registro["criterio_parada"]}) | '
+                      f'{Path(args.saida) / registro["pasta_resultados"]}')
+    except (ValueError, OSError) as erro:
+        parser.error(str(erro))
 
 
 if __name__ == '__main__':

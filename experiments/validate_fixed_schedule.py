@@ -9,7 +9,8 @@ from pathlib import Path
 import re
 import tempfile
 
-from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, conferir_instancia, parametros_instancia)
 from experiments.heuristic_metrics import ler_consolidado
 
 
@@ -49,7 +50,7 @@ def identificar_periodos(pasta, informados=None):
     return [int(valor) for valor in encontrado.group(1).split('-')]
 
 
-def ler_horarios(pasta, disciplinas, arquivo_turmas=None):
+def ler_horarios(pasta, disciplinas, arquivo_turmas=None, *, dias=DIAS, horas=HORAS):
     """Lê todos os encontros exportados e reconstrói a configuração de turmas."""
     linhas = ler_csv(pasta, 'horarios.csv',
                      ['codigo_disciplina', 'periodo', 'turma', 'dia', 'hora', 'referencia'])
@@ -71,7 +72,7 @@ def ler_horarios(pasta, disciplinas, arquivo_turmas=None):
             raise ValueError(f'Valor inválido em horarios.csv: {linha}') from erro
         if periodo != disciplinas[codigo]['periodo'] or turma < 1:
             raise ValueError(f'Período ou turma inválidos em horarios.csv: {linha}')
-        if dia not in DIAS or hora not in HORAS or referencia != int(turma == 1):
+        if dia not in dias or hora not in horas or referencia != int(turma == 1):
             raise ValueError(f'Dia, hora ou referência inválidos em horarios.csv: {linha}')
         chave = (codigo, turma, dia, hora)
         if chave in horarios:
@@ -173,12 +174,12 @@ def pares_inevitaveis(horarios, disciplinas):
     return inevitaveis
 
 
-def resolver_horarios_fixos(disciplinas, horarios):
+def resolver_horarios_fixos(disciplinas, horarios, *, dias=DIAS, horas=HORAS):
     """Fixa todas as variáveis a em 0 ou 1 e otimiza somente q e z com CBC."""
     from pulp import LpAffineExpression, LpStatus, PULP_CBC_CMD, value
     from modeling.formulation_2.optimization import construir_modelo
 
-    modelo, (a, q, z), _, _ = construir_modelo(disciplinas)
+    modelo, (a, q, z), _, _ = construir_modelo(disciplinas, dias, horas)
     # A expressão do PuLP associa cada variável z ao seu coeficiente no objetivo.
     objetivo_modelo = modelo.objective
     if not isinstance(objetivo_modelo, LpAffineExpression):
@@ -204,18 +205,21 @@ def resolver_horarios_fixos(disciplinas, horarios):
     return status, float(objetivo) if objetivo is not None else 0.0, pares, pesos_modelo
 
 
-def validar_execucao(pasta, periodos=None, arquivo_turmas=None):
+def validar_execucao(pasta, periodos=None, arquivo_turmas=None, *, dias=DIAS, horas=HORAS,
+                     arquivo_encontros=None, arquivo_pesos=None):
     """Compara os arquivos H1 com o modelo de horários fixos e classifica divergências."""
     pasta = Path(pasta)
     periodos = identificar_periodos(pasta, periodos)
-    disciplinas = carregar_disciplinas(periodos, arquivo_turmas)
-    horarios = ler_horarios(pasta, disciplinas, arquivo_turmas)
+    disciplinas = carregar_disciplinas(periodos, arquivo_turmas, dias=dias, horas=horas,
+                                         arquivo_encontros=arquivo_encontros, arquivo_pesos=arquivo_pesos)
+    horarios = ler_horarios(pasta, disciplinas, arquivo_turmas, dias=dias, horas=horas)
+    conferir_instancia(pasta, disciplinas, dias, horas)
     objetivo_h1, pares_h1, efetivos_h1, pesos_h1, configuracao = ler_resultados_h1(
         pasta, disciplinas)
     obrigatorios = pares_inevitaveis(horarios, disciplinas)
     try:
         status_solver, objetivo_solver, pares_solver, pesos_modelo = resolver_horarios_fixos(
-            disciplinas, horarios)
+            disciplinas, horarios, dias=dias, horas=horas)
     except ImportError as erro:
         raise RuntimeError('PuLP não disponível; instale as dependências do projeto.') from erro
     divergencias = []
@@ -343,8 +347,7 @@ def main():
     parser.add_argument('execucao', type=Path, help='Pasta da execução H1')
     parser.add_argument('--periodos', nargs='+', type=int,
                         help='Períodos; inferidos do nome da pasta quando omitidos')
-    parser.add_argument('--turmas', type=Path,
-                        help='CSV de turmas original; recomendado para instâncias com várias turmas')
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--heuristica', choices=('H1', 'H2'),
                         help='Heurística validada; inferida da pasta da execução')
     parser.add_argument('--saida', type=Path,
@@ -358,7 +361,8 @@ def main():
         parser.error('--heuristica diverge da pasta da execução.')
     saida = args.saida or RAIZ / 'experiments/validation' / heuristica.lower()
     try:
-        resultado = validar_execucao(args.execucao, args.periodos, args.turmas)
+        resultado = validar_execucao(args.execucao, args.periodos, args.turmas,
+                                    **parametros_instancia(args))
     except (ValueError, RuntimeError, OSError) as erro:
         parser.exit(1, f'Validação não executada: {erro}\n')
     exportar_relatorio(saida, resultado)

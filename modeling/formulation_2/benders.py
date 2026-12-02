@@ -28,7 +28,7 @@ if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
 from pulp import GUROBI, LpBinary, LpMinimize, LpProblem, LpVariable, lpSum
-from modeling.formulation_1.optimization import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import DIAS, HORAS, carregar_disciplinas, peso_par, quantidade_encontros
 from modeling.formulation_2.optimization import (_Valor, adicionar_cortes_capacidade,
                                                   adicionar_cortes_lider, construir_agenda,
                                                   disciplina_ancora, reduzir_horarios,
@@ -68,7 +68,7 @@ class Subproblema:
         self.chamadas += 1
         cursos = sorted(cursos)
         per = {i: self.d[i]['periodo'] for i in cursos}
-        m = {i: self.d[i]['creditos'] // 2 for i in cursos}
+        m = {i: quantidade_encontros(self.d[i]) for i in cursos}
         modelo = cp_model.CpModel()
         x = {(i, s): modelo.NewBoolVar(f'x_{i}_{s}') for i in cursos for s in self.dias}
         pares = [(i, j) for i, j in combinations(cursos, 2)
@@ -149,7 +149,7 @@ class Subproblema:
 
     def nucleo_inviavel(self, permitidos, tempo=10.0):
         """Filtro de remoção: retira c só se o resto for PROVADAMENTE inviável."""
-        nucleo = sorted(self.d, key=lambda i: (self.d[i]['creditos'], i))
+        nucleo = sorted(self.d, key=lambda i: (quantidade_encontros(self.d[i]), i))
         for c in list(nucleo):
             resto = [i for i in nucleo if i != c]
             if resto and self.resolver(resto, permitidos, tempo)[0] is False:
@@ -159,7 +159,7 @@ class Subproblema:
 
 def separar_a10(d, valores, capacidade, maximo=10, tol=1e-6):
     """Busca gulosa de subconjuntos com sum min(m)z < M(U)-B (z fracionário ou inteiro)."""
-    m = {i: d[i]['creditos'] // 2 for i in d}
+    m = {i: quantidade_encontros(d[i]) for i in d}
     p = {i: d[i]['periodo'] for i in d}
     achados = {}
     for semente in d:
@@ -180,7 +180,7 @@ def separar_a10(d, valores, capacidade, maximo=10, tol=1e-6):
 
 def separar_estrelas(d, valores, tol=1e-6):
     """Estrelas violadas: sum_{j in S} z_ij - sum_{jk in S} z_jk > m_i (busca gulosa)."""
-    m = {i: d[i]['creditos'] // 2 for i in d}
+    m = {i: quantidade_encontros(d[i]) for i in d}
     cortes = []
     for i in d:
         candidatos = sorted((j for j in d if valores.get(chave(i, j), 0.0) > tol),
@@ -205,11 +205,11 @@ def separar_estrelas(d, valores, tol=1e-6):
 def construir_mestre(d, capacidade):
     codigos = sorted(d)
     per = {i: d[i]['periodo'] for i in codigos}
-    m = {i: d[i]['creditos'] // 2 for i in codigos}
+    m = {i: quantidade_encontros(d[i]) for i in codigos}
     pares = [(i, j) for i, j in combinations(codigos, 2) if per[i] != per[j]]
     mestre = LpProblem('mestre_benders', LpMinimize)
     z = {k: LpVariable(f'z_{k[0]}_{k[1]}', cat=LpBinary) for k in pares}
-    pesos = {(i, j): (1 + d[i]['criticidade'] + d[j]['criticidade']) / abs(per[i] - per[j])
+    pesos = {(i, j): float(peso_par(d, i, j))
              for i, j in pares}
     mestre += lpSum(pesos[k] * z[k] for k in pares)
     adicionar_cortes_capacidade(mestre, d, z, capacidade, True)
@@ -229,7 +229,7 @@ def resolver(d, dias=DIAS, horas=HORAS, tempo=300.0, threads=1, seed=1, log=None
     if any(v['turmas'] != 1 for v in d.values()):
         raise ValueError('F2-B exige uma turma por disciplina.')
     capacidade = len(tuple(dias)) * len(reduzir_horarios(horas)[0])
-    m = {i: d[i]['creditos'] // 2 for i in d}
+    m = {i: quantidade_encontros(d[i]) for i in d}
     mestre, z, pesos = construir_mestre(d, capacidade)
     sub = Subproblema(d, dias, horas, tempo_subproblema, workers)
     estat = dict(lazy_a10=0, lazy_estrela=0, lazy_nogood=0, user_a10=0, user_estrela=0,

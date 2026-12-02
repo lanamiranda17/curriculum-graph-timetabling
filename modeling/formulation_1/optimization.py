@@ -20,14 +20,18 @@ RAIZ = Path(__file__).resolve().parents[2]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 from modeling.hardware import identificar_hardware
-from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, parametros_instancia, peso_par,
+                               quantidade_encontros, registrar_instancia)
 
 
 def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
     inicio = time.perf_counter()
     dias, horas = tuple(dias), tuple(horas)
-    if len(set(horas)) != len(horas):
-        raise ValueError('Horários repetidos não são permitidos.')
+    if not dias or len(set(dias)) != len(dias):
+        raise ValueError('Informe dias distintos e não vazios.')
+    if not horas or len(set(horas)) != len(horas):
+        raise ValueError('Informe horários distintos e não vazios.')
     modelo = LpProblem('grade_curricular', LpMinimize)
     codigos = sorted(disciplinas)
     turmas = {i: range(1, disciplinas[i]['turmas'] + 1) for i in codigos}
@@ -46,14 +50,13 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
     q = {(i, j, t, u): LpVariable(f'q_{i}_{j}_{t}_{u}', cat=LpBinary)
          for i, j in diferentes for t in turmas[i] for u in turmas[j]}
     z = {(i, j): LpVariable(f'z_{i}_{j}', cat=LpBinary) for i, j in diferentes}
-    modelo += lpSum((1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) /
-                    abs(disciplinas[i]['periodo'] - disciplinas[j]['periodo']) * z[i, j]
+    modelo += lpSum(float(peso_par(disciplinas, i, j)) * z[i, j]
                     for i, j in diferentes)
     contagens = dict.fromkeys(('R1', 'R2', 'R3', 'R4', 'R5', 'R6'), 0)
     # R1 e R2: encontros semanais e limite diário por turma.
     for i in codigos:
         for t in turmas[i]:
-            modelo += lpSum(a[i, t, s, h] for s in dias for h in horas) == disciplinas[i]['creditos'] // 2
+            modelo += lpSum(a[i, t, s, h] for s in dias for h in horas) == quantidade_encontros(disciplinas[i])
             contagens['R1'] += 1
             for s in dias:
                 modelo += lpSum(a[i, t, s, h] for h in horas) <= 1
@@ -251,7 +254,7 @@ def atualizar_csv_metricas(arquivo, colunas_esperadas):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)), choices=range(1, 9))
-    parser.add_argument('--turmas', help='CSV com colunas codigo_disciplina,quantidade_turmas')
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc',
                         help='Solver utilizado (padrão: cbc)')
@@ -259,8 +262,13 @@ def main():
     args = parser.parse_args()
     if args.tempo <= 0:
         parser.error('--tempo deve ser positivo')
-    disciplinas = carregar_disciplinas(args.periodos, args.turmas)
-    modelo, variaveis, restricoes, construcao = construir_modelo(disciplinas)
+    try:
+        parametros = parametros_instancia(args)
+        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+    except (ValueError, OSError) as erro:
+        parser.error(str(erro))
+    dias, horas = parametros['dias'], parametros['horas']
+    modelo, variaveis, restricoes, construcao = construir_modelo(disciplinas, dias, horas)
 
     args.saida.mkdir(parents=True, exist_ok=True)
     pasta_execucoes = args.saida / 'runs'
@@ -279,6 +287,7 @@ def main():
         except FileExistsError:
             pasta = pasta_execucoes / f'{nome_pasta}_{sufixo}'
             sufixo += 1
+    registrar_instancia(pasta, disciplinas, dias, horas)
     modelo.writeLP(str(pasta / 'instancia.lp'))
     log = pasta / f'{args.solver}.log'
     if args.solver == 'gurobi':

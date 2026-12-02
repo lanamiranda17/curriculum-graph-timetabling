@@ -12,7 +12,9 @@ from itertools import combinations, product
 from pathlib import Path
 import time
 
-from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, parametros_instancia,
+                               quantidade_encontros, registrar_instancia)
 from experiments.heuristic_metrics import registrar_metrica
 from heuristics.constructive_order import OrdenacaoDinamica
 
@@ -99,7 +101,7 @@ def construir_grade(disciplinas, dias=DIAS, horas=HORAS):
     for codigo, _ in ordem:
         dados = disciplinas[codigo]            # Exemplo: dados = {"periodo": 1, "creditos": 6, "turmas": 1, "criticidade": 16}
                                 
-        encontros = dados['creditos'] // 2     # div inteira
+        encontros = quantidade_encontros(dados)
         horarios = gerar_horarios_semanais(encontros, dias, horas)
         referencias = horarios_viaveis_referencia(horarios, dados['periodo'], agenda, disciplinas)
         
@@ -165,7 +167,7 @@ def validar_grade(resultado, disciplinas, dias=DIAS, horas=HORAS):
     if set(agenda) != esperadas:
         raise ValueError('Turmas ausentes ou desconhecidas na grade.')
     for (codigo, turma), encontros in agenda.items():
-        if len(encontros) != disciplinas[codigo]['creditos'] // 2:
+        if len(encontros) != quantidade_encontros(disciplinas[codigo]):
             raise ValueError(f'Quantidade de encontros incorreta: {codigo}, turma {turma}')
         if len({dia for dia, _ in encontros}) != len(encontros):
             raise ValueError(f'Mais de um encontro no mesmo dia: {codigo}, turma {turma}')
@@ -224,14 +226,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)),
                         choices=range(1, 9))
-    parser.add_argument('--turmas', help='CSV com codigo_disciplina,quantidade_turmas')
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/heuristic_h1')
     args = parser.parse_args()
-    disciplinas = carregar_disciplinas(args.periodos, args.turmas)
-    inicio = time.perf_counter()
-    resultado = construir_grade(disciplinas)
     try:
-        conflitos = validar_grade(resultado, disciplinas)
+        parametros = parametros_instancia(args)
+        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+    except (ValueError, OSError) as erro:
+        parser.error(str(erro))
+    dias, horas = parametros['dias'], parametros['horas']
+    inicio = time.perf_counter()
+    resultado = construir_grade(disciplinas, dias, horas)
+    try:
+        conflitos = validar_grade(resultado, disciplinas, dias, horas)
         status = 'valida'
     except ValueError as erro:
         conflitos = []
@@ -242,6 +249,7 @@ def main():
         f'{datetime.now():%Y%m%d_%H%M%S_%f}')
     if status == 'valida':
         exportar_resultado(pasta, resultado, disciplinas, conflitos)
+        registrar_instancia(pasta, disciplinas, dias, horas)
     exportar_metricas(pasta, resultado, disciplinas, conflitos, duracao, status)
     print(f'Disciplinas agendadas: {len({i for i, _ in resultado["agenda"]})}')
     print(f'Disciplinas não agendadas: {len(disciplinas) - len({i for i, _ in resultado["agenda"]})}')

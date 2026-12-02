@@ -284,14 +284,9 @@ inválido.
 
 ### A12. Quebra de simetria opcional (`--quebrar-simetria`)
 
-Seja $i^\*$ a disciplina de turma única com mais encontros (desempate pelo
-código) e $S=(s_1,\dots,s_{|S|})$. Impõe-se que $i^\*$ ocupe exatamente os dias
-$s_1,\dots,s_{m_{i^\*}}$. Com horários disjuntos, impõe-se ainda que esses
-encontros usem o primeiro horário. **Validade:** todas as restrições e o
-objetivo são invariantes por permutação de dias; com horários disjuntos,
-também por permutação dos horários de um mesmo dia. Qualquer solução pode ser
-permutada para satisfazer A12 com o mesmo objetivo. A solução inicial é
-permutada da mesma forma.
+Seja $i^*$ a disciplina de turma única com mais encontros (desempate pelo código) e $S = (s_1, \dots, s_{|S|})$. Impõe-se que $i^*$ ocupe exatamente os dias $s_1, \dots, s_{m_{i^*}}$. Com horários disjuntos, impõe-se ainda que esses encontros usem o primeiro horário.
+
+**Validade:** todas as restrições e o objetivo são invariantes por permutação de dias; com horários disjuntos, também por permutação dos horários de um mesmo dia. Qualquer solução pode ser permutada para satisfazer A12 com o mesmo objetivo. A solução inicial é permutada da mesma forma.
 
 ## 7. Decisões de modelagem e justificativas
 
@@ -411,39 +406,21 @@ $\sum_{j\in I_q}z_{ij}\le m_i$.
 
 ### 10.2. F2-B: Benders baseado em lógica (`modeling/formulation_2/benders.py`)
 
-**Mestre.** $\min\sum w_{ij}z_{ij}$ com $z$ binário, A7, A9, A11 e
-cobertura. A10 e as estrelas são separados de forma gulosa como restrições
-preguiçosas em cada solução inteira, e como cortes de usuário no nó raiz.
+**Mestre.** $\min \sum w_{ij} z_{ij}$ com $z$ binário, A7, A9, A11 e cobertura. A10 e as estrelas são separados de forma gulosa como restrições preguiçosas em cada solução inteira, e como cortes de usuário no nó raiz.
 
-**Subproblema (CP-SAT).** Dado $z^\*$ inteiro sem cortes violados, existe
-uma grade com horários representantes (A1–A3, A12) em que só colidem pares
-com $z^\*_{ij}=1$?
+**Subproblema (CP-SAT).** Dado $z^*$ inteiro sem cortes violados, existe uma grade com horários representantes (A1–A3, A12) em que só colidem pares com $z^*_{ij} = 1$?
 
-O subproblema é modelado em CP-SAT na forma por dia da seção 9.3, com $y$
-apenas para os pares permitidos: transitividade, no máximo uma parceira por
-período, até $|R|$ líderes por dia e dias da âncora fixados. Ele não tem
-simetria entre horários. A versão inicial, com posições explícitas, não
-decidia em 60 s na instância de 7 períodos.
+O subproblema é modelado em CP-SAT na forma por dia da seção 9.3, com $y$ apenas para os pares permitidos: transitividade, no máximo uma parceira por período, até $|R|$ líderes por dia e dias da âncora fixados. Ele não tem simetria entre horários. A versão inicial, com posições explícitas, não decidia em 60 s na instância de 7 períodos.
 
-Se o CP-SAT não decide dentro do limite, a execução é **interrompida com
-erro**; uma solução nunca é aceita sem certificado. No filtro de remoção, uma
-disciplina só é retirada quando o restante é *provadamente* inviável.
-- **Se existe:** a solução é aceita. A grade colide no máximo nesses pares,
-  então o seu custo real é no máximo $w\cdot z^\*$.
-- **Se não existe:** o filtro de remoção encontra um subconjunto inviável
-  $U$, mínimo por inclusão, e acrescenta o corte
+Se o CP-SAT não decide dentro do limite, a execução é **interrompida com erro**; uma solução nunca é aceita sem certificado. No filtro de remoção, uma disciplina só é retirada quando o restante é *provadamente* inviável.
+
+* **Se existe:** a solução é aceita. A grade colide no máximo nesses pares, então o seu custo real é no máximo $w \cdot z^*$.
+* **Se não existe:** o filtro de remoção encontra um subconjunto inviável $U$, mínimo por inclusão, e acrescenta o corte:
 
 $$
-\sum_{i<j\in U,\ (i,j)\in D,\ z^\*_{ij}=0} z_{ij}\ \ge\ 1 .
+\sum_{i < j \in U,\ (i,j) \in D,\ z^*_{ij} = 0} z_{ij} \ge 1 .
 $$
 
-**Validade.** Toda solução viável com $z\ge$ colisões satisfaz o corte. Se
-nenhum par livre de $U$ colidisse, a restrição dessa grade a $U$ seria uma
-solução do subproblema em $U$, que é inviável.
+**Validade.** Toda solução viável com $z \ge \text{colisões}$ satisfaz o corte. Se nenhum par livre de $U$ colidisse, a restrição dessa grade a $U$ seria uma solução do subproblema em $U$, que é inviável.
 
-**Exatidão.** Todos os cortes do mestre valem para toda solução ótima
-(10.1, A9–A11, no-good), então o best bound do mestre é um limite inferior
-válido. Todo incumbente foi certificado pelo subproblema, e a grade é
-exportada e validada por `validar_e_exportar`. Com gap zero, o incumbente é
-ótimo para a Formulação 2 (seção 9.1). Requer uma turma por disciplina,
-`gurobipy` e `ortools`.
+**Exatidão.** Todos os cortes do mestre valem para toda solução ótima (10.1, A9–A11, no-good), então o *best bound* do mestre é um limite inferior válido. Todo incumbente foi certificado pelo subproblema, e a grade é exportada e validada por `validar_e_exportar`. Com gap zero, o incumbente é ótimo para a Formulação 2 (seção 9.1). Requer uma turma por disciplina, `gurobipy` e `ortools`.

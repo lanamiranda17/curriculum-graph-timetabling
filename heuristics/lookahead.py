@@ -6,7 +6,9 @@ from itertools import product
 from pathlib import Path
 import time
 
-from data.load_courses import DIAS, HORAS, carregar_disciplinas
+from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, parametros_instancia,
+                               quantidade_encontros, registrar_instancia)
 from experiments.heuristic_metrics import registrar_metrica
 from heuristics.constructive_order import OrdenacaoDinamica
 from heuristics.greedy import (custo_incremental, exportar_resultado,
@@ -88,7 +90,7 @@ def avaliar_alternativas(codigo, agenda, disciplinas, pesos,
                          dias=DIAS, horas=HORAS):
     """Avalia todas as alternativas semanais viáveis da disciplina atual."""
     dados = disciplinas[codigo]
-    horarios = gerar_horarios_semanais(dados['creditos'] // 2, dias, horas)
+    horarios = gerar_horarios_semanais(quantidade_encontros(dados), dias, horas)
     referencias = horarios_viaveis_referencia(
         horarios, dados['periodo'], agenda, disciplinas)
     avaliadas = []
@@ -104,7 +106,7 @@ def avaliar_alternativas(codigo, agenda, disciplinas, pesos,
 def escolher_gulosa(codigo, agenda, disciplinas, pesos, dias=DIAS, horas=HORAS):
     """Aplica a política H1 a uma disciplina em uma solução parcial."""
     dados = disciplinas[codigo]
-    horarios = gerar_horarios_semanais(dados['creditos'] // 2, dias, horas)
+    horarios = gerar_horarios_semanais(quantidade_encontros(dados), dias, horas)
     referencias = horarios_viaveis_referencia(
         horarios, dados['periodo'], agenda, disciplinas)
     melhor = None
@@ -225,7 +227,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--periodos', nargs='+', type=int,
                         default=list(range(1, 9)), choices=range(1, 9))
-    parser.add_argument('--turmas', help='CSV com codigo_disciplina,quantidade_turmas')
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--k', type=int, default=2)
     parser.add_argument('--candidatos', type=int, default=10)
     parser.add_argument('--selecao', choices=('diversidade', 'custo'),
@@ -234,12 +236,17 @@ def main():
     args = parser.parse_args()
     if args.k < 1 or args.candidatos < 1:
         parser.error('--k e --candidatos devem ser positivos')
-    disciplinas = carregar_disciplinas(args.periodos, args.turmas)
+    try:
+        parametros = parametros_instancia(args)
+        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+    except (ValueError, OSError) as erro:
+        parser.error(str(erro))
+    dias, horas = parametros['dias'], parametros['horas']
     inicio = time.perf_counter()
     resultado = construir_grade_h2(disciplinas, args.k, args.candidatos,
-                                   selecao=args.selecao)
+                                   dias=dias, horas=horas, selecao=args.selecao)
     try:
-        conflitos = validar_grade(resultado, disciplinas)
+        conflitos = validar_grade(resultado, disciplinas, dias, horas)
         status = 'valida'
     except ValueError as erro:
         conflitos = []
@@ -251,6 +258,7 @@ def main():
         f'{datetime.now():%Y%m%d_%H%M%S_%f}')
     if status == 'valida':
         exportar_resultado(pasta, resultado, disciplinas, conflitos)
+        registrar_instancia(pasta, disciplinas, dias, horas)
     exportar_metricas_h2(pasta, resultado, disciplinas, conflitos,
                          duracao, status, args.k, args.candidatos, args.selecao)
     print(f'Disciplinas agendadas: {len({i for i, _ in resultado["agenda"]})}')

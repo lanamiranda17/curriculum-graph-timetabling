@@ -20,15 +20,17 @@ import threading
 import time
 from typing import cast
 
-from pulp import GUROBI, LpBinary, LpMinimize, LpProblem, LpVariable, PULP_CBC_CMD, lpSum
+from pulp import (GUROBI, LpBinary, LpMinimize, LpProblem, LpStatusInfeasible,
+                  LpStatusOptimal, LpVariable, PULP_CBC_CMD, lpSum)
 
 RAIZ = Path(__file__).resolve().parents[2]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
-from modeling.formulation_1.optimization import (DIAS, HORAS, acompanhar_solver,
-                                                   carregar_disciplinas, interpretar_gurobi,
-                                                   interpretar_log)
+from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
+                               carregar_disciplinas, parametros_instancia, peso_par,
+                               quantidade_encontros, registrar_instancia)
+from modeling.formulation_1.optimization import acompanhar_solver, interpretar_gurobi, interpretar_log
 from modeling.hardware import identificar_hardware
 
 
@@ -73,7 +75,7 @@ def reduzir_horarios(horas):
 
 def separar_subconjunto_violado(disciplinas, codigos, z_relaxado, capacidade, usados):
     """Busca gulosa determinística de um corte A10 violado na solução do PL."""
-    encontros = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    encontros = {i: quantidade_encontros(disciplinas[i]) for i in codigos}
     valores = {(i, j): z_relaxado[i, j].value() for i, j in z_relaxado}
     melhor_violacao, melhor_subconjunto = 1e-6, None
     for primeiro in codigos:
@@ -105,7 +107,7 @@ def adicionar_cortes_subconjuntos(modelo, disciplinas, z, capacidade, max_cortes
     from pulp import PULP_CBC_CMD
 
     codigos = [i for i in sorted(disciplinas) if disciplinas[i]['turmas'] == 1]
-    if sum(disciplinas[i]['creditos'] // 2 for i in codigos) <= capacidade:
+    if sum(quantidade_encontros(disciplinas[i]) for i in codigos) <= capacidade:
         return 0
     relaxado = copy.deepcopy(modelo)
     variaveis_relaxadas = {v.name: v for v in relaxado.variables()}
@@ -115,14 +117,17 @@ def adicionar_cortes_subconjuntos(modelo, disciplinas, z, capacidade, max_cortes
     usados = set()
     solver = PULP_CBC_CMD(msg=False, threads=1)
     for numero in range(max_cortes):
-        if relaxado.solve(solver) != 1:
+        status = relaxado.solve(solver)
+        if status == LpStatusInfeasible:
+            break
+        if status != LpStatusOptimal:
             raise RuntimeError('Falha ao resolver o PL usado na separação de cortes.')
         subconjunto, _ = separar_subconjunto_violado(
             disciplinas, codigos, z_relaxado, capacidade, usados)
         if subconjunto is None:
             break
         usados.add(frozenset(subconjunto))
-        encontros = {i: disciplinas[i]['creditos'] // 2 for i in subconjunto}
+        encontros = {i: quantidade_encontros(disciplinas[i]) for i in subconjunto}
         pares = [(i, j) for i, j in combinations(subconjunto, 2) if (i, j) in z]
         excesso = sum(encontros.values()) - capacidade
         nome = f'subconjunto_{numero}'
@@ -142,7 +147,7 @@ def adicionar_cortes_lider(modelo, disciplinas, z, capacidade, orientacoes=(1, -
     i que seguem a líder j. Ver a prova em model.md (A11).
     """
     codigos = [i for i in sorted(disciplinas) if disciplinas[i]['turmas'] == 1]
-    m = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    m = {i: quantidade_encontros(disciplinas[i]) for i in codigos}
     p = {i: disciplinas[i]['periodo'] for i in codigos}
     total = 0
     variaveis = {}
@@ -183,12 +188,12 @@ def adicionar_cortes_capacidade(modelo, disciplinas, z, capacidade, fortalecer_c
     periodos = sorted({d['periodo'] for d in disciplinas.values()})
     unicas = {p: [i for i in sorted(disciplinas) if disciplinas[i]['periodo'] == p
                   and disciplinas[i]['turmas'] == 1] for p in periodos}
-    encontros_p = {p: sum(disciplinas[i]['creditos'] // 2 for i in unicas[p]) for p in periodos}
+    encontros_p = {p: sum(quantidade_encontros(disciplinas[i]) for i in unicas[p]) for p in periodos}
     a7 = a9 = 0
     for tamanho in range(2, len(periodos) + 1):
         for grupo in combinations(periodos, tamanho):
             cursos = [i for p in grupo for i in unicas[p]]
-            encontros = {i: disciplinas[i]['creditos'] // 2 for i in cursos}
+            encontros = {i: quantidade_encontros(disciplinas[i]) for i in cursos}
             excesso = sum(encontros.values()) - capacidade
             if excesso <= 0:
                 continue
@@ -212,7 +217,7 @@ def disciplina_ancora(disciplinas):
     candidatas = [i for i in disciplinas if disciplinas[i]['turmas'] == 1]
     if not candidatas:
         return None
-    return min(candidatas, key=lambda i: (-disciplinas[i]['creditos'], i))
+    return min(candidatas, key=lambda i: (-quantidade_encontros(disciplinas[i]), i))
 
 
 def construir_modelo_dia(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=False,
@@ -233,7 +238,7 @@ def construir_modelo_dia(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacid
     capacidade = len(dias) * por_dia
     codigos = sorted(disciplinas)
     per = {i: disciplinas[i]['periodo'] for i in codigos}
-    m = {i: disciplinas[i]['creditos'] // 2 for i in codigos}
+    m = {i: quantidade_encontros(disciplinas[i]) for i in codigos}
     periodos = sorted(set(per.values()))
     pares = [(i, j) for i, j in combinations(codigos, 2) if per[i] != per[j]]
     modelo = LpProblem('grade_curricular_por_dia', LpMinimize)
@@ -241,8 +246,7 @@ def construir_modelo_dia(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacid
     y = {(i, j, s): LpVariable(f'y_{i}_{j}_{s}', cat=LpBinary) for i, j in pares for s in dias}
     l = {(i, s): LpVariable(f'l_{i}_{s}', lowBound=0, upBound=1) for i in codigos for s in dias}
     z = {(i, j): LpVariable(f'z_{i}_{j}', cat=LpBinary) for i, j in pares}
-    modelo += lpSum((1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) /
-                    abs(per[i] - per[j]) * z[i, j] for i, j in pares)
+    modelo += lpSum(float(peso_par(disciplinas, i, j)) * z[i, j] for i, j in pares)
     contagens = dict(encontros=0, vinculo=0, parceiro=0, triangulo=0, lider=0, conflito=0,
                      capacidade=0, capacidade_arestas=0, subconjuntos=0, cortes_lider=0)
 
@@ -251,7 +255,7 @@ def construir_modelo_dia(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacid
 
     for i in codigos:
         if m[i] < 1 or m[i] > len(dias):
-            raise ValueError(f'Créditos incompatíveis com os dias: {i}')
+            raise ValueError(f'Encontros incompatíveis com os dias: {i}')
         modelo += lpSum(x[i, s] for s in dias) == m[i]
         contagens['encontros'] += 1
     for i, j in pares:
@@ -345,6 +349,8 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
     if not dias or len(set(dias)) != len(dias):
         raise ValueError('Informe dias distintos e não vazios.')
     cliques = cliques_horarios(horas)
+    if cortes_lider and any(len(c) > 1 for c in cliques):
+        raise ValueError('Cortes líder/seguidor exigem horários reduzidos (disjuntos).')
     codigos = sorted(disciplinas)
     turmas = {i: range(1, disciplinas[i]['turmas'] + 1) for i in codigos}
     periodos = sorted({disciplinas[i]['periodo'] for i in codigos})
@@ -359,17 +365,16 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
     q = {(i, j, t, u): LpVariable(f'q_{i}_{j}_{t}_{u}', cat=LpBinary)
          for i, j in pares if len(turmas[i]) * len(turmas[j]) > 1
          for t in turmas[i] for u in turmas[j]}
-    modelo += lpSum((1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) /
-                    abs(disciplinas[i]['periodo'] - disciplinas[j]['periodo']) * z[i, j]
+    modelo += lpSum(float(peso_par(disciplinas, i, j)) * z[i, j]
                     for i, j in pares)
     contagens = dict(encontros=0, diario=0, grade=0, combinacao=0, conflito=0,
                      capacidade=0, capacidade_arestas=0, subconjuntos=0, cortes_lider=0,
                      simetria=0)
 
     for i in codigos:
-        encontros = disciplinas[i]['creditos'] // 2
+        encontros = quantidade_encontros(disciplinas[i])
         if encontros < 1 or encontros > len(dias):
-            raise ValueError(f'Créditos incompatíveis com os dias: {i}')
+            raise ValueError(f'Encontros incompatíveis com os dias: {i}')
         for t in turmas[i]:
             modelo += lpSum(a[i, t, s, h] for s in dias for h in horas) == encontros
             contagens['encontros'] += 1
@@ -407,10 +412,10 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
     for tamanho in range(2, len(periodos) + 1):
         for grupo in combinations(periodos, tamanho):
             cursos = [i for p in grupo for i in unicas[p]]
-            if sum(disciplinas[i]['creditos'] // 2 for i in cursos) <= capacidade:
+            if sum(quantidade_encontros(disciplinas[i]) for i in cursos) <= capacidade:
                 continue
             # Um subconjunto menor já produz corte mais forte.
-            if any(sum(disciplinas[i]['creditos'] // 2 for p in sub for i in unicas[p]) > capacidade
+            if any(sum(quantidade_encontros(disciplinas[i]) for p in sub for i in unicas[p]) > capacidade
                    for sub in combinations(grupo, tamanho - 1)):
                 continue
             pares_grupo = [(i, j) for i, j in combinations(sorted(cursos), 2) if (i, j) in z]
@@ -427,7 +432,7 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
         for tamanho in range(2, len(periodos) + 1):
             for grupo in combinations(periodos, tamanho):
                 cursos = [i for p in grupo for i in unicas[p]]
-                encontros = {i: disciplinas[i]['creditos'] // 2 for i in cursos}
+                encontros = {i: quantidade_encontros(disciplinas[i]) for i in cursos}
                 excesso = sum(encontros.values()) - capacidade
                 if excesso <= 0:
                     continue
@@ -438,15 +443,12 @@ def construir_modelo(disciplinas, dias=DIAS, horas=HORAS, fortalecer_capacidade=
                                     for i, j in pares_grupo) >= excesso
                     contagens['capacidade_arestas'] += 1
     if cortes_lider:
-        # A11 só é válido quando horários distintos nunca colidem.
-        if any(len(c) > 1 for c in cliques):
-            raise ValueError('Cortes líder/seguidor exigem horários reduzidos (disjuntos).')
         contagens['cortes_lider'], _ = adicionar_cortes_lider(modelo, disciplinas, z, capacidade)
     if quebrar_simetria:
         # Dias são intercambiáveis; com horários disjuntos, os horários de um dia também.
         ancora = disciplina_ancora(disciplinas)
         if ancora is not None:
-            encontros = disciplinas[ancora]['creditos'] // 2
+            encontros = quantidade_encontros(disciplinas[ancora])
             disjuntos = all(len(c) == 1 for c in cliques)
             for indice, s in enumerate(dias):
                 no_dia = lpSum(a[ancora, 1, s, h] for h in horas)
@@ -538,11 +540,11 @@ def construir_agenda(disciplinas, dias=DIAS, horas=HORAS):
     for p in periodos:
         ocupados = {s: [] for s in dias}
         cursos = sorted((i for i in disciplinas if disciplinas[i]['periodo'] == p),
-                        key=lambda i: (-disciplinas[i]['creditos'], i))
+                        key=lambda i: (-quantidade_encontros(disciplinas[i]), i))
         for i in cursos:
             usados = set()
             agenda[i, 1] = []
-            for _ in range(disciplinas[i]['creditos'] // 2):
+            for _ in range(quantidade_encontros(disciplinas[i])):
                 candidatos = [(len(ocupados[s]), s, h) for s in dias if s not in usados
                               for h in horas if all(abs(h - k) > 1 for k in ocupados[s])]
                 if not candidatos:
@@ -556,8 +558,7 @@ def construir_agenda(disciplinas, dias=DIAS, horas=HORAS):
                         if any(v == s and abs(k - h) <= 1 for v, k in encontros) and not any(
                                 v == dia and abs(k - hora) <= 1
                                 for dia, hora in agenda[i, 1] for v, k in encontros):
-                            adicional += (1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) / abs(
-                                p - disciplinas[j]['periodo'])
+                            adicional += float(peso_par(disciplinas, i, j))
                     return adicional, carga, s, h
 
                 _, s, h = min(candidatos, key=custo)
@@ -566,7 +567,7 @@ def construir_agenda(disciplinas, dias=DIAS, horas=HORAS):
                 usados.add(s)
     for i, dados in disciplinas.items():
         for t in range(2, dados['turmas'] + 1):
-            agenda[i, t] = [(s, horas[0]) for s in dias[:dados['creditos'] // 2]]
+            agenda[i, t] = [(s, horas[0]) for s in dias[:quantidade_encontros(dados)]]
     return agenda
 
 
@@ -589,7 +590,7 @@ def _aplicar_agenda(disciplinas, agenda, a, q, z):
     return True
 
 
-def validar_e_exportar(pasta, disciplinas, variaveis, objetivo):
+def validar_e_exportar(pasta, disciplinas, variaveis, objetivo, *, dias=None, horas=None):
     """Verifica o incumbente e exporta horários e conflitos calculados."""
     a, q, z = variaveis
     horarios = {(i, t): [] for i, d in disciplinas.items() for t in range(1, d['turmas'] + 1)}
@@ -598,10 +599,12 @@ def validar_e_exportar(pasta, disciplinas, variaveis, objetivo):
         escritor.writerow(['codigo_disciplina', 'periodo', 'turma', 'dia', 'hora', 'referencia'])
         for (i, t, s, h), var in a.items():
             if var.value() is not None and var.value() > 0.5:
+                if (dias is not None and s not in dias) or (horas is not None and h not in horas):
+                    raise ValueError(f'Horário fora do calendário: {i}, turma {t}.')
                 horarios[i, t].append((s, h))
                 escritor.writerow([i, disciplinas[i]['periodo'], t, s + 1, h, int(t == 1)])
     for (i, t), encontros in horarios.items():
-        if len(encontros) != disciplinas[i]['creditos'] // 2 or len({s for s, _ in encontros}) != len(encontros):
+        if len(encontros) != quantidade_encontros(disciplinas[i]) or len({s for s, _ in encontros}) != len(encontros):
             raise ValueError(f'Horários inválidos para {i}, turma {t}.')
 
     def colidem(i, t, j, u):
@@ -628,8 +631,7 @@ def validar_e_exportar(pasta, disciplinas, variaveis, objetivo):
             if (i, j, 1, 1) in q and (len(escolhas) != 1 or
                                      (not penalizado and colidem(i, escolhas[0][0], j, escolhas[0][1]))):
                 raise ValueError(f'Combinação de turmas inválida: {i}, {j}.')
-            peso = (1 + disciplinas[i]['criticidade'] + disciplinas[j]['criticidade']) / abs(
-                disciplinas[i]['periodo'] - disciplinas[j]['periodo'])
+            peso = float(peso_par(disciplinas, i, j))
             efetivos += efetivo
             penalizados += penalizado
             valor_penalizado += peso * penalizado
@@ -680,7 +682,7 @@ def registrar_metricas(saida, metricas):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)), choices=range(1, 9))
-    parser.add_argument('--turmas', help='CSV com codigo_disciplina,quantidade_turmas')
+    adicionar_argumentos_instancia(parser)
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
@@ -703,21 +705,31 @@ def main():
     args = parser.parse_args()
     if args.tempo <= 0 or args.threads <= 0 or args.max_cortes_subconjuntos < 0:
         parser.error('--tempo e --threads devem ser positivos; máximo de cortes não pode ser negativo')
-    disciplinas = carregar_disciplinas(args.periodos, args.turmas)
+    try:
+        parametros = parametros_instancia(args)
+        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+    except (ValueError, OSError) as erro:
+        parser.error(str(erro))
+    dias, horas = parametros['dias'], parametros['horas']
     opcoes = dict(fortalecer_capacidade=args.fortalecer_capacidade,
                   fortalecer_subconjuntos=args.fortalecer_subconjuntos,
                   max_cortes_subconjuntos=args.max_cortes_subconjuntos,
                   cortes_lider=args.cortes_lider, quebrar_simetria=args.quebrar_simetria)
-    if args.formulacao == 'dia':
-        modelo, variaveis, contagens, construcao = construir_modelo_dia(disciplinas, **opcoes)
-        warm_start = inicializar_solucao_dia(disciplinas, variaveis,
-                                             normalizar=args.quebrar_simetria)
-    else:
-        horas = reduzir_horarios(HORAS)[0] if args.horarios_reduzidos else HORAS
-        modelo, variaveis, contagens, construcao = construir_modelo(
-            disciplinas, horas=horas, **opcoes)
-        warm_start = inicializar_solucao(disciplinas, variaveis, reduzir=args.horarios_reduzidos,
-                                         normalizar=args.quebrar_simetria)
+    try:
+        if args.formulacao == 'dia':
+            modelo, variaveis, contagens, construcao = construir_modelo_dia(
+                disciplinas, dias, horas, **opcoes)
+            warm_start = inicializar_solucao_dia(
+                disciplinas, variaveis, dias, horas, normalizar=args.quebrar_simetria)
+        else:
+            horas_modelo = reduzir_horarios(horas)[0] if args.horarios_reduzidos else horas
+            modelo, variaveis, contagens, construcao = construir_modelo(
+                disciplinas, dias, horas_modelo, **opcoes)
+            warm_start = inicializar_solucao(
+                disciplinas, variaveis, dias, horas, reduzir=args.horarios_reduzidos,
+                normalizar=args.quebrar_simetria)
+    except ValueError as erro:
+        parser.error(str(erro))
     extras = {}
     for item in args.gurobi_param:
         nome, _, valor = item.partition('=')
@@ -730,6 +742,7 @@ def main():
     pasta = pasta_execucoes / (f'P{"-".join(map(str, sorted(set(args.periodos))))}_'
                              f'{args.solver}_{datetime.now():%Y%m%d_%H%M%S_%f}')
     pasta.mkdir()
+    registrar_instancia(pasta, disciplinas, dias, horas)
     log = pasta / f'{args.solver}.log'
     if args.solver == 'cbc':
         solver = PULP_CBC_CMD(msg=False, timeLimit=args.tempo, threads=args.threads,
@@ -773,9 +786,10 @@ def main():
                 gurobi_solver.close()
     efetivos = penalizados = None
     if objetivo is not None:
-        grade = (solucao_dia_para_grade(disciplinas, variaveis) if args.formulacao == 'dia'
+        grade = (solucao_dia_para_grade(disciplinas, variaveis, dias, horas) if args.formulacao == 'dia'
                  else variaveis)
-        efetivos, penalizados = validar_e_exportar(pasta, disciplinas, grade, objetivo)
+        efetivos, penalizados = validar_e_exportar(pasta, disciplinas, grade, objetivo,
+                                                  dias=dias, horas=horas)
     metricas = dict(periodos=' '.join(map(str, sorted(set(args.periodos)))),
                     numero_periodos=len(set(args.periodos)), solver=args.solver,
                     threads=args.threads, warm_start=warm_start,

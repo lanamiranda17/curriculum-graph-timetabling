@@ -1,4 +1,5 @@
 import csv
+from fractions import Fraction
 from importlib.util import find_spec
 from pathlib import Path
 import shutil
@@ -8,10 +9,12 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.load_courses import carregar_disciplinas
+from data.load_courses import carregar_disciplinas, peso_par, registrar_instancia
 from experiments.heuristic_metrics import ler_consolidado, registrar_metrica
 from experiments.validate_fixed_schedule import exportar_relatorio, validar_execucao
 from heuristics.greedy import construir_grade, exportar_metricas, exportar_resultado, validar_grade
+from heuristics.local_search import buscar, carregar_solucao
+from heuristics.lookahead import construir_grade_h2
 
 
 def alterar_csv(caminho, alterar):
@@ -182,6 +185,54 @@ class TesteValidacaoCruzada(unittest.TestCase):
         relatorio = validar_execucao(self.execucao, arquivo_turmas=arquivo_turmas)
         self.assertTrue(relatorio['aprovado'])
         self.assertTrue(validar_execucao(self.execucao)['aprovado'])
+
+    def test_instancia_personalizada_da_construcao_ate_a_validacao(self):
+        base = Path(self.temp.name)
+        turmas = base / 'turmas.csv'
+        turmas.write_text('codigo_disciplina,quantidade_turmas\nGAC124,2\n')
+        encontros = base / 'encontros.csv'
+        encontros.write_text('codigo_disciplina,quantidade_encontros\nGAC124,1\n')
+        pesos = base / 'pesos.csv'
+        pesos.write_text('disciplina_i,disciplina_j,peso\nGCC261,GAC124,7.25\n')
+        dias, horas = (0, 1, 2, 3, 5), (7, 9, 14, 18)
+        opcoes = dict(dias=dias, horas=horas, arquivo_encontros=encontros, arquivo_pesos=pesos)
+        dados = carregar_disciplinas((1, 2), turmas, **opcoes)
+        self.assertEqual(peso_par(dados, 'GAC124', 'GCC261'), Fraction(29, 4))
+        self.assertEqual(dados['GAC124']['creditos'], 6)
+        resultado = construir_grade(dados, dias, horas)
+        self.assertEqual(len(resultado['agenda']['GAC124', 2]), 1)
+        h2 = construir_grade_h2(dados, k=1, candidatos=1, dias=dias, horas=horas)
+        self.assertEqual(len(h2['agenda']['GAC124', 2]), 1)
+        self.assertEqual(h2['pesos'].peso('GCC261', 'GAC124'), Fraction(29, 4))
+        validar_grade(h2, dados, dias, horas)
+        conflitos = validar_grade(resultado, dados, dias, horas)
+        exportar_resultado(self.execucao, resultado, dados, conflitos)
+        (self.execucao.parent.parent / 'metrics.csv').unlink()
+        exportar_metricas(self.execucao, resultado, dados, conflitos, 0.0, 'valida')
+        registrar_instancia(self.execucao, dados, dias, horas)
+        self.assertTrue(validar_execucao(self.execucao, arquivo_turmas=turmas, **opcoes)['aprovado'])
+        agenda, carregadas, _, _ = carregar_solucao(self.execucao, turmas, **opcoes)
+        busca = buscar(agenda, carregadas, 'combinada', iteracoes=1, dias=dias, horas=horas)
+        self.assertLessEqual(busca['objetivo'], busca['objetivo_inicial'])
+        with self.assertRaisesRegex(ValueError, 'Parâmetros diferentes'):
+            carregar_solucao(self.execucao, turmas, **{**opcoes, 'arquivo_pesos': None})
+
+    def test_entradas_invalidas_da_instancia(self):
+        with self.assertRaisesRegex(ValueError, 'parâmetros padrão'):
+            carregar_solucao(self.execucao, dias=range(6))
+        base = Path(self.temp.name)
+        encontros = base / 'encontros.csv'
+        encontros.write_text('codigo_disciplina,quantidade_encontros\nGAC124,6\n')
+        with self.assertRaisesRegex(ValueError, 'excedem os dias'):
+            carregar_disciplinas((1, 2), arquivo_encontros=encontros)
+        pesos = base / 'pesos.csv'
+        for linhas, erro in [('GAC124,GCC261,0\n', 'positivo'),
+                             ('GAC124,GFI105,1\n', 'períodos diferentes'),
+                             ('GAC124,GCC261,1\nGCC261,GAC124,2\n', 'duplicado')]:
+            with self.subTest(linhas=linhas):
+                pesos.write_text('disciplina_i,disciplina_j,peso\n' + linhas)
+                with self.assertRaisesRegex(ValueError, erro):
+                    carregar_disciplinas((1, 2), arquivo_pesos=pesos)
 
     def test_arquivo_ausente_ou_incompleto(self):
         (self.execucao / 'conflitos.csv').unlink()

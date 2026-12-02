@@ -1,6 +1,7 @@
 """Testes da terceira etapa da Formulação 2: horários reduzidos, cortes A11,
 quebra de simetria e reformulação por dia (F2-D)."""
 from itertools import combinations
+from fractions import Fraction
 import random
 import sys
 import tempfile
@@ -9,7 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pulp import PULP_CBC_CMD, value
-from modeling.formulation_1.optimization import DIAS, HORAS, carregar_disciplinas
+from modeling.formulation_1.optimization import (DIAS, HORAS, carregar_disciplinas,
+                                                 construir_modelo as construir_f1)
 from modeling.formulation_2.optimization import (adicionar_cortes_lider, construir_modelo,
                                                   construir_modelo_dia, inicializar_solucao,
                                                   inicializar_solucao_dia, reduzir_horarios,
@@ -73,6 +75,24 @@ class TesteHorariosReduzidos(unittest.TestCase):
 
 
 class TesteCortesLider(unittest.TestCase):
+    def test_cortes_com_encontros_e_pesos_personalizados(self):
+        dados = {i: dict(periodo=p, creditos=2, criticidade=0, turmas=1, encontros=2)
+                 for p, i in enumerate(('A', 'B', 'C'), 1)}
+        dados['C'].update(turmas=2, encontros=1)
+        dados['A']['pesos'] = {'B': Fraction(29, 4)}
+        dias, horas = (0, 5), (18,)
+        esperado = otimo(construir_f1(dados, dias, horas)[0])
+        modelo, _, contagens, _ = construir_modelo(
+            dados, dias, horas, fortalecer_capacidade=True, fortalecer_subconjuntos=True,
+            cortes_lider=True, quebrar_simetria=True)
+        self.assertAlmostEqual(esperado, 8.75)
+        self.assertAlmostEqual(otimo(modelo), esperado)
+        self.assertGreater(contagens['capacidade_arestas'], 0)
+        with self.assertRaisesRegex(ValueError, 'horários reduzidos'):
+            construir_modelo(dados, dias, (18, 19), cortes_lider=True)
+        with self.assertRaisesRegex(ValueError, 'uma turma por disciplina'):
+            construir_modelo_dia(dados, dias, horas)
+
     def test_exige_horarios_disjuntos(self):
         with self.assertRaises(ValueError):
             construir_modelo(instancia(0), DIAS_P, HORAS_P, cortes_lider=True)

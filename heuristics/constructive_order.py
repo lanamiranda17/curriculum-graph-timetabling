@@ -3,6 +3,8 @@
 from fractions import Fraction
 from itertools import combinations
 
+from data.load_courses import peso_par
+
 
 def preprocessar_pesos(disciplinas):
     """Calcula uma vez os pesos dos pares de períodos diferentes.
@@ -16,8 +18,7 @@ def preprocessar_pesos(disciplinas):
         periodo_j = disciplinas[j]['periodo']
         if periodo_i == periodo_j:
             continue
-        peso = Fraction(1 + disciplinas[i]['criticidade'] +
-                        disciplinas[j]['criticidade'], abs(periodo_i - periodo_j))
+        peso = peso_par(disciplinas, i, j)
         pesos[i][j] = peso
         pesos[j][i] = peso
     return pesos
