@@ -1,6 +1,6 @@
 """Consolida métricas existentes e gera tabelas e figuras para o relatório.
 
-Execução, a partir da raiz: python experiments/analysis/generate_report_figures.py
+Execução, a partir da raiz: python experiments/development/analysis/generate_report_figures.py
 Este script lê somente os CSVs de experimentos; não invoca solvers.
 """
 
@@ -15,13 +15,13 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[3]
 ANALISE = Path(__file__).resolve().parent
 TABELAS = ANALISE / 'tables'
 FIGURAS = ANALISE / 'figures'
 FONTES = (
-    ('Formulação 1 — Modelo por pares de conflitos', RAIZ / 'experiments/formulation_1/metrics.csv'),
-    ('Formulação 2 — Modelo agregado com fortalecimento', RAIZ / 'experiments/formulation_2/metrics.csv'),
+    ('Formulação 1 — Modelo por pares de conflitos', RAIZ / 'experiments/development/formulation_1/metrics.csv'),
+    ('Formulação 2 — Modelo agregado com fortalecimento', RAIZ / 'experiments/development/formulation_2/metrics.csv'),
 )
 COLUNAS = (
     'execucao_id', 'formulacao', 'numero_periodos', 'periodos', 'solver',

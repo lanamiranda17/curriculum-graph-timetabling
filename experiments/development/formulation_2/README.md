@@ -40,7 +40,7 @@ e em `tests/test_otimizacao_alternativa.py` (A9 e A10).
 ## 2. Estrutura das pastas
 
 ```
-experiments/formulation_2/
+experiments/development/formulation_2/
 ├── README.md                      este guia
 ├── runs/, metrics.csv             execuções de optimization.py (curadoria da branch heuristic)
 ├── scripts/                       scripts dos experimentos
@@ -184,12 +184,12 @@ python modeling/formulation_2/optimization.py --periodos 1 2 3 4 5 6 7 --solver 
     --tempo 300 --horarios-reduzidos --fortalecer-capacidade --cortes-lider --quebrar-simetria
 
 # Experimentos 2, 4 e 6
-python experiments/formulation_2/scripts/benchmark_a9_capacidade.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
-python experiments/formulation_2/scripts/benchmark_a10_subconjuntos.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
-python experiments/formulation_2/scripts/benchmark_reformulacoes.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
+python experiments/development/formulation_2/scripts/benchmark_a9_capacidade.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
+python experiments/development/formulation_2/scripts/benchmark_a10_subconjuntos.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
+python experiments/development/formulation_2/scripts/benchmark_reformulacoes.py --instancias 3 7 --tempo 300 --threads 1 --seed 1
 
 # Experimento 7
-python experiments/formulation_2/scripts/projecao_z.py --periodos 7 --solver gurobi --tempo-total 1800
+python experiments/development/formulation_2/scripts/projecao_z.py --periodos 7 --solver gurobi --tempo-total 1800
 
 # Experimento 8
 python modeling/formulation_2/benders.py --periodos 7 --tempo 1800 --threads 1 --workers-subproblema 4

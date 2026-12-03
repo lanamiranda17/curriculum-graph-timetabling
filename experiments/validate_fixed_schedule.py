@@ -10,11 +10,12 @@ import re
 import tempfile
 
 from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
-                               carregar_disciplinas, conferir_instancia, parametros_instancia)
+                               carregar_disciplinas, conferir_instancia, ler_instancia,
+                               ler_periodos, parametros_instancia, raiz_experimento)
 from experiments.heuristic_metrics import ler_consolidado
+from experiments.local_search_results import METRIC_COLUMNS, ler_csv as ler_metricas_busca
 
 
-RAIZ = Path(__file__).resolve().parents[1]
 COLUNAS_RESULTADO = [
     'instancia', 'selecao', 'n', 'k', 'periodos', 'disciplinas', 'status_solver',
     'objetivo_heuristica', 'objetivo_horarios_fixos', 'pares_heuristica',
@@ -44,6 +45,9 @@ def identificar_periodos(pasta, informados=None):
     """Obtém os períodos do argumento ou do nome da execução H1."""
     if informados:
         return sorted(set(informados))
+    periodos = ler_instancia(pasta).get('instancia', {}).get('periodos')
+    if periodos:
+        return periodos
     encontrado = re.match(r'^P(\d+(?:-\d+)*)_', pasta.name)
     if not encontrado:
         raise ValueError('Não foi possível identificar períodos; informe --periodos.')
@@ -89,18 +93,27 @@ def ler_horarios(pasta, disciplinas, arquivo_turmas=None, *, dias=DIAS, horas=HO
     return horarios
 
 
+def metodo_grade(pasta):
+    nome = ler_instancia(pasta).get('metodo', pasta.parent.parent.name)
+    metodos = {'heuristic_h1': 'H1', 'heuristic_h2': 'H2', 'local_search': 'local_search'}
+    if pasta.parent.name != 'runs' or nome not in metodos:
+        raise ValueError(f'Informe uma pasta de execução H1, H2 ou de busca local: {pasta}')
+    return metodos[nome]
+
+
 def ler_resultados_h1(pasta, disciplinas):
     """Lê a métrica consolidada e os pares exportados pela heurística."""
-    raiz = pasta.parent.parent
-    if pasta.parent.name != 'runs' or raiz.name not in ('heuristic_h1', 'heuristic_h2'):
-        raise ValueError(f'Pasta de execução fora de heuristic_h1/ ou heuristic_h2/: {pasta}')
-    metodo = raiz.name.replace('heuristic_', '').upper()
-    metricas = [linha for linha in ler_consolidado(raiz / 'metrics.csv', metodo)
-                if linha['id_execucao'] == pasta.name]
+    metodo = metodo_grade(pasta)
+    caminho = pasta.parent.parent / 'metrics.csv'
+    metricas = (ler_metricas_busca(caminho, METRIC_COLUMNS) if metodo == 'local_search'
+                else ler_consolidado(caminho, metodo))
+    metricas = [linha for linha in metricas if linha['id_execucao'] == pasta.name]
     if len(metricas) != 1 or metricas[0]['status_validacao'] != 'valida':
         raise ValueError('metrics.csv não registra uma grade completa e válida para esta execução.')
     metrica = metricas[0]
-    if metodo == 'H2':
+    if metodo == 'local_search':
+        configuracao = {chave: metrica[chave] for chave in ('selecao', 'n', 'k')}
+    elif metodo == 'H2':
         selecoes = {'H2 - com diversidade': 'diversidade',
                     'H2 - sem diversidade': 'custo'}
         if metrica['metodo'] not in selecoes:
@@ -110,10 +123,15 @@ def ler_resultados_h1(pasta, disciplinas):
     else:
         configuracao = {'selecao': '', 'n': '', 'k': ''}
     try:
-        objetivo = float(metricas[0]['objetivo'])
-        quantidade = int(metricas[0]['pares_penalizados'])
-        agendadas = int(metricas[0]['disciplinas_agendadas'])
-        pendentes = int(metricas[0]['disciplinas_nao_agendadas'])
+        if metodo == 'local_search':
+            objetivo = float(metrica['objetivo_final'])
+            quantidade = None
+            agendadas, pendentes = len(disciplinas), 0
+        else:
+            objetivo = float(metrica['objetivo'])
+            quantidade = int(metrica['pares_penalizados'])
+            agendadas = int(metrica['disciplinas_agendadas'])
+            pendentes = int(metrica['disciplinas_nao_agendadas'])
     except ValueError as erro:
         raise ValueError('Valores inválidos em metrics.csv.') from erro
     if not math.isfinite(objetivo) or agendadas != len(disciplinas) or pendentes != 0:
@@ -145,7 +163,7 @@ def ler_resultados_h1(pasta, disciplinas):
             efetivos.add((i, j))
     esperados = {(i, j) for i, j in combinations(sorted(disciplinas), 2)
                  if disciplinas[i]['periodo'] != disciplinas[j]['periodo']}
-    if set(pesos) != esperados or quantidade != len(penalizados):
+    if set(pesos) != esperados or (quantidade is not None and quantidade != len(penalizados)):
         raise ValueError('Pares de conflitos.csv incompletos ou métricas divergentes.')
     return objetivo, penalizados, efetivos, pesos, configuracao
 
@@ -206,14 +224,15 @@ def resolver_horarios_fixos(disciplinas, horarios, *, dias=DIAS, horas=HORAS):
 
 
 def validar_execucao(pasta, periodos=None, arquivo_turmas=None, *, dias=DIAS, horas=HORAS,
-                     arquivo_encontros=None, arquivo_pesos=None):
-    """Compara os arquivos H1 com o modelo de horários fixos e classifica divergências."""
+                     arquivo_encontros=None, arquivo_pesos=None, dados=None, excluir=()):
+    """Compara a grade heurística com o modelo de horários fixos."""
     pasta = Path(pasta)
     periodos = identificar_periodos(pasta, periodos)
     disciplinas = carregar_disciplinas(periodos, arquivo_turmas, dias=dias, horas=horas,
-                                         arquivo_encontros=arquivo_encontros, arquivo_pesos=arquivo_pesos)
+                                         arquivo_encontros=arquivo_encontros, arquivo_pesos=arquivo_pesos,
+                                         dados=dados, excluir=excluir)
     horarios = ler_horarios(pasta, disciplinas, arquivo_turmas, dias=dias, horas=horas)
-    conferir_instancia(pasta, disciplinas, dias, horas)
+    conferir_instancia(pasta, disciplinas, dias, horas, dados=dados, periodos=periodos)
     objetivo_h1, pares_h1, efetivos_h1, pesos_h1, configuracao = ler_resultados_h1(
         pasta, disciplinas)
     obrigatorios = pares_inevitaveis(horarios, disciplinas)
@@ -243,6 +262,7 @@ def validar_execucao(pasta, periodos=None, arquivo_turmas=None, *, dias=DIAS, ho
                                    rel_tol=1e-9, abs_tol=1e-6))
     aprovado = status_solver == 'Optimal' and objetivo_igual and not divergencias
     return {'pasta': pasta, 'periodos': periodos, 'disciplinas': len(disciplinas),
+            'id_instancia': ler_instancia(pasta).get('id_instancia', ''),
             **configuracao,
             'status_solver': status_solver, 'objetivo_h1': objetivo_h1,
             'objetivo_solver': objetivo_solver, 'pares_h1': pares_h1,
@@ -270,24 +290,30 @@ def exportar_relatorio(saida, resultado):
                len(resultado['divergencias']),
                'APROVADA' if resultado['aprovado'] else 'REPROVADA']
     registro = dict(zip(COLUNAS_RESULTADO, map(str, valores)))
+    colunas = COLUNAS_RESULTADO
+    if resultado.get('id_instancia'):
+        colunas = [*colunas, 'id_instancia']
+        registro['id_instancia'] = resultado['id_instancia']
+    chave = (registro['instancia'], registro.get('id_instancia', ''))
     caminho = saida / 'resultado.csv'
     anteriores = []
     if caminho.exists():
         with caminho.open(encoding='utf-8-sig', newline='') as arquivo:
             leitor = csv.DictReader(arquivo)
-            if leitor.fieldnames != COLUNAS_RESULTADO:
+            if leitor.fieldnames != colunas:
                 raise ValueError(f'Cabeçalho incompatível: {caminho}')
             anteriores = list(leitor)
         if any(None in linha or None in linha.values() for linha in anteriores):
             raise ValueError(f'Linha inválida: {caminho}')
-        ids = [linha['instancia'] for linha in anteriores]
+        ids = [(linha['instancia'], linha.get('id_instancia', '')) for linha in anteriores]
         if len(ids) != len(set(ids)):
             raise ValueError(f'Execuções duplicadas: {caminho}')
-    atualizados = [registro if linha['instancia'] == registro['instancia'] else linha
+    atualizados = [registro if (linha['instancia'], linha.get('id_instancia', '')) == chave else linha
                   for linha in anteriores]
-    if not any(linha['instancia'] == registro['instancia'] for linha in anteriores):
+    if not any((linha['instancia'], linha.get('id_instancia', '')) == chave for linha in anteriores):
         atualizados.append(registro)
-    pasta_falha = saida / registro['instancia']
+    nome_falha = f'{chave[0]}_{chave[1][:12]}' if chave[1] else chave[0]
+    pasta_falha = saida / nome_falha
     if not resultado['aprovado']:
         pasta_falha.mkdir(exist_ok=True)
         with (pasta_falha / 'pares_divergentes.csv').open('w', encoding='utf-8', newline='') as arquivo:
@@ -299,7 +325,7 @@ def exportar_relatorio(saida, resultado):
         with tempfile.NamedTemporaryFile('w', encoding='utf-8', newline='',
                                          dir=saida, delete=False) as arquivo:
             temporario = Path(arquivo.name)
-            escritor = csv.DictWriter(arquivo, fieldnames=COLUNAS_RESULTADO)
+            escritor = csv.DictWriter(arquivo, fieldnames=colunas)
             escritor.writeheader()
             escritor.writerows(atualizados)
         os.replace(temporario, caminho)
@@ -342,26 +368,23 @@ def exibir_relatorio(resultado, saida, heuristica='H1'):
 
 
 def main():
-    """Executa a validação cruzada para uma pasta de execução da H1."""
+    """Executa a validação cruzada de uma grade heurística exportada."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('execucao', type=Path, help='Pasta da execução H1')
-    parser.add_argument('--periodos', nargs='+', type=int,
+    parser.add_argument('execucao', type=Path, help='Pasta da execução H1, H2 ou busca local')
+    parser.add_argument('--periodos', nargs='+',
                         help='Períodos; inferidos do nome da pasta quando omitidos')
     adicionar_argumentos_instancia(parser)
-    parser.add_argument('--heuristica', choices=('H1', 'H2'),
+    parser.add_argument('--heuristica', choices=('H1', 'H2', 'local_search'),
                         help='Heurística validada; inferida da pasta da execução')
-    parser.add_argument('--saida', type=Path,
-                        help='Pasta de saída; padrão: experiments/validation/<heuristica>')
+    parser.add_argument('--saida', type=Path)
     args = parser.parse_args()
-    nome_pasta = args.execucao.parent.parent.name
-    if nome_pasta not in ('heuristic_h1', 'heuristic_h2'):
-        parser.error('A execução deve estar em heuristic_h1/runs/ ou heuristic_h2/runs/.')
-    heuristica = nome_pasta.removeprefix('heuristic_').upper()
-    if args.heuristica and args.heuristica != heuristica:
-        parser.error('--heuristica diverge da pasta da execução.')
-    saida = args.saida or RAIZ / 'experiments/validation' / heuristica.lower()
     try:
-        resultado = validar_execucao(args.execucao, args.periodos, args.turmas,
+        heuristica = metodo_grade(args.execucao)
+        if args.heuristica and args.heuristica != heuristica:
+            raise ValueError('--heuristica diverge do método registrado na execução.')
+        fase = args.fase or ler_instancia(args.execucao).get('fase')
+        saida = args.saida or raiz_experimento(args.dados, fase) / 'validation' / heuristica.lower()
+        resultado = validar_execucao(args.execucao, ler_periodos(args.periodos), args.turmas,
                                     **parametros_instancia(args))
     except (ValueError, RuntimeError, OSError) as erro:
         parser.exit(1, f'Validação não executada: {erro}\n')

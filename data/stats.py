@@ -1,17 +1,29 @@
+import argparse
+import json
 import pandas as pd
 import networkx as nx
 
-from create_graph import build_graph, load_data
-
-
-STATS_OUTPUT = "output_files/stats/statistics_dataset.txt"
-CRITICALITY_OUTPUT = "output_files/stats/criticality_courses.csv"
+if __package__:
+    from .create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from .load_courses import ARQUIVO_MATRIZ, assinatura_dados, metadados_matriz
+else:
+    from create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from load_courses import ARQUIVO_MATRIZ, assinatura_dados, metadados_matriz
 
 
 def main():
-
-    courses, relations = load_data()
-    graph = build_graph(courses, relations)
+    parser = argparse.ArgumentParser(description='Calcula estatísticas e criticidade da matriz inteira.')
+    adicionar_argumento_dados(parser)
+    args = parser.parse_args()
+    try:
+        courses, relations = load_data(args.dados)
+        graph = validar_grafo(courses, relations)
+        matriz = metadados_matriz(args.dados)
+        assinatura = assinatura_dados(args.dados)
+    except (OSError, ValueError) as erro:
+        parser.error(str(erro))
+    stats = args.dados / 'stats'
+    stats.mkdir(exist_ok=True)
 
     # Courses per semester
     courses_per_semester = (
@@ -79,7 +91,7 @@ def main():
     total_hours = courses["total_hours"].sum()
 
     # Save general statistics
-    with open(STATS_OUTPUT, "w", encoding="utf-8") as file:
+    with (stats / 'statistics_dataset.txt').open('w', encoding='utf-8') as file:
 
         file.write("=== ESTATÍSTICAS DO CONJUNTO DE DADOS ===\n")
 
@@ -201,10 +213,14 @@ def main():
     )
 
     output_df.to_csv(
-        CRITICALITY_OUTPUT,
+        stats / 'criticality_courses.csv',
         index=False,
         encoding="utf-8-sig"
     )
+    if assinatura != assinatura_dados(args.dados):
+        parser.error('Os CSVs curriculares mudaram durante o cálculo da criticidade.')
+    matriz['fonte_criticidade'] = assinatura
+    (args.dados / ARQUIVO_MATRIZ).write_text(json.dumps(matriz, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == "__main__":

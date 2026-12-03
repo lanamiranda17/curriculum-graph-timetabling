@@ -21,8 +21,8 @@ if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 from modeling.hardware import identificar_hardware
 from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
-                               carregar_disciplinas, parametros_instancia, peso_par,
-                               quantidade_encontros, registrar_instancia)
+                               carregar_disciplinas, ler_periodos, parametros_instancia, peso_par,
+                               quantidade_encontros, raiz_experimento, registrar_instancia)
 
 
 def construir_modelo(disciplinas, dias=DIAS, horas=HORAS):
@@ -253,18 +253,22 @@ def atualizar_csv_metricas(arquivo, colunas_esperadas):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)), choices=range(1, 9))
+    parser.add_argument('--periodos', nargs='+', help='Ex.: 1 2 3 ou 1-2-3. Padrão: todos os períodos agendáveis.')
     adicionar_argumentos_instancia(parser)
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc',
                         help='Solver utilizado (padrão: cbc)')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_1')
+    parser.add_argument('--saida', type=Path)
     args = parser.parse_args()
     if args.tempo <= 0:
         parser.error('--tempo deve ser positivo')
     try:
         parametros = parametros_instancia(args)
-        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+        periodos = ler_periodos(args.periodos)
+        raiz_saida = raiz_experimento(args.dados, args.fase)
+        args.saida = args.saida or raiz_saida / 'formulation_1'
+        disciplinas = carregar_disciplinas(periodos, args.turmas, **parametros)
+        args.periodos = periodos or sorted({d['periodo'] for d in disciplinas.values()})
     except (ValueError, OSError) as erro:
         parser.error(str(erro))
     dias, horas = parametros['dias'], parametros['horas']
@@ -287,7 +291,9 @@ def main():
         except FileExistsError:
             pasta = pasta_execucoes / f'{nome_pasta}_{sufixo}'
             sufixo += 1
-    registrar_instancia(pasta, disciplinas, dias, horas)
+    registrar_instancia(pasta, disciplinas, dias, horas, dados=args.dados,
+                        periodos=args.periodos, fase=args.fase, metodo='formulation_1',
+                        parametros=dict(solver=args.solver, tempo=args.tempo))
     modelo.writeLP(str(pasta / 'instancia.lp'))
     log = pasta / f'{args.solver}.log'
     if args.solver == 'gurobi':

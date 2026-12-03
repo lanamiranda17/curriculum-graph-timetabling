@@ -21,7 +21,7 @@ Todo valor ótimo do mestre é um limite inferior VÁLIDO para a Formulação 2:
 o mestre é uma relaxação satisfeita por toda solução ótima.
 Se o mestre parar por tempo, usa-se o seu best bound, também válido.
 
-Exemplo: python experiments/formulation_2/scripts/projecao_z.py --periodos 7 --solver gurobi --tempo-total 1800
+Exemplo: python experiments/development/formulation_2/scripts/projecao_z.py --periodos 7 --solver gurobi --tempo-total 1800
 """
 
 import argparse
@@ -31,7 +31,7 @@ from pathlib import Path
 import sys
 import time
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
@@ -51,7 +51,7 @@ def main():
     parser.add_argument('--tempo-total', type=float, default=1800)
     parser.add_argument('--capacidade', type=int, default=25)
     parser.add_argument('--saida', type=Path,
-                        default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes' / 'projecao_z.csv')
+                        default=RAIZ / 'experiments/development/formulation_2/resultados/novas_execucoes' / 'projecao_z.csv')
     args = parser.parse_args()
 
     def resolver(modelo, limite=None):

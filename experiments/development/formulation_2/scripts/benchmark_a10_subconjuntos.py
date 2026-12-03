@@ -1,6 +1,6 @@
 """Compara quatro configurações da Formulação 2 sem sobrescrever resultados.
 
-Exemplo: python experiments/formulation_2/scripts/benchmark_a10_subconjuntos.py
+Exemplo: python experiments/development/formulation_2/scripts/benchmark_a10_subconjuntos.py
          --instancias 3 7 --tempo 300 --threads 1 --seed 1
 """
 
@@ -13,7 +13,7 @@ from time import perf_counter
 import traceback
 from uuid import uuid4
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
@@ -64,7 +64,7 @@ def main():
     parser.add_argument('--max-cortes', type=int, default=10)
     parser.add_argument('--somente-relaxacoes', action='store_true')
     parser.add_argument('--saida', type=Path,
-                        default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes')
+                        default=RAIZ / 'experiments/development/formulation_2/resultados/novas_execucoes')
     args = parser.parse_args()
     if (args.tempo <= 0 or args.threads <= 0 or args.max_cortes < 0 or
             len(set(args.instancias)) != len(args.instancias) or

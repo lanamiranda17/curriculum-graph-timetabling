@@ -10,16 +10,18 @@ from datetime import datetime
 from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
+import sys
 import time
 
+RAIZ = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(RAIZ))
+
 from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
-                               carregar_disciplinas, parametros_instancia,
-                               quantidade_encontros, registrar_instancia)
+                               carregar_disciplinas, ler_periodos, parametros_instancia,
+                               quantidade_encontros, raiz_experimento, registrar_instancia)
 from experiments.heuristic_metrics import registrar_metrica
 from heuristics.constructive_order import OrdenacaoDinamica
-
-
-RAIZ = Path(__file__).resolve().parents[1]
 
 
 def colidem(encontros_a, encontros_b):
@@ -224,14 +226,17 @@ def exportar_metricas(pasta, resultado, disciplinas, conflitos, duracao, status)
 def main():
     """Executa a H1 para os períodos escolhidos e mostra as métricas."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)),
-                        choices=range(1, 9))
+    parser.add_argument('--periodos', nargs='+', help='Ex.: 1 2 3 ou 1-2-3. Padrão: todos os períodos agendáveis.')
     adicionar_argumentos_instancia(parser)
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/heuristic_h1')
+    parser.add_argument('--saida', type=Path)
     args = parser.parse_args()
     try:
         parametros = parametros_instancia(args)
-        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+        periodos = ler_periodos(args.periodos)
+        raiz_saida = raiz_experimento(args.dados, args.fase)
+        args.saida = args.saida or raiz_saida / 'heuristic_h1'
+        disciplinas = carregar_disciplinas(periodos, args.turmas, **parametros)
+        args.periodos = periodos or sorted({d['periodo'] for d in disciplinas.values()})
     except (ValueError, OSError) as erro:
         parser.error(str(erro))
     dias, horas = parametros['dias'], parametros['horas']
@@ -247,9 +252,12 @@ def main():
     pasta = args.saida / 'runs' / (
         f'P{"-".join(map(str, sorted(set(args.periodos))))}_h1_'
         f'{datetime.now():%Y%m%d_%H%M%S_%f}')
+    pasta.mkdir(parents=True)
+    registrar_instancia(pasta, disciplinas, dias, horas, dados=args.dados,
+                        periodos=args.periodos, fase=args.fase, metodo='heuristic_h1',
+                        parametros={})
     if status == 'valida':
         exportar_resultado(pasta, resultado, disciplinas, conflitos)
-        registrar_instancia(pasta, disciplinas, dias, horas)
     exportar_metricas(pasta, resultado, disciplinas, conflitos, duracao, status)
     print(f'Disciplinas agendadas: {len({i for i, _ in resultado["agenda"]})}')
     print(f'Disciplinas não agendadas: {len(disciplinas) - len({i for i, _ in resultado["agenda"]})}')

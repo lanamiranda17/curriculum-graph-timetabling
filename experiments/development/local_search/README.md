@@ -1,6 +1,6 @@
 # Experimentos de busca local
 
-Esta pasta reúne a melhoria de grades completas produzidas pelas heurísticas H1 e H2. As grades originais permanecem em `experiments/heuristic_h1/runs/` e `experiments/heuristic_h2/runs/`. A busca local usa a mesma função objetivo (`heuristics.greedy.avaliar_solucao`) e valida as soluções aceitas com `validar_grade`; não usa o modelo exato para construir ou avaliar vizinhos.
+Esta pasta reúne a melhoria de grades completas produzidas pelas heurísticas H1 e H2. As grades originais permanecem em `experiments/development/heuristic_h1/runs/` e `experiments/development/heuristic_h2/runs/`. A busca local usa a mesma função objetivo (`heuristics.greedy.avaliar_solucao`) e valida as soluções aceitas com `validar_grade`; não usa o modelo exato para construir ou avaliar vizinhos.
 
 ## Onde encontrar cada resultado
 
@@ -104,7 +104,7 @@ Na raiz do repositório, execute uma estratégia sobre uma grade H1 ou H2 já sa
 
 ```bash
 
-.pm-venv/bin/python -m heuristics.local_search --estrategia relocate_swap --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+.pm-venv/bin/python -m heuristics.local_search --estrategia relocate_swap --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 
 ```
 
@@ -112,7 +112,7 @@ O mesmo comando aceita `--estrategia swap`, `relocate` ou `combinada`. Para gera
 
 ```bash
 
-.pm-venv/bin/python -m heuristics.local_search --comparar --politica-aceitacao varredura_completa --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+.pm-venv/bin/python -m heuristics.local_search --comparar --politica-aceitacao varredura_completa --tempo 40 --iteracoes 5 --avaliacoes 100000 --sequencias 30000 experiments/development/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310 experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070 experiments/development/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 
 ```
 
@@ -120,7 +120,7 @@ Para acrescentar uma auditoria, sem gerar novas grades:
 
 ```bash
 
-.pm-venv/bin/python -m experiments.diagnose_local_search --tempo 30 --iteracoes 10 --avaliacoes 20000 experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+.pm-venv/bin/python -m experiments.diagnose_local_search --tempo 30 --iteracoes 10 --avaliacoes 20000 experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
 
 ```
 
@@ -128,7 +128,7 @@ Para comparar **as duas políticas na mesma rodada**, sobre a mesma solução in
 
 ```bash
 
-.pm-venv/bin/python -m heuristics.local_search --comparar --comparar-politicas --tempo 10 --iteracoes 5 --avaliacoes 1000 --sequencias 1000 experiments/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
+.pm-venv/bin/python -m heuristics.local_search --comparar --comparar-politicas --tempo 10 --iteracoes 5 --avaliacoes 1000 --sequencias 1000 experiments/development/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492 experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087
 
 ```
 

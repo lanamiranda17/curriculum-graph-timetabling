@@ -15,4 +15,4 @@ preenchida a partir deste log. `tempo_construcao_s`, `conflitos_efetivos` e
 `conflitos_penalizados` ficaram vazios, porque o log não os informa.
 
 A melhor grade salva e validada vale 51,7833 (A9+A10, 1 h), em
-`experiments/formulation_2/resultados/a10_1h/P7_A9_A10/horarios.csv`.
+`experiments/development/formulation_2/resultados/a10_1h/P7_A9_A10/horarios.csv`.

@@ -1,12 +1,16 @@
+import argparse
+from hashlib import sha256
+import json
 import re
 from pathlib import Path
 
 import pandas as pd
 import pdfplumber
 
-PDF_PATH = "input_files/matriz_curricular_202301-g010.pdf"
-COURSES_OUTPUT = "output_files/courses.csv"
-RELATIONS_OUTPUT = "output_files/curriculum_relations.csv"
+if __package__:
+    from .load_courses import ARQUIVO_MATRIZ, DADOS_PADRAO, id_matriz, metadados_matriz
+else:
+    from load_courses import ARQUIVO_MATRIZ, DADOS_PADRAO, id_matriz, metadados_matriz
 
 REQUIRED_SECTION_TITLE = "Disciplinas Obrigatórias"
 ELECTIVE_SECTION_TITLE = "Subgrupo de Disciplinas Eletivas"
@@ -25,6 +29,17 @@ COLUMNS = [
 ]
 
 COURSE_CODE_PATTERN = re.compile(r"^[A-Z]{2,4}\d{3,4}$")
+
+
+def identificar_matriz_pdf(caminho):
+    """Lê o identificador e a base curricular declarados no Currículo Pleno."""
+    with pdfplumber.open(caminho) as pdf:
+        texto = pdf.pages[0].extract_text() if pdf.pages else ''
+    curso = re.search(r'\bCurso:\s*([A-Z]+\d+)\b', texto or '')
+    base = re.search(r'\bBase Curricular:\s*(\d{4})\s*/\s*(\d{1,2})\b', texto or '')
+    if not curso or not base:
+        raise ValueError('O PDF deve informar Código do Curso e Base Curricular no cabeçalho.')
+    return {'curso': curso[1], 'base_curricular': f'{base[1]}/{int(base[2]):02d}'}
 
 
 def clean_text(value):
@@ -137,12 +152,12 @@ def extract_required_courses(pdf_path: Path) -> pd.DataFrame:
         + df["practical_hours"].fillna(0)
     )
 
-    # Prevent accidental duplicates.
-    df = df.drop_duplicates(
-        subset="course_code"
-    ).reset_index(drop=True)
-
-    return df
+    # Repeated table lines are harmless, but distinct records for one code are ambiguous.
+    df = df.drop_duplicates()
+    duplicados = df.loc[df['course_code'].duplicated(), 'course_code'].unique()
+    if len(duplicados):
+        raise ValueError(f'Dados diferentes para o mesmo código no PDF: {", ".join(duplicados)}')
+    return df.reset_index(drop=True)
 
 
 def split_course_codes(cell: str):
@@ -154,9 +169,12 @@ def split_course_codes(cell: str):
 
     for part in cell.split(","):
         course_code = part.strip()
+        if not course_code:
+            continue
 
-        if COURSE_CODE_PATTERN.fullmatch(course_code):
-            course_codes.append(course_code)
+        if not COURSE_CODE_PATTERN.fullmatch(course_code):
+            raise ValueError(f'Requisito fora do formato de lista de códigos: {cell!r}')
+        course_codes.append(course_code)
 
     return course_codes
 
@@ -183,7 +201,7 @@ def build_curriculum_relations(df: pd.DataFrame) -> pd.DataFrame:
                 )
 
     return (
-        pd.DataFrame(relations)
+        pd.DataFrame(relations, columns=['course_code', 'requirement_code', 'relation_type'])
         .drop_duplicates()
         .reset_index(drop=True)
     )
@@ -224,30 +242,35 @@ def validate_data(courses: pd.DataFrame, relations: pd.DataFrame):
 
 
 def main():
-    courses = extract_required_courses(PDF_PATH)
-    relations = build_curriculum_relations(courses)
-
-    Path(COURSES_OUTPUT).parent.mkdir(parents=True, exist_ok=True)
-    Path(RELATIONS_OUTPUT).parent.mkdir(parents=True, exist_ok=True)
-
-    courses.to_csv(
-        COURSES_OUTPUT,
-        index=False,
-        encoding="utf-8-sig",
-    )
-
-    relations.to_csv(
-        RELATIONS_OUTPUT,
-        index=False,
-        encoding="utf-8-sig",
-    )
-
+    parser = argparse.ArgumentParser(description='Extrai as obrigatórias de um Currículo Pleno do SIG/UFLA.')
+    parser.add_argument('--pdf', required=True, type=Path)
+    parser.add_argument('--saida', type=Path, default=DADOS_PADRAO,
+                        help='Diretório que receberá a subpasta identificada pela matriz')
+    args = parser.parse_args()
+    try:
+        matriz = identificar_matriz_pdf(args.pdf)
+        courses = extract_required_courses(args.pdf)
+        if courses.empty:
+            raise ValueError('Nenhuma linha de componente obrigatório foi reconhecida.')
+        relations = build_curriculum_relations(courses)
+        destino = args.saida / id_matriz(matriz)
+        caminho_matriz = destino / ARQUIVO_MATRIZ
+        matriz['excluir'] = []
+        if caminho_matriz.is_file():
+            anterior = metadados_matriz(destino)
+            if id_matriz(anterior) != id_matriz(matriz):
+                raise ValueError(f'O destino pertence a outra matriz: {destino}')
+            matriz['excluir'] = anterior.get('excluir', [])
+        matriz['pdf_sha256'] = sha256(args.pdf.read_bytes()).hexdigest()
+        destino.mkdir(parents=True, exist_ok=True)
+        # Uma nova extração requer recalcular a criticidade antes de resolver.
+        caminho_matriz.write_text(json.dumps(matriz, indent=2) + '\n', encoding='utf-8')
+        courses.to_csv(destino / 'courses.csv', index=False, encoding='utf-8-sig')
+        relations.to_csv(destino / 'curriculum_relations.csv', index=False, encoding='utf-8-sig')
+    except (OSError, ValueError) as erro:
+        parser.error(str(erro))
     validate_data(courses, relations)
-
-    print(
-        f"\nGenerated files: {COURSES_OUTPUT} "
-        f"and {RELATIONS_OUTPUT}"
-    )
+    print(f'Arquivos da matriz: {destino}')
 
 
 if __name__ == "__main__":

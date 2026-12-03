@@ -20,9 +20,37 @@ gurobi*/
 *.lic
 *.pem
 *.key
-# Resultados individuais dos experimentos
-experiments/formulation_1/runs/
-experiments/formulation_2/runs/
-experiments/heuristic_h1/runs/
-experiments/heuristic_h2/runs/
-experiments/local_search/runs
+# Resultados individuais gerados
+/experiments/development/*/runs/*
+# Execuções históricas já versionadas
+!/experiments/development/formulation_1/runs/P1-P2-P3-P4_120s_20261106_161609/
+!/experiments/development/formulation_1/runs/P1-P2-P3_120s_20261106_162742/
+!/experiments/development/formulation_1/runs/P1-P2-P3_120s_20261106_170408/
+!/experiments/development/formulation_1/runs/P1-P2-P3_120s_20261106_172033/
+!/experiments/development/formulation_1/runs/P1-P2-P3_120s_20261106_183111/
+!/experiments/development/formulation_1/runs/P1-P2-P3_120s_20261106_183930/
+!/experiments/development/formulation_1/runs/P1-P2-P3_300s_20261106_163045/
+!/experiments/development/formulation_1/runs/P1-P2-P3_300s_20261106_170634/
+!/experiments/development/formulation_1/runs/P1-P2-P3_600s_20261106_163819/
+!/experiments/development/formulation_1/runs/P1-P2_30s_20261106_170245/
+!/experiments/development/formulation_1/runs/P1-P2_60s_20261106_161427/
+!/experiments/development/formulation_2/runs/P1-2-3-4-5-6-7_cbc_20261106_190135_847209/
+!/experiments/development/formulation_2/runs/P1-2-3-4-5-6-7_gurobi_20261106_191928_000760/
+!/experiments/development/formulation_2/runs/P1-2-3-4-5-6-7_gurobi_20261121_001625_429267/
+!/experiments/development/formulation_2/runs/P1-2-3_gurobi_20261106_205843_651818/
+!/experiments/development/heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492/
+!/experiments/development/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310/
+!/experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087/
+!/experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k2_n20_20261121_095543_022665/
+!/experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k2_n20_custo_20261121_100929_348103/
+!/experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070/
+!/experiments/development/local_search/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492_swap_20261122_092836_619639/
+!/experiments/development/local_search/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087_relocate_swap_20261122_092942_357112/
+!/experiments/development/local_search/runs/P1-2-3_h1_20261121_010150_940310_combinada_20261122_092828_743188/
+!/experiments/development/local_search/runs/P1-2-3_h1_20261121_010150_940310_relocate_20261122_092828_080943/
+!/experiments/development/local_search/runs/P1-2-3_h1_20261121_010150_940310_relocate_swap_20261122_092833_615072/
+
+experiments/calibration/*/*/runs/
+experiments/evaluation/*/*/runs/
+
+data/input_files/Grade2026_01.pdf

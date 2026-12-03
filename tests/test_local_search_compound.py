@@ -9,7 +9,7 @@ from heuristics.greedy import validar_grade
 from heuristics.local_search import (Movimento, buscar, carregar_solucao)
 
 
-RAIZ = Path(__file__).resolve().parents[1] / 'experiments'
+RAIZ = Path(__file__).resolve().parents[1] / 'experiments/development'
 H2_3 = RAIZ / 'heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
 H2_7 = (RAIZ / 'heuristic_h2/runs/'
         'P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087')

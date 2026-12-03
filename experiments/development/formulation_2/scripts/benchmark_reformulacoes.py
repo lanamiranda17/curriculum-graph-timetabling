@@ -6,7 +6,7 @@ Compara, com as mesmas instâncias, threads, seed e limite de tempo:
   dia_A9A11            reformulação por dia (F2-D) + A9 + A11 + simetria;
   dia_A9A10A11         F2-D + A9 + A10 + A11 + simetria.
 
-Exemplo (curto): python experiments/formulation_2/scripts/benchmark_reformulacoes.py \
+Exemplo (curto): python experiments/development/formulation_2/scripts/benchmark_reformulacoes.py \
     --instancias 3 7 --tempo 300 --threads 1 --seed 1
 Parâmetros extras do Gurobi: --gurobi-param Symmetry=2 --gurobi-param MIPFocus=3
 """
@@ -19,7 +19,7 @@ import sys
 import traceback
 from uuid import uuid4
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
@@ -114,7 +114,7 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--max-cortes', type=int, default=10)
     parser.add_argument('--gurobi-param', action='append', default=[], metavar='NOME=VALOR')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/development/formulation_2/resultados/novas_execucoes')
     args = parser.parse_args()
     extras = {}
     for item in args.gurobi_param:

@@ -17,13 +17,13 @@ from heuristics.local_search import ESTRATEGIAS
 
 
 RAIZ = Path(__file__).resolve().parents[1]
-H2_3 = RAIZ / 'experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
+H2_3 = RAIZ / 'experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
 
 
 class TesteHistoricosBuscaLocal(unittest.TestCase):
     def test_historico_ils_continua_legivel_sem_estrategia_executavel(self):
         self.assertNotIn('ils', ESTRATEGIAS)
-        raiz = RAIZ / 'experiments/local_search'
+        raiz = RAIZ / 'experiments/development/local_search'
         metricas = ler_csv(raiz / 'metrics.csv', METRIC_COLUMNS)
         resultados = ler_csv(raiz / 'comparisons/results.csv', RESULT_COLUMNS)
         resumo = ler_csv(raiz / 'comparisons/summary.csv', SUMMARY_COLUMNS)

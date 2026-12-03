@@ -28,8 +28,8 @@ if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
 from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
-                               carregar_disciplinas, parametros_instancia, peso_par,
-                               quantidade_encontros, registrar_instancia)
+                               carregar_disciplinas, ler_periodos, parametros_instancia, peso_par,
+                               quantidade_encontros, raiz_experimento, registrar_instancia)
 from modeling.formulation_1.optimization import acompanhar_solver, interpretar_gurobi, interpretar_log
 from modeling.hardware import identificar_hardware
 
@@ -681,12 +681,12 @@ def registrar_metricas(saida, metricas):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--periodos', nargs='+', type=int, default=list(range(1, 9)), choices=range(1, 9))
+    parser.add_argument('--periodos', nargs='+', help='Ex.: 1 2 3 ou 1-2-3. Padrão: todos os períodos agendáveis.')
     adicionar_argumentos_instancia(parser)
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--solver', choices=('cbc', 'gurobi'), default='cbc')
     parser.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 1))
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2')
+    parser.add_argument('--saida', type=Path)
     parser.add_argument('--fortalecer-capacidade', action='store_true',
                         help='adiciona cortes de capacidade por número de colisões')
     parser.add_argument('--fortalecer-subconjuntos', action='store_true',
@@ -707,7 +707,11 @@ def main():
         parser.error('--tempo e --threads devem ser positivos; máximo de cortes não pode ser negativo')
     try:
         parametros = parametros_instancia(args)
-        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+        periodos = ler_periodos(args.periodos)
+        raiz_saida = raiz_experimento(args.dados, args.fase)
+        args.saida = args.saida or raiz_saida / 'formulation_2'
+        disciplinas = carregar_disciplinas(periodos, args.turmas, **parametros)
+        args.periodos = periodos or sorted({d['periodo'] for d in disciplinas.values()})
     except (ValueError, OSError) as erro:
         parser.error(str(erro))
     dias, horas = parametros['dias'], parametros['horas']
@@ -742,7 +746,12 @@ def main():
     pasta = pasta_execucoes / (f'P{"-".join(map(str, sorted(set(args.periodos))))}_'
                              f'{args.solver}_{datetime.now():%Y%m%d_%H%M%S_%f}')
     pasta.mkdir()
-    registrar_instancia(pasta, disciplinas, dias, horas)
+    registrar_instancia(pasta, disciplinas, dias, horas, dados=args.dados,
+                        periodos=args.periodos, fase=args.fase, metodo='formulation_2',
+                        parametros=dict(opcoes, formulacao=args.formulacao,
+                                        horarios_reduzidos=args.horarios_reduzidos,
+                                        solver=args.solver, threads=args.threads,
+                                        tempo=args.tempo, gurobi_param=extras))
     log = pasta / f'{args.solver}.log'
     if args.solver == 'cbc':
         solver = PULP_CBC_CMD(msg=False, timeLimit=args.tempo, threads=args.threads,

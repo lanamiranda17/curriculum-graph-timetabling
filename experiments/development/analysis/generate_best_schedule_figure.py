@@ -1,6 +1,6 @@
 """Desenha a melhor grade viável geral e a melhor entre sete períodos.
 
-Executar da raiz: python experiments/analysis/generate_best_schedule_figure.py
+Executar da raiz: python experiments/development/analysis/generate_best_schedule_figure.py
 Lê resultados existentes; não executa os modelos nem os solvers.
 """
 
@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
 
-RAIZ = Path(__file__).resolve().parents[2]
-METRICAS = RAIZ / 'experiments/analysis/tables/consolidated_metrics.csv'
-FIGURAS = RAIZ / 'experiments/analysis/figures'
+RAIZ = Path(__file__).resolve().parents[3]
+METRICAS = RAIZ / 'experiments/development/analysis/tables/consolidated_metrics.csv'
+FIGURAS = RAIZ / 'experiments/development/analysis/figures'
 DIAS = ('Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta')
 HORAS_INICIO = {7, 8, 9, 10, 13, 14, 15, 16, 17}
 STATUS_VIAVEIS = {'otimo_comprovado', 'viavel_sem_otimalidade_comprovada'}

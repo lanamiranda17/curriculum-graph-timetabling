@@ -1,7 +1,7 @@
 """Audita, sem alterar a busca, as vizinhanças de grades H1 e H2 salvas.
 
 Exemplo: python -m experiments.diagnose_local_search --tempo 30 --avaliacoes 20000
-    experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
+    experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070
 """
 
 import argparse
@@ -174,7 +174,7 @@ def main():
     parser.add_argument('--avaliacoes', type=int, default=20000)
     parser.add_argument('--politica-aceitacao', choices=POLITICAS_ACEITACAO,
                         default='melhor_parcial')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/local_search/diagnostics')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/development/local_search/diagnostics')
     args = parser.parse_args()
     if args.tempo <= 0 or args.iteracoes < 1 or args.avaliacoes < 1:
         parser.error('Limites devem ser positivos.')

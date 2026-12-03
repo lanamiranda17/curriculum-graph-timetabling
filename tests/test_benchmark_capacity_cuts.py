@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 
-CAMINHO = Path(__file__).resolve().parents[1] / 'experiments/formulation_2/scripts/benchmark_a9_capacidade.py'
+CAMINHO = Path(__file__).resolve().parents[1] / 'experiments/development/formulation_2/scripts/benchmark_a9_capacidade.py'
 especificacao = importlib.util.spec_from_file_location('benchmark_capacity_cuts', CAMINHO)
 benchmark = importlib.util.module_from_spec(especificacao)
 especificacao.loader.exec_module(benchmark)

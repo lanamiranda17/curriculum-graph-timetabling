@@ -368,7 +368,7 @@ def main():
                         help='horarios.csv de outra execução, usado como solução inicial')
     parser.add_argument('--workers-subproblema', type=int, default=4,
                         help='threads do CP-SAT no subproblema')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/development/formulation_2/resultados/novas_execucoes')
     args = parser.parse_args()
     periodos = list(range(1, args.periodos[0] + 1)) if len(args.periodos) == 1 else args.periodos
     d = carregar_disciplinas(periodos)

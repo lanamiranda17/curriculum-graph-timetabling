@@ -1,12 +1,24 @@
+import argparse
 import matplotlib.pyplot as plt
 import networkx as nx
 
-from create_graph import build_graph, load_data
+if __package__:
+    from .create_graph import adicionar_argumento_dados, load_data, validar_grafo
+else:
+    from create_graph import adicionar_argumento_dados, load_data, validar_grafo
 
 
 def main():
-    courses, relations = load_data()
-    graph = build_graph(courses, relations)
+    parser = argparse.ArgumentParser(description='Gera os gráficos curriculares da matriz.')
+    adicionar_argumento_dados(parser)
+    args = parser.parse_args()
+    try:
+        courses, relations = load_data(args.dados)
+        graph = validar_grafo(courses, relations)
+    except (OSError, ValueError) as erro:
+        parser.error(str(erro))
+    stats = args.dados / 'stats'
+    stats.mkdir(exist_ok=True)
 
     # Courses per semester
     courses_per_semester = (
@@ -29,7 +41,7 @@ def main():
     plt.xticks(courses_per_semester.index)
 
     plt.savefig(
-        "output_files/stats/courses_per_semester.png",
+        stats / 'courses_per_semester.png',
         dpi=300,
         bbox_inches="tight"
     )
@@ -80,7 +92,7 @@ def main():
     )
 
     plt.savefig(
-        "output_files/stats/structural_criticality.png",
+        stats / 'structural_criticality.png',
         dpi=300,
         bbox_inches="tight"
     )

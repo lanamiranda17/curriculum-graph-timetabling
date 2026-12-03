@@ -138,4 +138,4 @@ python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --sol
 python modeling/formulation_1/optimization.py --periodos 1 2 3 --tempo 120 --solver gurobi
 ```
 
-A opção `--turmas` recebe um CSV (`codigo_disciplina,quantidade_turmas`); `--saida` permite mudar o diretório. Por padrão, os resultados de cada execução ficam em `experiments/formulation_1/runs/`, incluindo modelo LP, log e, quando há solução viável, `horarios.csv`. As métricas consolidadas ficam em `experiments/formulation_1/metrics.csv`; o limite de tempo padrão é de 300 segundos.
+A opção `--turmas` recebe um CSV (`codigo_disciplina,quantidade_turmas`); `--saida` permite mudar o diretório. Por padrão, os resultados de cada execução ficam em `experiments/development/formulation_1/runs/`, incluindo modelo LP, log e, quando há solução viável, `horarios.csv`. As métricas consolidadas ficam em `experiments/development/formulation_1/metrics.csv`; o limite de tempo padrão é de 300 segundos.

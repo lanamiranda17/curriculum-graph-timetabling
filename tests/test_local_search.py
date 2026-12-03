@@ -15,8 +15,8 @@ from heuristics.local_search import (Movimento, aplicar_movimento, buscar,
 
 
 RAIZ = Path(__file__).resolve().parents[1]
-H1 = RAIZ / 'experiments/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310'
-H2 = RAIZ / 'experiments/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
+H1 = RAIZ / 'experiments/development/heuristic_h1/runs/P1-2-3_h1_20261121_010150_940310'
+H2 = RAIZ / 'experiments/development/heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
 
 
 def disciplina(periodo, creditos=4, turmas=1):

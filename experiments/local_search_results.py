@@ -136,9 +136,11 @@ def resumir_resultados(linhas):
     for linha in linhas:
         chave = (linha['id_experimento'], linha['heuristica'], linha['estrategia'],
                  linha.get('busca_interna', ''), linha['politica_aceitacao'])
+        if 'id_instancia' in linha:
+            chave += tuple(linha[campo] for campo in ('id_instancia', 'selecao', 'n', 'k'))
         grupos.setdefault(chave, []).append(linha)
     resumo = []
-    for (experimento, heuristica, estrategia, interna, politica), grupo in grupos.items():
+    for (experimento, heuristica, estrategia, interna, politica, *configuracao), grupo in grupos.items():
         melhorias = [float(linha['melhoria_percentual']) for linha in grupo]
         tempos = [float(linha['tempo_busca_segundos']) for linha in grupo]
         melhoradas = [linha for linha in grupo if float(linha['melhoria_absoluta']) > 0]
@@ -161,4 +163,6 @@ def resumir_resultados(linhas):
                 linha['id_solucao_inicial'] for linha in grupo
                 if float(linha['melhoria_absoluta']) <= 0),
         })
+        if configuracao:
+            resumo[-1].update(zip(('id_instancia', 'selecao', 'n', 'k'), configuracao))
     return resumo

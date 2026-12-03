@@ -1,13 +1,27 @@
+import argparse
 import pandas as pd
 import networkx as nx
 
-from create_graph import build_graph, load_data
+if __package__:
+    from .create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from .load_courses import componentes_excluidos
+else:
+    from create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from load_courses import componentes_excluidos
 
 
 def main():
-
-    courses, relations = load_data()
-    graph = build_graph(courses, relations)
+    parser = argparse.ArgumentParser(description='Valida os dados processados de uma matriz.')
+    adicionar_argumento_dados(parser)
+    parser.add_argument('--excluir', nargs='+', default=())
+    args = parser.parse_args()
+    try:
+        courses, relations = load_data(args.dados)
+        graph = validar_grafo(courses, relations)
+        excluidos = componentes_excluidos(args.dados, courses['course_code'], args.excluir)
+    except (OSError, ValueError) as erro:
+        parser.error(str(erro))
+    agendados = courses.loc[~courses['course_code'].isin(excluidos)]
 
     print("=== VALIDAÇÃO DOS DADOS ===")
 
@@ -119,9 +133,8 @@ def main():
             print(edge)
 
     # 9. Check semesters
-    invalid_semesters = courses[
-        ~courses["recommended_semester"].between(1, 8)
-    ]
+    periodos = pd.to_numeric(agendados['recommended_semester'], errors='coerce')
+    invalid_semesters = agendados.loc[periodos.isna() | (periodos < 1) | (periodos % 1 != 0)]
 
     print(
         f"\nDisciplinas com período recomendado inválido: "
@@ -149,6 +162,15 @@ def main():
         f"{len(invalid_hours)}"
     )
 
+    creditos = pd.to_numeric(agendados['credits'], errors='coerce')
+    invalidos = agendados.loc[creditos.isna() | (creditos <= 0) | (creditos % 2 != 0), 'course_code']
+    print(f'\nComponentes fora do agendamento: {", ".join(sorted(excluidos)) or "nenhum"}')
+    if not invalidos.empty:
+        parser.error(f'Créditos devem ser positivos e pares nos componentes agendados: {", ".join(invalidos)}')
+    if not invalid_semesters.empty:
+        parser.error('Corrija os períodos dos componentes agendados ou informe as exclusões.')
+    if agendados.empty:
+        parser.error('A matriz não tem componentes para agendar.')
     print("\n=== FIM DA VALIDAÇÃO ===")
 
 

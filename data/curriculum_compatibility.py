@@ -7,32 +7,18 @@ second one in the curriculum graph; it does not, by itself, mean that the two
 courses cannot be taken in the same semester.
 """
 
+import argparse
 from itertools import combinations
-from pathlib import Path
 
 import networkx as nx
 import pandas as pd
 
-from create_graph import build_graph
-
-
-DATA_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = DATA_DIR / "output_files"
-COURSES_PATH = OUTPUT_DIR / "courses.csv"
-RELATIONS_PATH = OUTPUT_DIR / "curriculum_relations.csv"
-COMPATIBILITY_OUTPUT = OUTPUT_DIR / "curriculum_compatibility.csv"
-
-EXCLUDED_COURSES = {
-    "TCC1070",  # Trabalho de Conclusão de Curso I
-    "TCC1071",  # Trabalho de Conclusão de Curso II
-}
-
-
-def load_data():
-    """Load the extracted course and curriculum-relation data."""
-    courses = pd.read_csv(COURSES_PATH)
-    relations = pd.read_csv(RELATIONS_PATH)
-    return courses, relations
+if __package__:
+    from .create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from .load_courses import componentes_excluidos
+else:
+    from create_graph import adicionar_argumento_dados, load_data, validar_grafo
+    from load_courses import componentes_excluidos
 
 
 def normalize(value):
@@ -77,15 +63,15 @@ def describe_precedence_type(types):
     return "strong_and_minimum"
 
 
-def build_compatibility_table(courses, relations):
+def build_compatibility_table(courses, relations, excluidos=()):
     """Build one row for every pair of required courses in different semesters."""
     required = courses[
-        ~courses["course_code"].isin(EXCLUDED_COURSES)
+        ~courses["course_code"].isin(excluidos)
         & courses["recommended_semester"].notna()
     ].copy()
     required["recommended_semester"] = required["recommended_semester"].astype(int)
 
-    graph = build_graph(courses, relations)
+    graph = validar_grafo(courses, relations)
     corequisite_codes = set(
         relations.loc[
             relations["relation_type"] == "corequisite", "course_code"
@@ -159,21 +145,33 @@ def build_compatibility_table(courses, relations):
             }
         )
 
-    return pd.DataFrame(records)
+    colunas = ('course_a_code', 'course_a_name', 'course_a_semester',
+               'course_b_code', 'course_b_name', 'course_b_semester', 'semester_distance',
+               'has_precedence', 'dependency_direction', 'precedence_type',
+               'corequisite_limitation', 'percentage_requirement_limitation')
+    return pd.DataFrame(records, columns=colunas)
 
 
 def main():
-    courses, relations = load_data()
-    compatibility = build_compatibility_table(courses, relations)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    compatibility.to_csv(COMPATIBILITY_OUTPUT, index=False, encoding="utf-8-sig")
+    parser = argparse.ArgumentParser(description='Analisa os pares curriculares da matriz.')
+    adicionar_argumento_dados(parser)
+    parser.add_argument('--excluir', nargs='+', default=())
+    args = parser.parse_args()
+    try:
+        courses, relations = load_data(args.dados)
+        excluidos = componentes_excluidos(args.dados, courses['course_code'], args.excluir)
+        compatibility = build_compatibility_table(courses, relations, excluidos)
+    except (OSError, ValueError) as erro:
+        parser.error(str(erro))
+    saida = args.dados / 'curriculum_compatibility.csv'
+    compatibility.to_csv(saida, index=False, encoding="utf-8-sig")
 
     with_precedence = int(compatibility["has_precedence"].sum())
     total_pairs = len(compatibility)
     print(f"Total de pares analisados: {total_pairs}")
     print(f"Pares com precedência: {with_precedence}")
     print(f"Pares sem precedência: {total_pairs - with_precedence}")
-    print(f"Arquivo gerado: {COMPATIBILITY_OUTPUT}")
+    print(f"Arquivo gerado: {saida}")
     print(
         "Observação: precedência no grafo não implica impossibilidade de matrícula simultânea; "
         "correquisitos e requisitos percentuais estão sinalizados no CSV."

@@ -5,10 +5,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 SRC=ROOT/'docs/deliverables/Relatorio_Entrega_4_Heuristicas_Busca_Local.docx'
 DST=ROOT/'docs/deliverables/Relatorio_Entrega_4_Heuristicas_Busca_Local_Revisado.docx'
-FIG=ROOT/'experiments/analysis/figures'
+FIG=ROOT/'experiments/development/analysis/figures'
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 WP='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
@@ -72,7 +72,7 @@ replacements={
 21:'As execuções de referência da H1 são comparadas às da H2 na Tabela 1, após a apresentação do look-ahead.',
 46:'A Tabela 1 compara as execuções válidas de referência nas instâncias de três e sete períodos. A H2 usou N = 10, K = 1 na primeira e N = 10, K = 2 na segunda; portanto, a comparação não isola o efeito de K.',
 47:'Tabela 1 - Resultados construtivos comparados da H1 e H2',
-49:'Fonte: experiments/heuristic_h1/metrics.csv e experiments/heuristic_h2/metrics.csv. Todas as grades são válidas; tempos arredondados a duas casas.',
+49:'Fonte: experiments/development/heuristic_h1/metrics.csv e experiments/development/heuristic_h2/metrics.csv. Todas as grades são válidas; tempos arredondados a duas casas.',
 51:'Nas duas instâncias, a H2 apresentou objetivo menor que a H1, ao custo de mais tempo de construção. A diferença de configuração entre instâncias impede atribuir o ganho somente a K.',
 53:'Para calibrar a H2, variaram-se N, K e a seleção das candidatas. A Figura 1 mostra apenas a instância de sete períodos, evitando comparar objetivos absolutos de instâncias diferentes.',
 60:'Na seleção por diversidade, N = 20 e K = 2 alcançaram 57,57 em 26,80 s; aumentar K ou N nas configurações equivalentes não melhorou o objetivo. Na seleção por custo, N = 15 e K = 15 alcançaram o menor objetivo registrado, 56,00, em 93,59 s. Os pontos mostram o custo computacional crescente do look-ahead e a ausência de ganho monotônico.',
@@ -84,14 +84,14 @@ replacements={
 88:'Em outra grade H2 de sete períodos, com objetivo inicial 67,03, movimentos simples produziram melhorias. Assim, a resistência depende da grade inicial.',
 109:'A comparação da Tabela 2 usa as mesmas quatro soluções construtivas da rodada 20261122_092942_360854. A Figura 2 destaca os três ganhos principais; os casos sem ganho da H2 permanecem como referência metodológica.',
 110:'Tabela 2 - Resultados representativos da busca local em H1 e H2',
-112:'Fonte: experiments/local_search/comparisons/results.csv, rodada 20261122_092942_360854. Política varredura_completa; limites de 40 s, 5 varreduras, 100.000 avaliações e 30.000 sequências distintas para relocate_swap. Ótimo local vale apenas para a vizinhança explorada.',
+112:'Fonte: experiments/development/local_search/comparisons/results.csv, rodada 20261122_092942_360854. Política varredura_completa; limites de 40 s, 5 varreduras, 100.000 avaliações e 30.000 sequências distintas para relocate_swap. Ótimo local vale apenas para a vizinhança explorada.',
 116:'Na H2 de sete períodos, a estratégia Combinada permaneceu em 56,00, enquanto relocate_swap atingiu 55,75, uma melhoria de 0,45%.',
 117:'A busca composta examinou 20.651 grades finais distintas em 22,52 s. Na H1 de sete períodos, o limite de sequências interrompeu a busca; seu resultado não certifica ótimo local composto.',
 118:'A sequência mostra que uma grade sem melhoria por movimentos individuais pode melhorar após uma transição viável em duas etapas.',
 119:'A busca composta custou mais que a Combinada simples e não a superou nas outras grades avaliadas.',
 133:'Com 20.000 avaliações, melhor_parcial aceitou a melhoria já encontrada e chegou a 55,75; varredura_completa reteve 56,00. Com orçamento maior, a política histórica também alcançou 55,75. A Tabela 3 apresenta a comparação.',
 134:'Tabela 3 - Efeito da política de aceitação na H2 de sete períodos',
-136:'Fonte: experiments/local_search/comparisons/results.csv; mesma grade H2, N = 15, K = 15, seleção por custo e relocate_swap. Limites comuns: 40 s, 5 varreduras e 30.000 sequências.',
+136:'Fonte: experiments/development/local_search/comparisons/results.csv; mesma grade H2, N = 15, K = 15, seleção por custo e relocate_swap. Limites comuns: 40 s, 5 varreduras e 30.000 sequências.',
 146:'Priorizar Relocates neutros permitiu à variante ampla alcançar 55,75, mas sem ganho adicional sobre a estratégia original.',
 150:'Com 20.000 avaliações, a ordem inicial da variante ampla ficou em 56,00, enquanto relocate_swap chegou a 55,75; após priorizar movimentos neutros, ambas chegaram a 55,75. Com 200.000 avaliações, a original concluiu em 19,96 s e a ampla atingiu o limite em 57,27 s, ainda em 55,75.',
 151:'Na execução ampla final, a única sequência aceita passou por Relocate neutro. Os movimentos intermediários melhoradores ou de piora não trouxeram ganho adicional.',
@@ -133,8 +133,8 @@ set_table(els[135],[
 # Figuras em PNG no DOCX; SVGs correspondentes permanecem no repositório.
 next_id=100
 for idx,name,caption in [
-(60,'heuristic_h2_calibration','Figura 1 - Calibração da H2: tempo de construção e função objetivo em sete períodos. Fonte: experiments/heuristic_h2/metrics.csv.'),
-(117,'heuristic_local_improvement','Figura 2 - Melhorias representativas da busca local. Fonte: experiments/local_search/comparisons/results.csv.'),
+(60,'heuristic_h2_calibration','Figura 1 - Calibração da H2: tempo de construção e função objetivo em sete períodos. Fonte: experiments/development/heuristic_h2/metrics.csv.'),
+(117,'heuristic_local_improvement','Figura 2 - Melhorias representativas da busca local. Fonte: experiments/development/local_search/comparisons/results.csv.'),
 (120,'heuristic_h2_schedule_part_1','Figura 3a - Grade H2 melhorada, períodos 1 a 4. Contorno vermelho indica encontro em horário alterado. Fonte: horarios.csv da execução relocate_swap de 22/11/2026.'),
 (120,'heuristic_h2_schedule_part_2','Figura 3b - Grade H2 melhorada, períodos 5 a 7. Cada bloco representa dois tempos consecutivos de 50 minutos. Fonte: mesmo horarios.csv da Figura 3a.')]:
     path=FIG/(name+'.png');rid='rIdReport'+str(next_id)

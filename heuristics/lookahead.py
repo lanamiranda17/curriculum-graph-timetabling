@@ -4,19 +4,21 @@ import argparse
 from datetime import datetime
 from itertools import product
 from pathlib import Path
+import sys
 import time
 
+RAIZ = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(RAIZ))
+
 from data.load_courses import (DIAS, HORAS, adicionar_argumentos_instancia,
-                               carregar_disciplinas, parametros_instancia,
-                               quantidade_encontros, registrar_instancia)
+                               carregar_disciplinas, ler_periodos, parametros_instancia,
+                               quantidade_encontros, raiz_experimento, registrar_instancia)
 from experiments.heuristic_metrics import registrar_metrica
 from heuristics.constructive_order import OrdenacaoDinamica
 from heuristics.greedy import (custo_incremental, exportar_resultado,
                                gerar_horarios_semanais,
                                horarios_viaveis_referencia, validar_grade)
-
-
-RAIZ = Path(__file__).resolve().parents[1]
 
 
 def encontros_da_alternativa(alternativa):
@@ -225,20 +227,23 @@ def exportar_metricas_h2(pasta, resultado, disciplinas, conflitos,
 def main():
     """Executa H2 e exporta a grade, os conflitos e as métricas da execução."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--periodos', nargs='+', type=int,
-                        default=list(range(1, 9)), choices=range(1, 9))
+    parser.add_argument('--periodos', nargs='+', help='Ex.: 1 2 3 ou 1-2-3. Padrão: todos os períodos agendáveis.')
     adicionar_argumentos_instancia(parser)
     parser.add_argument('--k', type=int, default=2)
-    parser.add_argument('--candidatos', type=int, default=10)
+    parser.add_argument('--candidatos', '--N', type=int, default=10)
     parser.add_argument('--selecao', choices=('diversidade', 'custo'),
                         default='diversidade')
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/heuristic_h2')
+    parser.add_argument('--saida', type=Path)
     args = parser.parse_args()
     if args.k < 1 or args.candidatos < 1:
         parser.error('--k e --candidatos devem ser positivos')
     try:
         parametros = parametros_instancia(args)
-        disciplinas = carregar_disciplinas(args.periodos, args.turmas, **parametros)
+        periodos = ler_periodos(args.periodos)
+        raiz_saida = raiz_experimento(args.dados, args.fase)
+        args.saida = args.saida or raiz_saida / 'heuristic_h2'
+        disciplinas = carregar_disciplinas(periodos, args.turmas, **parametros)
+        args.periodos = periodos or sorted({d['periodo'] for d in disciplinas.values()})
     except (ValueError, OSError) as erro:
         parser.error(str(erro))
     dias, horas = parametros['dias'], parametros['horas']
@@ -256,9 +261,12 @@ def main():
         f'P{"-".join(map(str, sorted(set(args.periodos))))}_h2_'
         f'k{args.k}_n{args.candidatos}_{args.selecao}_'
         f'{datetime.now():%Y%m%d_%H%M%S_%f}')
+    pasta.mkdir(parents=True)
+    registrar_instancia(pasta, disciplinas, dias, horas, dados=args.dados,
+                        periodos=args.periodos, fase=args.fase, metodo='heuristic_h2',
+                        parametros=dict(k=args.k, candidatos=args.candidatos, selecao=args.selecao))
     if status == 'valida':
         exportar_resultado(pasta, resultado, disciplinas, conflitos)
-        registrar_instancia(pasta, disciplinas, dias, horas)
     exportar_metricas_h2(pasta, resultado, disciplinas, conflitos,
                          duracao, status, args.k, args.candidatos, args.selecao)
     print(f'Disciplinas agendadas: {len({i for i, _ in resultado["agenda"]})}')

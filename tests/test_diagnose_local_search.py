@@ -11,7 +11,7 @@ from heuristics.local_search import (Movimento, aplicar_movimento,
                                      carregar_solucao, movimento_viavel)
 
 
-RAIZ = Path(__file__).resolve().parents[1] / 'experiments'
+RAIZ = Path(__file__).resolve().parents[1] / 'experiments/development'
 H2_3 = RAIZ / 'heuristic_h2/runs/P1-2-3_h2_k1_n10_20261121_092801_089070'
 H1_7 = RAIZ / 'heuristic_h1/runs/P1-2-3-4-5-6-7_h1_20261121_010154_314492'
 H2_7 = (RAIZ / 'heuristic_h2/runs/'

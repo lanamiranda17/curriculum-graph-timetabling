@@ -7,11 +7,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from generate_best_schedule_figure import posicao_hora, DIAS
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'experiments/analysis/figures'
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / 'experiments/development/analysis/figures'
 OUT.mkdir(exist_ok=True)
-BASE = ROOT / 'experiments/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087/horarios.csv'
-FINAL = ROOT / 'experiments/local_search/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087_relocate_swap_20261122_092942_357112/horarios.csv'
+BASE = ROOT / 'experiments/development/heuristic_h2/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087/horarios.csv'
+FINAL = ROOT / 'experiments/development/local_search/runs/P1-2-3-4-5-6-7_h2_k15_n15_custo_20261121_103346_812087_relocate_swap_20261122_092942_357112/horarios.csv'
 
 def read(path):
     with path.open(encoding='utf-8-sig', newline='') as f:
@@ -57,7 +57,7 @@ def schedule():
         save(fig,f'heuristic_h2_schedule_part_{part}')
 
 def local_improvement():
-    rows=read(ROOT/'experiments/local_search/comparisons/results.csv')
+    rows=read(ROOT/'experiments/development/local_search/comparisons/results.csv')
     experiment='20261122_092942_360854'
     expected=[('H1','P1-2-3','relocate',18.5,14.5),('H1','P1-2-3-4-5-6-7','swap',67.55,61.333333333333336),('H2','P1-2-3-4-5-6-7','relocate_swap',56,55.75)]
     data=[]
@@ -77,7 +77,7 @@ def local_improvement():
     save(fig,'heuristic_local_improvement')
 
 def calibration():
-    rows=[r for r in read(ROOT/'experiments/heuristic_h2/metrics.csv') if r['periodos']=='1 2 3 4 5 6 7' and r['status_validacao']=='valida']
+    rows=[r for r in read(ROOT/'experiments/development/heuristic_h2/metrics.csv') if r['periodos']=='1 2 3 4 5 6 7' and r['status_validacao']=='valida']
     fig,ax=plt.subplots(figsize=(8.3,4.8),layout='constrained')
     for method,color,marker in [('H2 - sem diversidade','#2f7774','o'),('H2 - com diversidade','#bc6d37','s')]:
         subset=[r for r in rows if r['metodo']==method]

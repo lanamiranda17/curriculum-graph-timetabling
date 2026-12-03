@@ -1,6 +1,6 @@
 """Benchmark controlado dos cortes A9 da Formulação 2 (requer Gurobi).
 
-Exemplo: python experiments/formulation_2/scripts/benchmark_a9_capacidade.py
+Exemplo: python experiments/development/formulation_2/scripts/benchmark_a9_capacidade.py
          --instancias 3 7 --tempo 300 --threads 1 --seed 1
 """
 
@@ -16,7 +16,7 @@ import sys
 import traceback
 from uuid import uuid4
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
@@ -244,7 +244,7 @@ def main():
     parser.add_argument('--tempo', type=float, default=300)
     parser.add_argument('--threads', type=int, default=1)
     parser.add_argument('--seed', type=int, default=1)
-    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/formulation_2/resultados/novas_execucoes')
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'experiments/development/formulation_2/resultados/novas_execucoes')
     args = parser.parse_args()
     if args.tempo <= 0 or args.threads <= 0 or len(set(args.instancias)) != len(args.instancias):
         parser.error('tempo e threads devem ser positivos; instâncias não podem repetir')

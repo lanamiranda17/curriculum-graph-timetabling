@@ -1,13 +1,18 @@
 import copy
 from fractions import Fraction
+import json
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from heuristics.constructive_order import (OrdenacaoDinamica, gerar_ordenacao,
                                            inicializar_graus, preprocessar_pesos)
-from data.load_courses import carregar_disciplinas
+from data.load_courses import (
+    DIAS, HORAS, assinatura_dados, carregar_disciplinas, conferir_instancia,
+    ler_periodos, raiz_experimento, registrar_instancia,
+)
 from heuristics.show_order import carregar_disciplinas as carregar_para_exibicao
 
 
@@ -95,6 +100,41 @@ class TesteOrdenacaoDinamica(unittest.TestCase):
         self.assertEqual({codigo for codigo, _ in ordem}, set(dados))
         self.assertEqual(ordem[0], ('GAC124', Fraction(367, 2)))
         self.assertEqual(set(carregar_disciplinas({7, 8})), {'GCC222'})
+
+    def test_matriz_identificada_por_metadados_e_criticidade(self):
+        with TemporaryDirectory() as temporario:
+            dados = Path(temporario)
+            (dados / 'stats').mkdir()
+            (dados / 'courses.csv').write_text(
+                'course_code,course_name,recommended_semester,credits\n'
+                'ABC101,Primeira,1,4\nABC109,Última,10,2\nABC199,Estágio,,0\n',
+                encoding='utf-8',
+            )
+            (dados / 'curriculum_relations.csv').write_text(
+                'course_code,requirement_code,relation_type\nABC199,ABC109,strong_prerequisite\n',
+                encoding='utf-8',
+            )
+            metadados = dict(curso='G999', base_curricular='2040/01', excluir=['ABC199'],
+                             pdf_sha256='fixture', fonte_criticidade=assinatura_dados(dados))
+            (dados / 'matriz.json').write_text(json.dumps(metadados), encoding='utf-8')
+            criticidade = dados / 'stats/criticality_courses.csv'
+            criticidade.write_text('codigo_disciplina,criticidade_estrutural\n'
+                                   'ABC101,0\nABC109,1\nABC199,0\n', encoding='utf-8')
+            periodos = ler_periodos(['1-10'])
+            disciplinas = carregar_disciplinas(periodos, dados=dados)
+            self.assertEqual(set(disciplinas), {'ABC101', 'ABC109'})
+            self.assertEqual(disciplinas['ABC109']['criticidade'], 1)
+            self.assertEqual(raiz_experimento(dados, 'calibration').parts[-2:],
+                             ('calibration', 'g999_204001'))
+            registrar_instancia(dados, disciplinas, DIAS, HORAS, dados=dados, periodos=periodos)
+            conferir_instancia(dados, disciplinas, DIAS, HORAS, dados=dados, periodos=periodos)
+            disciplinas['ABC109']['criticidade'] = 0
+            with self.assertRaisesRegex(ValueError, 'divergem'):
+                conferir_instancia(dados, disciplinas, DIAS, HORAS, dados=dados, periodos=periodos)
+            (dados / 'curriculum_relations.csv').write_text(
+                'course_code,requirement_code,relation_type\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Gere a criticidade'):
+                carregar_disciplinas(periodos, dados=dados)
 
 
 if __name__ == '__main__':
