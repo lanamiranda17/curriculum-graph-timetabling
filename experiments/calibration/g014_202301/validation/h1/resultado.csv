@@ -1,3 +1,0 @@
-instancia,selecao,n,k,periodos,disciplinas,status_solver,objetivo_heuristica,objetivo_horarios_fixos,pares_heuristica,pares_modelo,pares_obrigatorios,diferenca_objetivos,divergencias,resultado,id_instancia
-P1-2-3_h1_20261205_182105_119146,,,,1 2 3,16,Optimal,8.5,8.5,4,4,4,0.0,0,APROVADA,752586990d6ee30c253aa92a841e40385690e8b964053f652c408bcba1245b0f
-P1-2-3-4-5-6-7_h1_20261205_184055_529948,,,,1 2 3 4 5 6 7,35,Optimal,44.36666666666667,44.366666666666674,38,38,38,7.105427357601002e-15,0,APROVADA,54ec1bfd78438256bcd7d923ab3c7fc94a9785733a9ff3bc2a65b6926c72842c

@@ -54,3 +54,19 @@ experiments/calibration/*/*/runs/
 experiments/evaluation/*/*/runs/
 
 data/input_files/Grade2026_01.pdf
+
+# Artefatos individuais das execuções
+/experiments/calibration/**/runs/
+/experiments/evaluation/**/runs/
+
+# Resultados individuais de validação
+/experiments/calibration/**/validation/
+/experiments/evaluation/**/validation/
+
+# Logs de acompanhamento
+/experiments/calibration/**/*.jsonl
+/experiments/evaluation/**/*.jsonl
+
+# Arquivos de controle temporários
+/experiments/calibration/**/*.lock
+/experiments/evaluation/**/*.lock
