@@ -1,0 +1,3 @@
+estrategia,desvio_medio_limite_inferior_f2_percentual,melhoria_media_percentual,tempo_medio_busca_s,tempo_maximo_busca_s,tempo_medio_total_s,instancias_com_melhoria,instancias_melhor_objetivo
+combinada,33.86773207691152,1.2142592754163481,2.949456274169885,9.636273929005256,52.520220701832535,3,5
+relocate_swap,34.52488743689663,0.6244790930723592,4.847345899996678,11.980417632992612,54.41811032765933,3,4

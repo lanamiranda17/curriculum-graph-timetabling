@@ -1,0 +1,5 @@
+instancia,selecao,n,k,periodos,disciplinas,status_solver,objetivo_heuristica,objetivo_horarios_fixos,pares_heuristica,pares_modelo,pares_obrigatorios,diferenca_objetivos,divergencias,resultado,id_instancia
+P1-2-3_h2_k15_n10_custo_20261205_182303_970129_combinada_20261205_200228_754289,custo,10,15,1 2 3,16,Optimal,5.5,5.5,4,4,4,0.0,0,APROVADA,752586990d6ee30c253aa92a841e40385690e8b964053f652c408bcba1245b0f
+P1-2-3_h2_k15_n10_custo_20261205_182303_970129_relocate_swap_20261205_200229_890221,custo,10,15,1 2 3,16,Optimal,5.5,5.5,4,4,4,0.0,0,APROVADA,752586990d6ee30c253aa92a841e40385690e8b964053f652c408bcba1245b0f
+P1-2-3-4-5-6-7_h2_k15_n10_custo_20261205_184522_305803_combinada_20261205_200248_537939,custo,10,15,1 2 3 4 5 6 7,35,Optimal,39.65,39.65,38,38,38,0.0,0,APROVADA,54ec1bfd78438256bcd7d923ab3c7fc94a9785733a9ff3bc2a65b6926c72842c
+P1-2-3-4-5-6-7_h2_k15_n10_custo_20261205_184522_305803_relocate_swap_20261205_200258_114140,custo,10,15,1 2 3 4 5 6 7,35,Optimal,39.65,39.65,38,38,38,0.0,0,APROVADA,54ec1bfd78438256bcd7d923ab3c7fc94a9785733a9ff3bc2a65b6926c72842c
