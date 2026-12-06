@@ -6,6 +6,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import defaultdict
 from datetime import datetime
 from fractions import Fraction
 from itertools import combinations
@@ -49,10 +50,15 @@ DEMANDA = {
 }
 CRITICIDADE = ('uniform_criticality', 'intensified_criticality')
 CENARIOS = ('original', *CRITICIDADE, *DEMANDA, *HORARIOS)
+COLUNAS_REMANEJAMENTO = (
+    'encontros_preexistentes_alterados', 'encontros_preexistentes_alterados_percentual',
+    'encontros_adicionais',
+)
 COLUNAS = (*COLUNAS_CONSOLIDADO, 'cenario', 'disciplinas', 'turmas', 'encontros',
            'pares_penalizados', 'desvio_limite_inferior_percentual', 'custo_pesos_originais',
            'conflitos_efetivos_com_disciplina_critica', 'criterio_disciplina_critica',
-           'id_solucao_inicial', 'status_execucao', 'status_validacao', 'erro')
+           'id_solucao_inicial', 'status_execucao', 'status_validacao', 'erro',
+           *COLUNAS_REMANEJAMENTO)
 ERROS = (OSError, ValueError, KeyError, TypeError, RuntimeError)
 
 
@@ -299,6 +305,59 @@ def consolidar(linhas, aceitas, fase, originais, trava):
             linha['criterio_disciplina_critica'] = f'criticidade estrutural >= {corte}'
 
 
+def ler_encontros_por_turma(linha):
+    raiz = CALIBRACAO if linha['cenario'] == 'original' else DESTINO / linha['cenario']
+    pasta = raiz / linha['matriz'] / linha['metodo'] / 'runs' / linha['id_execucao']
+    registros = ler_grade_csv(pasta, 'horarios.csv', ('codigo_disciplina', 'turma', 'dia', 'hora'))
+    grade = defaultdict(lambda: defaultdict(set))
+    for registro in registros:
+        grade[registro['codigo_disciplina']][registro['turma']].add(
+            (int(registro['dia']), int(registro['hora'])))
+
+    turmas = [horarios for disciplina in grade.values() for horarios in disciplina.values()]
+    if (len(turmas) != int(linha['turmas']) or len(grade) != int(linha['disciplinas']) or
+            len(registros) != int(linha['encontros']) or sum(map(len, turmas)) != len(registros)):
+        raise ValueError(f'Contagem de disciplinas, turmas ou encontros incompatível em {pasta}.')
+    return grade
+
+
+def medir_alteracoes(original, perturbada):
+    """Compara a única turma original de cada disciplina com uma turma inteira do cenário."""
+    if original.keys() != perturbada.keys():
+        raise ValueError('As grades devem conter as mesmas disciplinas.')
+    alterados = adicionais = 0
+    for codigo, turmas_originais in original.items():
+        (horarios_originais,) = turmas_originais.values()
+        turmas = perturbada[codigo].values()
+        if not turmas or any(len(horarios) != len(horarios_originais) for horarios in turmas):
+            raise ValueError(f'Quantidade de encontros por turma incompatível em {codigo}.')
+        preservados = max(len(horarios_originais & horarios) for horarios in turmas)
+        alterados += len(horarios_originais) - preservados
+        adicionais += (len(turmas) - 1) * len(horarios_originais)
+    return alterados, adicionais
+
+
+def acrescentar_remanejamentos(linhas):
+    com_grade = [
+        linha for linha in linhas
+        if linha['metodo'] in (F2, BUSCA)
+        and linha['status_execucao'] in ('reutilizada', 'concluida')
+        and linha['objetivo'] != ''
+    ]
+    referencias = {linha['metodo']: (ler_encontros_por_turma(linha), int(linha['encontros']))
+                   for linha in com_grade if linha['cenario'] == 'original'}
+    for linha in com_grade:
+        metodo = linha['metodo']
+        if metodo not in referencias:
+            continue
+        original, total = referencias[metodo]
+        alterados, adicionais = (0, 0) if linha['cenario'] == 'original' else medir_alteracoes(
+            original, ler_encontros_por_turma(linha))
+        linha.update(encontros_preexistentes_alterados=alterados,
+                     encontros_preexistentes_alterados_percentual=100 * alterados / total,
+                     encontros_adicionais=adicionais)
+
+
 def rodar_cenario(cenario, gerar, originais, parametros, trava, log):
     linhas = [dict(cenario=cenario, matriz=MATRIZ, curso='G010', base_curricular='2023/01',
                    periodos=' '.join(map(str, PERIODOS)), metodo=metodo, id_instancia='',
@@ -388,7 +447,10 @@ def main():
     parser.add_argument('--tempo', type=float, default=LIMITES['tempo'])
     for campo in ('iteracoes', 'avaliacoes', 'sequencias'):
         parser.add_argument('--' + campo, type=int, default=LIMITES[campo])
-    parser.add_argument('--dry-run', action='store_true')
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument('--dry-run', action='store_true')
+    modo.add_argument('--somente-analise', action='store_true',
+                      help='Atualiza os remanejamentos no consolidado a partir das grades salvas.')
     try:
         args = parser.parse_args()
         if (min(args.k, args.candidatos, args.iteracoes, args.avaliacoes, args.sequencias) < 1 or
@@ -407,6 +469,15 @@ def main():
         ANALISE.mkdir(parents=True, exist_ok=True)
         with (ANALISE / '.sensitivity.lock').open('a') as trava:
             fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            resumo = ANALISE / 'sensitivity_summary.csv'
+            if args.somente_analise:
+                linhas = ler_metricas(resumo)
+                if not linhas:
+                    raise ValueError(f'Consolidado sem resultados em {resumo}.')
+                acrescentar_remanejamentos(linhas)
+                colunas = tuple(dict.fromkeys((*linhas[0], *COLUNAS_REMANEJAMENTO)))
+                escrever_csv(resumo, linhas, colunas)
+                return 0
             with (ANALISE / 'execucoes.jsonl').open('a', encoding='utf-8', buffering=1) as log:
                 try:
                     originais = carregar_original()
@@ -418,14 +489,17 @@ def main():
                     for cenario in CENARIOS:
                         gerar = cenario != 'original' and cenario in args.cenarios
                         linhas.extend(rodar_cenario(cenario, gerar, originais, parametros, trava, log))
-                    escrever_csv(ANALISE / 'sensitivity_summary.csv', linhas, COLUNAS)
+                    acrescentar_remanejamentos(linhas)
+                    escrever_csv(resumo, linhas, COLUNAS)
                 except ERROS as erro:
                     log.write(json.dumps(dict(status_execucao='falha', erro=str(erro)),
                                          ensure_ascii=False) + '\n')
                     return 1
         return int(any(r['status_execucao'].startswith(('falha', 'bloqueada')) for r in linhas
                        if r['cenario'] == 'original' or r['cenario'] in args.cenarios))
-    except ERROS:
+    except ERROS as erro:
+        if args.somente_analise:
+            print(erro, file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         return 130

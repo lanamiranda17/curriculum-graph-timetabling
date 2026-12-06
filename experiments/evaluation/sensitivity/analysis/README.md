@@ -28,19 +28,27 @@ Foram obtidos 21 resultados para sete cenários (três resultados do cenário or
 
 ## 2. Resultados gerais
 
-| Cenário | Limite inferior F2 | Melhor solução F2 | H2 | H2 + BL | Desvio da H2 + BL ao limite inferior (%) |
-|---|---:|---:|---:|---:|---:|
-| Original | 36,27 | **52,67** | 55,80 | 55,80 | 53,86 |
-| Criticidade uniforme | 12,62 | **13,62** | 15,62 | 15,62 | 23,78 |
-| Criticidade intensificada | 102,88 | 190,95 | 189,77 | **189,77** | 84,45 |
-| Demanda inicial | 20,65 | **27,83** | 37,98 | 34,42 | 66,67 |
-| Demanda crítica | 23,12 | **32,28** | 40,38 | 36,88 | 59,55 |
-| Horários reduzidos | 56,23 | 98,08 | 92,37 | **92,37** | 64,26 |
-| Horários ampliados | 15,75 | **19,05** | 21,33 | 21,33 | 35,45 |
+| Cenário | Limite inferior F2 | Melhor solução F2 | H2 | H2 + BL | Desvio da H2 + BL ao limite inferior (%) | Encontros preexistentes alterados F2, nº (%) | Encontros preexistentes alterados H2 + BL, nº (%) | Encontros adicionais em cada método |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | 36,27 | **52,67** | 55,80 | 55,80 | 53,86 | 0 (0,00%) | 0 (0,00%) | 0 |
+| Criticidade uniforme | 12,62 | **13,62** | 15,62 | 15,62 | 23,78 | 57 (86,36%) | 58 (87,88%) | 0 |
+| Criticidade intensificada | 102,88 | 190,95 | 189,77 | **189,77** | 84,45 | 48 (72,73%) | 44 (66,67%) | 0 |
+| Demanda inicial | 20,65 | **27,83** | 37,98 | 34,42 | 66,67 | 45 (68,18%) | 47 (71,21%) | 8 |
+| Demanda crítica | 23,12 | **32,28** | 40,38 | 36,88 | 59,55 | 50 (75,76%) | 42 (63,64%) | 6 |
+| Horários reduzidos | 56,23 | 98,08 | 92,37 | **92,37** | 64,26 | 57 (86,36%) | 54 (81,82%) | 0 |
+| Horários ampliados | 15,75 | **19,05** | 21,33 | 21,33 | 35,45 | 58 (87,88%) | 54 (81,82%) | 0 |
 
 A F2 não comprovou a otimalidade em nenhum cenário. A coluna de desvio corresponde a $100(Z_{H2+BL}-LB_{F2})/LB_{F2}$ e representa um limite superior para a distância percentual ao ótimo, não o erro efetivo. Os melhores objetivos observados em cada cenário estão destacados entre F2 e H2 + BL.
 
 A heurística superou a melhor solução encontrada pelo Gurobi nos cenários de criticidade intensificada e horários reduzidos. Isso não implica superioridade sobre o ótimo, mas demonstra sua capacidade de encontrar boas soluções mesmo quando a resolução exata permanece inconclusiva.
+
+Para medir as alterações na grade, cada solução perturbada da F2 e da H2 + BL foi comparada com a solução original do próprio método, reutilizada da calibração. Para cada disciplina, considerou-se preservado cada encontro com o mesmo par de dia e horário de início. Os demais encontros da turma original foram contados como alterados. A ordem das linhas dos CSVs é irrelevante para a comparação.
+
+Nas disciplinas com aumento de oferta, a turma original foi associada à turma inteira que preservou mais pares de dia e horário de início, independentemente do identificador. Os encontros das demais turmas foram contados como adicionais. O percentual de alteração usa os 66 encontros originais como denominador em todos os cenários. As três colunas correspondentes do consolidado ficam em branco para a H2 sem busca local.
+
+As grades de cada cenário foram construídas independentemente, e a metodologia de construção não busca minimizar remanejamentos em relação à grade original. Os valores representam as diferenças observadas entre as soluções obtidas. A quantidade mínima de alterações necessária para acomodar cada perturbação permanece indeterminada.
+
+Para reproduzir a comparação usando o consolidado e os CSVs de horários salvos, execute `python -m experiments.run_sensitivity --somente-analise` na raiz do repositório. Esse modo atualiza somente as três colunas de remanejamento no consolidado.
 
 ## 3. Influência da criticidade estrutural
 
@@ -61,6 +69,8 @@ Ao desconsiderar a criticidade, ambos os métodos produzem menos pares penalizad
 Com a intensificação da criticidade, ambos os métodos reduzem esses conflitos de quatro para um (75%), ao custo de aumentar o número total de pares penalizados. A ponderação original, por sua vez, proporciona o menor custo entre as soluções de cada método quando todas são avaliadas pelos mesmos pesos originais.
 
 Esse resultado evidencia a capacidade da ponderação proposta de direcionar a construção da grade para proteger disciplinas estruturalmente relevantes, em vez de buscar apenas a redução da quantidade total de conflitos. A intensificação permite aumentar essa proteção, mas implica uma escolha de compromisso com os conflitos das demais disciplinas. Não se pode inferir diretamente uma redução de atrasos na graduação, pois não foram utilizados dados individuais de matrícula ou reprovação.
+
+A mudança apenas dos pesos foi acompanhada por alterações em pelo menos dois terços dos encontros originais. A criticidade uniforme apresentou mais alterações que a intensificada nos dois métodos, com 57 ante 48 encontros na F2 e 58 ante 44 na H2 + BL.
 
 ## 4. Influência da quantidade de turmas
 
@@ -90,6 +100,8 @@ A busca local foi particularmente útil nesses cenários: reduziu o objetivo da 
 
 A perturbação representa uma resposta à demanda mediante aumento da oferta de turmas, e não uma alteração direta no número de estudantes ou nas vagas disponíveis.
 
+A demanda inicial acrescentou oito encontros e a crítica acrescentou seis em cada método. Entre os encontros preexistentes, a F2 preservou mais horários na demanda inicial, com 45 alterações ante 50 na demanda crítica. A H2 + BL preservou mais na demanda crítica, com 42 alterações ante 47 na demanda inicial.
+
 ## 5. Influência da disponibilidade de horários
 
 Considerando que o curso de Ciência da Computação possui turno integral, foram definidos dois cenários de alteração da disponibilidade de horários, representando possíveis condições institucionais de oferta:
@@ -113,6 +125,8 @@ Esses cenários permitem avaliar em que medida a disponibilidade de horários in
 A redução do calendário de 25 para 20 posições disjuntas aumentou o custo heurístico em 65,53%, enquanto a ampliação para 35 posições reduziu esse custo em 61,77%. O número de pares penalizados passou de 40, no cenário original, para 52 no reduzido e 21 no ampliado. A F2 apresentou a mesma tendência.
 
 A maior disponibilidade favorece a distribuição dos encontros e a prevenção de conflitos. Contudo, ela também amplia o espaço de busca da H2. A oferta noturna é uma hipótese experimental, não uma recomendação operacional, pois o modelo não contempla disponibilidade individual de professores, salas ou preferências de turno.
+
+As duas mudanças no calendário alteraram mais de 80% dos encontros originais em ambos os métodos. A ampliação manteve todos os horários disponíveis na instância original e apresentou 58 alterações na F2, ante 57 na redução. Na H2 + BL, foram observadas 54 alterações em cada cenário.
 
 ## 6. Desempenho computacional
 
