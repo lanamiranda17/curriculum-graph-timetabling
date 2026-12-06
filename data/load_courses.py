@@ -10,8 +10,10 @@ import re
 
 
 RAIZ = Path(__file__).resolve().parents[1]
-DADOS_PADRAO = RAIZ / 'data/output_files'
+DADOS_PROCESSADOS = RAIZ / 'data/output_files'
+DADOS_PADRAO = DADOS_PROCESSADOS / 'g010_202301'
 EXPERIMENTOS = RAIZ / 'experiments'
+AVALIACAO = EXPERIMENTOS / 'evaluation'
 FASES = ('development', 'calibration', 'evaluation')
 ARQUIVO_MATRIZ = 'matriz.json'
 DIAS = range(5)
@@ -79,12 +81,16 @@ def componentes_excluidos(dados, codigos, excluir=()):
     return excluidos
 
 
+def raiz_fase(fase):
+    return AVALIACAO / 'benchmark' if fase == 'evaluation' else EXPERIMENTOS / fase
+
+
 def raiz_experimento(dados=None, fase=None):
     if dados is None:
         if fase and fase != 'development':
             raise ValueError(f'Informe --dados para executar na fase {fase}.')
-        return EXPERIMENTOS / 'development'
-    return EXPERIMENTOS / (fase or 'evaluation') / id_matriz(metadados_matriz(dados))
+        return raiz_fase('development')
+    return raiz_fase(fase or 'evaluation') / id_matriz(metadados_matriz(dados))
 
 
 def ler_periodos(valores):

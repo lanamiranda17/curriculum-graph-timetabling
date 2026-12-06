@@ -8,9 +8,9 @@ import pandas as pd
 import pdfplumber
 
 if __package__:
-    from .load_courses import ARQUIVO_MATRIZ, DADOS_PADRAO, id_matriz, metadados_matriz
+    from .load_courses import ARQUIVO_MATRIZ, DADOS_PROCESSADOS, id_matriz, metadados_matriz
 else:
-    from load_courses import ARQUIVO_MATRIZ, DADOS_PADRAO, id_matriz, metadados_matriz
+    from load_courses import ARQUIVO_MATRIZ, DADOS_PROCESSADOS, id_matriz, metadados_matriz
 
 REQUIRED_SECTION_TITLE = "Disciplinas Obrigatórias"
 ELECTIVE_SECTION_TITLE = "Subgrupo de Disciplinas Eletivas"
@@ -244,7 +244,7 @@ def validate_data(courses: pd.DataFrame, relations: pd.DataFrame):
 def main():
     parser = argparse.ArgumentParser(description='Extrai as obrigatórias de um Currículo Pleno do SIG/UFLA.')
     parser.add_argument('--pdf', required=True, type=Path)
-    parser.add_argument('--saida', type=Path, default=DADOS_PADRAO,
+    parser.add_argument('--saida', type=Path, default=DADOS_PROCESSADOS,
                         help='Diretório que receberá a subpasta identificada pela matriz')
     args = parser.parse_args()
     try:

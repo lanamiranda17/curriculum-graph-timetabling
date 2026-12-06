@@ -50,12 +50,10 @@ gurobi*/
 !/experiments/development/local_search/runs/P1-2-3_h1_20261121_010150_940310_relocate_20261122_092828_080943/
 !/experiments/development/local_search/runs/P1-2-3_h1_20261121_010150_940310_relocate_swap_20261122_092833_615072/
 
-experiments/calibration/*/*/runs/
-experiments/evaluation/*/*/runs/
-
 data/input_files/Grade2026_01.pdf
 
 # Artefatos individuais das execuções
+# A regra recursiva da avaliação cobre benchmark, sensitivity e real_schedule.
 /experiments/calibration/**/runs/
 /experiments/evaluation/**/runs/
 

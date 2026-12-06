@@ -44,7 +44,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 ```
 
-O [guia de experimentos](experiments/README.md) descreve o fluxo do PDF do SIG até a consolidação por matriz e fase. Os exemplos abaixo usam os dados históricos de Ciência da Computação em [`data/output_files/`](data/output_files/) e escrevem em `experiments/development/`. CBC é o solver padrão nas formulações. Gurobi exige instalação e licença próprias.
+O [guia de experimentos](experiments/README.md) descreve o fluxo do PDF do SIG até a consolidação por matriz e fase. Os exemplos abaixo usam os dados de Ciência da Computação em [`data/output_files/g010_202301/`](data/output_files/g010_202301/) e escrevem em `experiments/development/`. CBC é o solver padrão nas formulações. Gurobi exige instalação e licença próprias.
 
 Exemplos de execução:
 

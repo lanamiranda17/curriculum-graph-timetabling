@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from data.load_courses import EXPERIMENTOS, FASES, identificador_instancia, ler_instancia
+from data.load_courses import FASES, identificador_instancia, ler_instancia, raiz_fase
 from experiments.local_search_results import escrever_csv
 from heuristics.local_search import configuracao_exata_de_referencia, resumir_referencia_exata
 
@@ -80,10 +80,11 @@ def carregar_fase(raiz, fase):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fase', choices=FASES, default='evaluation')
-    parser.add_argument('--raiz', type=Path, help='Pasta da fase, com uma subpasta por matriz')
+    parser.add_argument('--raiz', type=Path,
+                        help='Pasta dos resultados, com uma subpasta por matriz (evaluation: benchmark)')
     parser.add_argument('--saida', type=Path, help='Caminho do CSV consolidado')
     args = parser.parse_args()
-    raiz = args.raiz or EXPERIMENTOS / args.fase
+    raiz = args.raiz or raiz_fase(args.fase)
     saida = args.saida or raiz / 'analysis/consolidated_metrics.csv'
     try:
         linhas = carregar_fase(raiz, args.fase)

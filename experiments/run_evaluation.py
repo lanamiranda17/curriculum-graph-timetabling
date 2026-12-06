@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 from data.load_courses import (
     DIAS, HORAS, EXPERIMENTOS, RAIZ, carregar_disciplinas, componentes_excluidos,
     configuracao_instancia, id_matriz, identificador_instancia, ler_instancia,
-    metadados_matriz, periodo_componente, quantidade_encontros,
+    metadados_matriz, periodo_componente, quantidade_encontros, raiz_fase,
 )
 from experiments.consolidate_results import carregar_fase
 from experiments.heuristic_metrics import colunas_do_metodo, ler_consolidado
@@ -34,7 +34,7 @@ from experiments.validate_fixed_schedule import ler_csv as ler_grade_csv
 
 
 FASE = 'evaluation'
-DESTINO = EXPERIMENTOS / FASE
+DESTINO = raiz_fase(FASE)
 CALIBRACAO = EXPERIMENTOS / 'calibration'
 ANALISE = DESTINO / 'analysis'
 BUSCA = 'local_search'

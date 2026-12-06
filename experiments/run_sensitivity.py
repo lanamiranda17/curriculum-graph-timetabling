@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from data.load_courses import (
-    DIAS, HORAS, DADOS_PADRAO, EXPERIMENTOS, RAIZ, carregar_disciplinas,
+    AVALIACAO, DIAS, HORAS, DADOS_PROCESSADOS, EXPERIMENTOS, RAIZ, carregar_disciplinas,
     configuracao_instancia, id_matriz, identificador_instancia, ler_instancia,
     metadados_matriz, peso_par,
 )
@@ -30,10 +30,10 @@ from heuristics.local_search import ESTRATEGIAS, POLITICAS_ACEITACAO
 
 
 MATRIZ = 'g010_202301'
-DADOS = DADOS_PADRAO / MATRIZ
+DADOS = DADOS_PROCESSADOS / MATRIZ
 PERIODOS = tuple(range(1, 8))
 PERIODOS_CLI = '-'.join(map(str, PERIODOS))
-DESTINO = EXPERIMENTOS / 'evaluation/sensitivity'
+DESTINO = AVALIACAO / 'sensitivity'
 ANALISE = DESTINO / 'analysis'
 CALIBRACAO = EXPERIMENTOS / 'calibration'
 BUSCA = 'local_search'

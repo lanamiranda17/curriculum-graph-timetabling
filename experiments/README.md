@@ -2,9 +2,11 @@
 
 - [Desenvolvimento](development/README.md) reúne os experimentos históricos de Ciência da Computação e os comandos para reproduzi-los.
 - `calibration/` recebe as execuções para selecionar os parâmetros das heurísticas.
-- `evaluation/` recebe a avaliação com os parâmetros selecionados. A referência exata é a F2 agregada com horários reduzidos e cortes A9, A10, A11 e A12.
+- [Avaliação dos cinco cursos](evaluation/benchmark/analysis/evaluation_summary.csv) em `evaluation/benchmark/`, com os parâmetros selecionados na calibração. A referência exata é a F2 agregada com horários reduzidos e cortes A9, A10, A11 e A12.
+- [Análise de sensibilidade](evaluation/sensitivity/analysis/README.md) em `evaluation/sensitivity/`, organizada por cenário.
+- `evaluation/real_schedule/` está reservada para a comparação com a grade real da UFLA.
 
-Os comandos históricos sem `--dados` usam a base preparada original e escrevem em `development/`. Com `--dados`, o código lê o curso e a base de `matriz.json` e usa a fase `evaluation` por padrão. A opção `--saida` continua disponível.
+Os comandos históricos sem `--dados` usam a matriz de Ciência da Computação em `data/output_files/g010_202301/` e escrevem em `development/`. Com `--dados`, o código lê o curso e a base de `matriz.json` e usa a fase `evaluation` por padrão, com saída em `evaluation/benchmark/`. A opção `--saida` permite informar um destino específico.
 
 ## Preparar uma matriz
 
@@ -55,13 +57,15 @@ python -m heuristics.lookahead "${instancia[@]}" "${periodos[@]}" \
 Use em `GRADE` a pasta de execução exibida por H1 ou H2. Repasse os ajustes de calendário, turmas, encontros, pesos e exclusões usados na construção. Busca local e validação recuperam os períodos da grade.
 
 ```bash
-GRADE=experiments/evaluation/g014_202301/heuristic_h2/runs/ID_DA_EXECUCAO
+GRADE=experiments/evaluation/benchmark/g014_202301/heuristic_h2/runs/ID_DA_EXECUCAO
 python -m heuristics.local_search "$GRADE" "${instancia[@]}" --estrategia combinada --tempo 30
 python -m experiments.validate_fixed_schedule "$GRADE" "${instancia[@]}"
 # A validação também aceita a pasta final exibida pela busca local.
 python -m experiments.consolidate_results --fase evaluation
 ```
 
-Os resultados novos seguem `experiments/<fase>/<curso-base>/<metodo>/`. Cada execução de construção, busca ou otimização tem um `instancia.json` com a matriz, os períodos, os componentes, o calendário, os encontros, as turmas, a criticidade estrutural, as sobrescritas de pesos e os parâmetros do método. A validação guarda o resultado vinculado à grade e à identidade da instância em `validation/<metodo>/resultado.csv`.
+Os resultados seguem `<raiz>/<curso-base>/<metodo>/`. As raízes padrão da calibração e da avaliação são `experiments/calibration/` e `experiments/evaluation/benchmark/`, respectivamente. Cada execução de construção, busca ou otimização tem um `instancia.json` com a matriz, os períodos, os componentes, o calendário, os encontros, as turmas, a criticidade estrutural, as sobrescritas de pesos e os parâmetros do método. A avaliação continua registrada como fase `evaluation` nos metadados. A validação guarda o resultado vinculado à grade e à identidade da instância em `validation/<metodo>/resultado.csv`.
 
-O consolidado da fase fica em `experiments/<fase>/analysis/consolidated_metrics.csv`. Ele descobre as matrizes nos diretórios de saída e associa os limites e incumbentes da F2 de referência apenas à mesma instância. O tempo total dos registros exatos no consolidado é a soma dos tempos registrados de construção e resolução. Com saída personalizada, mantenha a estrutura `<raiz-da-fase>/<curso-base>/<metodo>/` e informe `--raiz` ao consolidador. As referências automáticas da busca local usam os históricos no caminho padrão da fase e matriz. Para tabelas e figuras históricas, siga os comandos do [guia de desenvolvimento](development/README.md).
+O consolidador grava `analysis/consolidated_metrics.csv` dentro da raiz selecionada. Ele associa os limites e incumbentes da F2 à mesma instância. O tempo total exato soma construção e resolução. Com uma saída personalizada, informe `--raiz` apontando para o diretório que contém as matrizes. Para consolidar um cenário de sensibilidade, use `--fase evaluation --raiz experiments/evaluation/sensitivity/<cenario>`. As referências automáticas da busca local usam os históricos no caminho padrão da fase e da matriz. Para tabelas e figuras históricas, siga os comandos do [guia de desenvolvimento](development/README.md).
+
+Os caminhos da síntese e do registro de acompanhamento apontam para a localização atual das execuções. Os logs brutos do Gurobi preservam o caminho registrado pelo solver no momento da execução.
