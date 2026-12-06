@@ -1,0 +1,230 @@
+{
+  "fase": "evaluation",
+  "id_instancia": "44f639f62d56c9f634e22e1709105c0d72d42a89f9d961ebcac45f24d8afbc40",
+  "instancia": {
+    "base_curricular": "2023/01",
+    "componentes": {
+      "GAC104": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 5
+      },
+      "GAC105": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 6
+      },
+      "GAC106": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 4
+      },
+      "GAC107": {
+        "creditos": 4,
+        "criticidade": 1,
+        "periodo": 3
+      },
+      "GAC108": {
+        "creditos": 6,
+        "criticidade": 3,
+        "periodo": 2
+      },
+      "GAC124": {
+        "creditos": 6,
+        "criticidade": 16,
+        "periodo": 1
+      },
+      "GCC108": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 4
+      },
+      "GCC116": {
+        "creditos": 4,
+        "criticidade": 1,
+        "periodo": 4
+      },
+      "GCC117": {
+        "creditos": 4,
+        "criticidade": 7,
+        "periodo": 3
+      },
+      "GCC122": {
+        "creditos": 4,
+        "criticidade": 2,
+        "periodo": 3
+      },
+      "GCC123": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 4
+      },
+      "GCC125": {
+        "creditos": 4,
+        "criticidade": 1,
+        "periodo": 5
+      },
+      "GCC128": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 6
+      },
+      "GCC129": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 6
+      },
+      "GCC130": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 5
+      },
+      "GCC175": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 4
+      },
+      "GCC188": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 4
+      },
+      "GCC218": {
+        "creditos": 4,
+        "criticidade": 3,
+        "periodo": 3
+      },
+      "GCC219": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 5
+      },
+      "GCC220": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 5
+      },
+      "GCC222": {
+        "creditos": 4,
+        "criticidade": 0,
+        "periodo": 7
+      },
+      "GCC241": {
+        "creditos": 2,
+        "criticidade": 0,
+        "periodo": 1
+      },
+      "GCC253": {
+        "creditos": 4,
+        "criticidade": 1,
+        "periodo": 5
+      },
+      "GCC260": {
+        "creditos": 2,
+        "criticidade": 8,
+        "periodo": 2
+      },
+      "GCC261": {
+        "creditos": 4,
+        "criticidade": 8,
+        "periodo": 2
+      },
+      "GCC263": {
+        "creditos": 4,
+        "criticidade": 2,
+        "periodo": 3
+      }
+    },
+    "curso": "G010",
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "encontros": {
+      "GAC104": 2,
+      "GAC105": 1,
+      "GAC106": 2,
+      "GAC107": 2,
+      "GAC108": 1,
+      "GAC124": 2,
+      "GCC108": 2,
+      "GCC116": 2,
+      "GCC117": 2,
+      "GCC122": 2,
+      "GCC123": 2,
+      "GCC125": 2,
+      "GCC128": 2,
+      "GCC129": 2,
+      "GCC130": 2,
+      "GCC175": 1,
+      "GCC188": 1,
+      "GCC218": 2,
+      "GCC219": 1,
+      "GCC220": 1,
+      "GCC222": 1,
+      "GCC241": 1,
+      "GCC253": 2,
+      "GCC260": 1,
+      "GCC261": 2,
+      "GCC263": 1
+    },
+    "horas": [
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19
+    ],
+    "matriz": "g010_202301",
+    "periodos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pesos": {},
+    "turmas": {
+      "GAC104": 1,
+      "GAC105": 1,
+      "GAC106": 1,
+      "GAC107": 1,
+      "GAC108": 2,
+      "GAC124": 2,
+      "GCC108": 1,
+      "GCC116": 1,
+      "GCC117": 1,
+      "GCC122": 1,
+      "GCC123": 1,
+      "GCC125": 1,
+      "GCC128": 1,
+      "GCC129": 1,
+      "GCC130": 1,
+      "GCC175": 1,
+      "GCC188": 1,
+      "GCC218": 1,
+      "GCC219": 1,
+      "GCC220": 1,
+      "GCC222": 1,
+      "GCC241": 1,
+      "GCC253": 1,
+      "GCC260": 2,
+      "GCC261": 1,
+      "GCC263": 1
+    }
+  },
+  "metodo": "grade_real",
+  "parametros": {
+    "pagina_pdf": 1,
+    "semestre_grade": "2026/2"
+  }
+}

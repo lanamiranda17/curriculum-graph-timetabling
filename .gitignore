@@ -68,3 +68,6 @@ data/input_files/Grade2026_01.pdf
 # Arquivos de controle temporários
 /experiments/calibration/**/*.lock
 /experiments/evaluation/**/*.lock
+
+# Resultados individuais da comparação com grade real, reunidos no summary.csv
+experiments/evaluation/real_schedule/g010_202301

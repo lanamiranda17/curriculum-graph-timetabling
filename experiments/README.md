@@ -4,7 +4,7 @@
 - `calibration/` recebe as execuções para selecionar os parâmetros das heurísticas.
 - [Avaliação dos cinco cursos](evaluation/benchmark/analysis/evaluation_summary.csv) em `evaluation/benchmark/`, com os parâmetros selecionados na calibração. A referência exata é a F2 agregada com horários reduzidos e cortes A9, A10, A11 e A12.
 - [Análise de sensibilidade](evaluation/sensitivity/analysis/README.md) em `evaluation/sensitivity/`, organizada por cenário.
-- `evaluation/real_schedule/` está reservada para a comparação com a grade real da UFLA.
+- [Comparação com a grade real da UFLA](evaluation/real_schedule/README.md) em `evaluation/real_schedule/`, com a instância adaptada e a grade de referência.
 
 Os comandos históricos sem `--dados` usam a matriz de Ciência da Computação em `data/output_files/g010_202301/` e escrevem em `development/`. Com `--dados`, o código lê o curso e a base de `matriz.json` e usa a fase `evaluation` por padrão, com saída em `evaluation/benchmark/`. A opção `--saida` permite informar um destino específico.
 
