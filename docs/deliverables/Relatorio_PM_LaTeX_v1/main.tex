@@ -1,0 +1,608 @@
+\documentclass[12pt]{article}
+% No Overleaf, mantenha o sbc-template.sty original do projeto.
+\IfFileExists{sbc-template.sty}{\usepackage{sbc-template}}{%
+\usepackage[a4paper,top=3.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\setlength{\parindent}{1.25cm}\setlength{\parskip}{3pt}
+\newcommand{\address}[1]{}\newcommand{\inst}[1]{}\newenvironment{resumo}{\par\noindent\textbf{Resumo.} }{\par}
+}
+\usepackage[utf8]{inputenc}
+\IfFileExists{cm-super-t1.map}{\usepackage[T1]{fontenc}}{}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{\usepackage[provide=*]{babel}\babelprovide[import,main]{brazilian}}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url}
+\usepackage{float}
+\usepackage[expansion=false]{microtype}
+\sloppy
+\newcommand{\pend}[1]{\textbf{[A confirmar: #1]}}
+\newcommand{\Z}{Z}
+\title{Otimização de grades horárias universitárias considerando a criticidade estrutural das disciplinas}
+\author{Lana Miranda\inst{1}}\address{Departamento de Ciência da Computação -- Universidade Federal de Lavras (UFLA)}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+This work investigates a variant of the University Course Timetabling Problem in which conflicts between courses are weighted according to their position in the prerequisite network and their recommended semesters. Two mathematical formulations and constructive and improvement heuristics are investigated. Experiments on five undergraduate curricula show that the exact method proves optimality rapidly for small instances, whereas the heuristic is faster on larger instances under the adopted computational budget. Sensitivity experiments examine changes in conflict weights, course sections and available time slots. A case study using an adapted timetable from the Federal University of Lavras illustrates the potential of the proposed approach.
+\end{abstract}
+\begin{resumo} Este trabalho investiga uma variante do problema de construção de grades horárias universitárias na qual os conflitos entre disciplinas são ponderados segundo sua posição na rede de pré-requisitos e seus períodos recomendados. São estudadas duas formulações matemáticas e heurísticas de construção e melhoria. Experimentos com cinco matrizes curriculares mostram que o método exato comprova a otimalidade rapidamente em instâncias pequenas, enquanto a heurística apresenta menor tempo nas instâncias maiores, sob o orçamento adotado. Avaliam-se ainda alterações nos pesos, na oferta de turmas e nos horários disponíveis, além de uma grade adaptada da Universidade Federal de Lavras.\end{resumo}
+
+\section{Introdução}
+O problema de construção de grades horárias universitárias reúne variantes que dependem das regras institucionais e dos recursos considerados \cite{schaerf1999}. Garantir compatibilidade entre disciplinas de um mesmo período não contempla todas as necessidades dos estudantes que cursam componentes de períodos distintos.
+
+Uma disciplina não concluída pode dificultar o acesso a componentes posteriores quando constitui pré-requisito para estes. Assim, dois conflitos de horário não necessariamente têm a mesma relevância para a progressão curricular. O objetivo deste trabalho é investigar uma abordagem de construção de grades que diferencie conflitos segundo a criticidade estrutural das disciplinas e a distância entre seus períodos recomendados.
+
+Estudam-se duas formulações de programação inteira, estratégias de fortalecimento e métodos heurísticos, avaliados em cinco matrizes da UFLA. Também são examinadas perturbações dos dados e uma instância adaptada da grade institucional.
+
+\section{Trabalhos relacionados}
+O \textit{University Course Timetabling Problem} (UCTP) reúne problemas de alocação de atividades acadêmicas a horários, com restrições obrigatórias e critérios de qualidade. A revisão de \cite{schaerf1999} distingue variantes de timetabling segundo a natureza das atividades e restrições. No \textit{Curriculum-based Course Timetabling} do ITC-2007, a informação curricular define incompatibilidades entre aulas, além de serem considerados recursos e critérios próprios daquela competição \cite{digaspero2007}.
+
+Palma e Bornhardt \cite{palma2020} consideram taxas de reprovação, periodicidade de oferta e equilíbrio entre turmas. A variante aqui estudada usa a estrutura de pré-requisitos como fonte de ponderação, sem exigir dados históricos de reprovação. A ponderação e as construtivas são propostas próprias; a busca local e a ILS seguem princípios gerais descritos por \cite{aarts1997,lourenco2001}.
+
+\section{Caracterização do problema}
+Seja $I$ o conjunto de disciplinas regulares agendáveis e $p_i$ o período recomendado de $i\in I$. Cada disciplina possui $n_i$ turmas, com $m_i$ encontros semanais por turma. Um encontro corresponde a dois tempos consecutivos de 50 minutos; assim, quando a carga é integralmente presencial e os créditos $c_i$ são pares, $m_i=c_i/2$. Esse parâmetro pode ser definido explicitamente para contemplar disciplinas cuja carga horária é parcialmente cumprida por meio de atividades não presenciais, considerando apenas os encontros que demandam alocação na grade horária.
+
+A matriz curricular é representada por um grafo dirigido de pré-requisitos. Uma aresta de $i$ para $j$ indica que $i$ é pré-requisito de $j$. Define-se a criticidade $C_i$ como a quantidade de vértices distintos alcançáveis a partir de $i$, contando dependentes diretos e indiretos. A medida é calculada sobre a matriz completa, antes dos recortes de períodos e das exclusões do agendamento. Para disciplinas de períodos distintos, emprega-se
+\begin{equation}
+w_{ij}=\frac{1+C_i+C_j}{|p_i-p_j|}.
+\label{eq:peso}
+\end{equation}
+O numerador aumenta a penalização de conflitos envolvendo disciplinas
+estruturalmente relevantes, enquanto o denominador atribui maior peso
+a conflitos entre disciplinas de períodos próximos. Essa escolha parte
+da hipótese de que estudantes tendem a cursar simultaneamente
+disciplinas de períodos menos distantes, uma vez que, ao avançarem no
+curso, espera-se que tenham concluído a maior parte dos componentes
+dos períodos iniciais. O termo unitário garante pesos positivos mesmo
+quando ambas as criticidades são nulas. Como exemplo de cálculo, na matriz de Computação, Introdução aos Algoritmos (período 1, $C_i=16$) e Arquitetura de Computadores I (período 3, $C_j=7$) têm peso 12.
+
+Uma grade viável aloca todos os encontros, com no máximo um por turma por dia, e garante uma \textit{grade de referência} sem sobreposições por período, composta por uma turma de cada disciplina. As demais turmas não precisam ser mutuamente compatíveis; turmas de uma mesma disciplina podem ocorrer simultaneamente. Entre períodos distintos, há conflito inevitável quando toda combinação de uma turma de cada disciplina apresenta sobreposição semanal. Assim, basta uma combinação compatível para que o par não seja penalizado.
+
+O calendário padrão contém os cinco dias úteis e os inícios $H=\{7,8,9,10,13,14,15,16,17\}$. No mesmo dia, dois encontros se sobrepõem quando seus inícios diferem em até uma hora. Por exemplo, aulas às 7h e 9h de um mesmo período são compatíveis; às 7h e 8h, não. O modelo não considera salas, docentes, vagas, disciplinas eletivas ou regras individuais de matrícula. Componentes curriculares que não demandam encontros regulares em horários fixos, como trabalhos de conclusão de curso e estágios supervisionados, são excluídos do agendamento.
+
+\subsection{Instâncias}
+Foram obtidas cinco matrizes curriculares da UFLA. A Tabela~\ref{tab:inst} apresenta os recortes usados na avaliação final. Em todos eles, há uma turma por disciplina e 25 posições semanais mutuamente disjuntas. Os recortes completos abrangem todos os períodos que contêm disciplinas agendáveis, não necessariamente a duração nominal do curso.
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Instâncias de avaliação: períodos, disciplinas/turmas e encontros.}
+\label{tab:inst}
+\begin{tabular}{llccc}
+\toprule
+Curso (código)&Base&3 períodos&5 períodos&Completo (períodos)\\
+\midrule
+Computação (G010)&2023/01&17/34&29/58&33/66 (7)\\
+Sist. Informação (G014)&2023/01&16/31&26/51&36/70 (8)\\
+Física (G018)&2024/01&15/31&26/55&38/80 (8)\\
+Adm. Pública (G026)&2023/01&17/30&28/50&43/80 (8)\\
+Direito (G027)&2022/01&17/30&27/49&50/92 (10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Formulações matemáticas}
+
+Sejam $P$ os períodos, $S$ os dias, $T_i=\{1,\ldots,n_i\}$
+as turmas e $I_p=\{i:p_i=p\}$. Denote por
+$D=\{(i,j):i<j,p_i\ne p_j\}$ os pares de disciplinas de períodos
+distintos. As variáveis binárias $a_{itsh}$ indicam se um
+encontro da turma $t$ da disciplina $i$ ocorre no dia $s$,
+com início no horário $h$. As variáveis binárias $z_{ij}$
+indicam se o par $(i,j)$ é penalizado por conflito.
+Ambas as formulações adotam:
+
+\begin{align}
+\min Z &= \sum_{(i,j)\in D} w_{ij}z_{ij}, \tag{FO}\label{eq:obj} \\
+\sum_{s\in S}\sum_{h\in H} a_{itsh} &= m_i && \forall i,t, \tag{R1/A1}\label{r:carga} \\
+\sum_{h\in H} a_{itsh} &\leq 1 && \forall i,t,s. \tag{R2/A2}\label{r:dia}
+\end{align}
+ A (R1) garante a quantidade de encontros semanais de cada turma, enquanto a (R2) limita a um encontro por dia.
+
+\subsection{Formulação por pares (F1)}
+
+A F1 introduz as variáveis binárias $y_{it}$, que indicam
+se a turma $t$ foi selecionada como representante da
+disciplina $i$, e $q_{ijtu}$, que indicam a combinação de
+turmas escolhida para verificar a compatibilidade entre
+disciplinas de períodos distintos.
+
+Seja $\mathcal{K}$ o conjunto das cliques máximas do grafo
+de horários, em que cada clique $K$ reúne horários de início
+mutuamente conflitantes. Por exemplo, $\{7,8\}$ constitui
+uma clique, mas $\{7,8,9\}$ não, pois encontros às 7h e às
+9h não se sobrepõem. Além de R1 e R2, a F1 contém:
+
+\begin{align}
+\sum_{t\in T_i}y_{it}&=1
+&&\forall i,
+\tag{R3}\label{r:f1_representante}\\
+\sum_{h\in K}(a_{itsh}+a_{jush})+y_{it}+y_{ju}&\leq3
+&&\substack{\forall i<j:p_i=p_j,\\t,u,s,K},
+\tag{R4}\label{r:f1_referencia}\\
+\sum_{t\in T_i}\sum_{u\in T_j}q_{ijtu}&=1
+&&\forall(i,j)\in D,
+\tag{R5}\label{r:f1_combinacao}\\
+\sum_{h\in K}(a_{itsh}+a_{jush})+q_{ijtu}&\leq2+z_{ij}
+&&\forall(i,j)\in D,t,u,s,K.
+\tag{R6}\label{r:f1_conflito}
+\end{align}
+
+A restrição \eqref{r:f1_representante} seleciona uma turma
+de cada disciplina para compor a grade de referência, sem
+limitar a quantidade de turmas ofertadas. A restrição
+\eqref{r:f1_referencia} impede sobreposições entre as turmas
+selecionadas de um mesmo período.
+
+A restrição \eqref{r:f1_combinacao} seleciona uma combinação
+de turmas para cada par de disciplinas de períodos distintos,
+independentemente das turmas de referência. A restrição
+\eqref{r:f1_conflito} exige que essa combinação seja livre de
+sobreposições quando $z_{ij}=0$. Caso nenhuma combinação
+seja compatível, $z_{ij}$ deve assumir valor 1. Como os pesos
+são positivos, a minimização do objetivo evita penalizações
+desnecessárias em soluções ótimas. Todas as variáveis da F1
+possuem domínio binário (R7).
+
+A F1 apresenta um elevado número de variáveis e restrições,
+decorrente da representação individual dos pares de disciplinas
+e das combinações de turmas. Para reduzir a dimensão do modelo
+e fortalecer sua relaxação linear, desenvolveu-se a F2,
+explorando a simetria entre turmas e a agregação de restrições.
+
+\subsection{Formulação agregada (F2)}
+
+Como todas as turmas de uma disciplina possuem os mesmos
+atributos no modelo, seus identificadores podem ser permutados
+sem alterar a viabilidade ou o objetivo. Assim, a F2 fixa a
+turma 1 como representante de cada disciplina, eliminando
+as variáveis $y_{it}$.
+
+Definem-se $D^+=\{(i,j)\in D:n_in_j>1\}$ e
+$D^1=D\setminus D^+$, correspondentes, respectivamente,
+aos pares com múltiplas combinações de turmas e aos pares
+com uma única combinação.
+
+Além de A1 e A2, a F2 contém:
+
+\begin{align}
+\sum_{i\in I_p}\sum_{h\in K}a_{i1sh}&\leq1
+&&\forall p,s,K,
+\tag{A3}\label{r:f2_referencia}\\
+\sum_{t\in T_i}\sum_{u\in T_j}q_{ijtu}&=1
+&&\forall(i,j)\in D^+,
+\tag{A4}\label{r:f2_combinacao}\\
+\sum_{h\in K}(a_{itsh}+a_{jush})+q_{ijtu}&\leq2+z_{ij}
+&&\forall(i,j)\in D^+,t,u,s,K,
+\tag{A5}\label{r:f2_conflito}\\
+\sum_{h\in K}(a_{i1sh}+a_{j1sh})&\leq1+z_{ij}
+&&\forall(i,j)\in D^1,s,K.
+\tag{A6}\label{r:f2_turma_unica}
+\end{align}
+
+A restrição \eqref{r:f2_referencia} substitui as comparações
+por pares da F1 por uma desigualdade para cada período, dia
+e clique, garantindo a compatibilidade da grade de referência.
+As restrições \eqref{r:f2_combinacao} e
+\eqref{r:f2_conflito} preservam o mecanismo de seleção e
+verificação de combinações da F1. Para pares de turma única,
+a restrição \eqref{r:f2_turma_unica} identifica diretamente
+a necessidade de penalização, dispensando as variáveis
+$q_{ijtu}$.
+
+Seja $B$ a capacidade semanal de encontros mutuamente
+disjuntos, $I^1=\{i:n_i=1\}$ o conjunto de disciplinas de
+turma única, $U\subseteq I^1$,
+$M(U)=\sum_{i\in U}m_i$ o total de encontros de $U$ e
+$D(U)=\{(i,j)\in D:i,j\in U\}$. Para conjuntos $U$ formados
+por uniões de períodos, considerando apenas disciplinas de
+turma única, tais que $M(U)>B$, acrescenta-se:
+
+\begin{equation}
+\sum_{(i,j)\in D(U)}z_{ij}\geq1.
+\tag{A7}
+\label{r:f2_capacidade}
+\end{equation}
+
+A restrição \eqref{r:f2_capacidade} exige pelo menos um
+par penalizado quando a quantidade de encontros excede
+a capacidade semanal. O corte é gerado para conjuntos de
+períodos minimamente excedentes. As variáveis $a$, $q$ e $z$
+permanecem binárias (A8).
+
+A agregação fortalece a relaxação linear, enquanto a
+eliminação de variáveis e restrições redundantes reduz a
+dimensão do modelo, preservando o valor ótimo da F1.
+Apesar desses avanços, foram incorporadas técnicas adicionais
+para melhorar o desempenho computacional em instâncias maiores.
+
+\subsection{Redução de horários e fortalecimento}
+
+A uniformidade dos calendários permite restringir os inícios
+a um conjunto $R$ de representantes disjuntos. Percorre-se $H$
+em ordem crescente, selecionando o primeiro início e aqueles
+que diferem em mais de uma hora do último escolhido. Os demais
+são mapeados ao representante anterior. Como encontros mapeados
+ao mesmo representante já se sobrepunham, a transformação não
+cria conflitos e preserva o valor ótimo. No calendário padrão,
+$R=\{7,9,13,15,17\}$ e $B=|S||R|=25$.
+
+Os cortes A9 e A10 ampliam A7 ao considerar o excesso de
+encontros sobre a capacidade semanal:
+
+\begin{equation}
+\sum_{(i,j)\in D(U)}\min(m_i,m_j)z_{ij}
+\geq M(U)-B.
+\tag{A9--A10}
+\label{eq:corte}
+\end{equation}
+
+Quando $M(U)>B$, são necessárias ao menos $M(U)-B$
+colisões entre encontros. Cada par penalizado pode contribuir
+com até $\min(m_i,m_j)$ colisões, pois cada turma possui
+no máximo um encontro por dia. Consideram-se apenas disciplinas
+de turma única, para as quais uma sobreposição implica
+penalização. A9 considera uniões de períodos, enquanto A10
+considera subconjuntos arbitrários de disciplinas, selecionados
+por busca gulosa de cortes violados na relaxação linear,
+limitada a dez cortes.
+
+A11 fortalece a contagem de encontros que compartilham uma
+posição. Para uma orientação dos períodos, a disciplina de
+maior período nessa orientação é denominada líder, e as demais
+são seguidoras. Define-se a variável contínua $g_{ij}\geq0$
+para disciplinas de turma única, com $i$ anterior a $j$
+na orientação, representando quantos encontros de $i$ seguem
+$j$. Seja $b_j$ o número de períodos com disciplinas de turma
+única anteriores ao de $j$.
+
+\begin{equation}
+\begin{aligned}
+0\leq g_{ij}&\leq\min(m_i,m_j)z_{ij},
+&\sum_jg_{ij}&\leq m_i,\\
+\sum_i g_{ij}&\leq b_j(m_j-\sum_k g_{jk}),
+&\sum_{i\in U_t,j}g_{ij}&\geq M(U_t)-B.
+\end{aligned}
+\tag{A11}
+\label{eq:lider}
+\end{equation}
+
+A primeira desigualdade permite seguidores apenas entre
+pares penalizados; a segunda limita sua quantidade à carga
+da disciplina seguidora; a terceira limita os seguidores
+recebidos à capacidade dos encontros líderes; e a quarta
+exige seguidores suficientes para acomodar o excesso de
+encontros. O conjunto $U_t$ reúne as disciplinas de turma
+única a partir do período $t$ na orientação, com $M(U_t)>B$.
+O índice de $z_{ij}$ refere-se ao par não ordenado.
+A11 é aplicado nas orientações crescente e decrescente,
+com horários disjuntos.
+
+A12 explora a simetria entre dias e horários disjuntos.
+Seja $i^*$ uma disciplina de turma única com maior número
+de encontros semanais, $r_1$ o primeiro horário representante
+e $s_\ell$ o $\ell$-ésimo dia disponível. A restrição fixa os encontros da disciplina escolhida nos
+primeiros dias e no primeiro horário representante,
+eliminando soluções simétricas sem alterar o valor ótimo. Impõe-se:
+
+\begin{equation}
+a_{i^*1s_\ell r_1}=1
+\qquad \forall \ell=1,\ldots,m_{i^*}.
+\tag{A12}
+\end{equation}
+
+A F2 fornece uma solução inicial gulosa quando viável.
+Em caso de interrupção por tempo, o solver registra o
+incumbente e o limite inferior. A correspondência entre
+$z_{ij}$ e conflitos inevitáveis é garantida no ótimo.
+
+\section{Métodos heurísticos}
+
+Como abordagem complementar à programação matemática,
+investigaram-se duas heurísticas construtivas, estratégias de
+busca local e uma metaheurística \textit{Iterated Local Search}
+(ILS), buscando obter soluções viáveis de boa qualidade com
+menor esforço computacional. Os métodos permitem avaliar
+o compromisso entre qualidade da solução e tempo de execução.
+
+As duas construtivas trabalham com a mesma definição de viabilidade e de custo da formulação matemática. Diferentemente da F2 reduzida, exploram o calendário completo. A busca local refina uma grade completa; não utiliza solver para avaliar os movimentos.
+
+\subsection{Ordenação das disciplinas e construção gulosa (H1)}
+A ordem de alocação é obtida por grau ponderado em um grafo auxiliar, cujos vértices são as disciplinas da instância e cujas arestas ligam períodos diferentes, com peso dado por \eqref{eq:peso}. Seja $V$ o conjunto de disciplinas ainda não selecionadas. A cada passo, seleciona-se
+\[
+i^*=\arg\max_{i\in V}\sum_{j\in V\setminus\{i\}:p_j\ne p_i}w_{ij},
+\]
+com desempate pelo código da disciplina, e retira-se $i^*$ de $V$. Assim, priorizam-se disciplinas com maior potencial de gerar custo entre as restantes. Não se trata de uma ordenação topológica, pois os pré-requisitos determinam os pesos, não a sequência cronológica das aulas.
+
+Para cada disciplina, enumeram-se os conjuntos de $m_i$ dias distintos e atribui-se um início de horário a cada encontro. Uma alternativa é a combinação de horários semanais de todas as suas turmas. As alternativas incompatíveis com a grade de referência parcial são descartadas. Denote por $\Delta(i,A,G)$ o custo dos novos conflitos entre $i$, agendado segundo a alternativa $A$, e as disciplinas já presentes em $G$. A H1 segue o princípio guloso \cite{cormen2009}, escolhendo uma alternativa de menor custo incremental. Por serem não negativos os pesos, a enumeração pode terminar ao encontrar custo zero.
+
+\begin{quote}\small\setlength{\parskip}{0pt}
+\textbf{Algoritmo 1 -- H1 (construção gulosa)}\\
+\textbf{Entrada:} instância $I$ e ordenação $O$; \textbf{saída:} grade $G$.\\
+$G\leftarrow\varnothing$\\
+\textbf{para cada} $i$ em $O$ \textbf{faça}\\
+\hspace*{1em} Gere as alternativas viáveis de $i$ em relação a $G$.\\
+\hspace*{1em} Se não houver alternativa, retorne falha.\\
+\hspace*{1em} Selecione a primeira alternativa de menor $\Delta(i,A,G)$.\\
+\hspace*{1em} Insira em $G$ os horários de todas as turmas de $i$.\\
+\textbf{retorne} $G$ após agendar todas as disciplinas.
+\end{quote}
+
+\subsection{Construção com antecipação (H2)}
+A H1 não considera as consequências de comprometer horários antes de alocar as disciplinas restantes. A H2 introduz um mecanismo de antecipação limitada: dentre até $N$ alternativas viáveis da disciplina atual, avalia o custo da grade parcial após simular a alocação das próximas $k$ disciplinas por H1. Apenas a decisão atual da alternativa vencedora é incorporada à grade; as decisões simuladas são descartadas. O horizonte é limitado ao número de disciplinas restantes. A escolha é feita por custo simulado, custo imediato e ordem dos horários, nessa sequência.
+
+Foram exploradas duas políticas de seleção de candidatas: por menor custo imediato e por diversidade, que reserva parte das candidatas a alternativas distintas das anteriores, medidas pela diferença simétrica dos conjuntos de encontros. Nos experimentos finais adota-se a seleção por custo. A implementação foi posteriormente ajustada para manter apenas as $N$ melhores alternativas durante a enumeração, a fim de reduzir o consumo de memória, especialmente em instâncias com múltiplas turmas.
+
+\begin{quote}\small\setlength{\parskip}{0pt}
+\textbf{Algoritmo 2 -- H2 (construção com antecipação)}\\
+\textbf{Entrada:} instância, ordem $O$, horizonte $k$, número $N$ de candidatas.\\
+$G\leftarrow\varnothing$\\
+\textbf{para cada} posição $r$ da ordem $O$ \textbf{faça}\\
+\hspace*{1em} $i\leftarrow O_r$; selecione até $N$ alternativas viáveis de menor custo imediato.\\
+\hspace*{1em} $A^*\leftarrow\varnothing$; $v^*\leftarrow+\infty$.\\
+\hspace*{1em} \textbf{para cada} candidata $A$ \textbf{faça}\\
+\hspace*{2em} Copie $G$ e insira a alternativa $A$ para $i$.\\
+\hspace*{2em} Simule por H1 as próximas $\min(k,|I|-r)$ disciplinas.\\
+\hspace*{2em} Se a simulação for válida e melhorar a chave de decisão, atualize $A^*,v^*$.\\
+\hspace*{1em} Se $A^*=\varnothing$, retorne falha; senão, insira apenas $A^*$ em $G$.\\
+\textbf{retorne} $G$ após agendar todas as disciplinas.
+\end{quote}
+
+Para uma turma com $m_i$ encontros, há $\binom{|S|}{m_i}|H|^{m_i}$ combinações antes dos filtros. Com várias turmas, o produto das alternativas explica o crescimento do esforço computacional. O limite $N$ controla as simulações, não a enumeração das alternativas iniciais.
+
+\subsection{Busca local e metaheurística}
+A busca local examina modificações da solução corrente, mantendo a viabilidade e aceitando melhorias estritas no objetivo, conforme a abordagem geral de busca em vizinhanças \cite{aarts1997}. Foram implementados os movimentos \textit{Relocate}, que desloca um encontro para outro dia e horário, e \textit{Swap}, que troca dois encontros de disciplinas distintas. A estratégia combinada examina a união dessas vizinhanças. A estratégia composta Relocate--Swap permite um primeiro movimento viável e neutro seguido de uma troca viável; somente a sequência completa é aceita quando melhora o objetivo. Essa estratégia procura contornar barreiras que não podem ser ultrapassadas por um único movimento de melhoria.
+
+\begin{quote}\small\setlength{\parskip}{0pt}
+\textbf{Algoritmo 3 -- Busca local combinada (melhor parcial)}\\
+\textbf{Entrada:} grade viável $G$, limites $T,L,E$ de tempo, iterações e avaliações.\\
+\textbf{enquanto} nenhum limite tiver sido atingido \textbf{faça}\\
+\hspace*{1em} $G^*\leftarrow G$\\
+\hspace*{1em} \textbf{para cada} movimento Relocate ou Swap \textbf{faça}\\
+\hspace*{2em} Se um limite for atingido, interrompa a varredura.\\
+\hspace*{2em} Gere a grade vizinha $G'$; contabilize a avaliação.\\
+\hspace*{2em} Se $G'$ for viável e $Z(G')<Z(G^*)$, faça $G^*\leftarrow G'$.\\
+\hspace*{1em} Se $Z(G^*)<Z(G)$, faça $G\leftarrow G^*$.\\
+\hspace*{1em} Se não houve melhoria ou um limite foi atingido, encerre.\\
+\textbf{retorne} $G$.
+\end{quote}
+
+A política melhor parcial aproveita melhorias de varreduras interrompidas, antes descartadas. Uma variante composta com passos não neutros não apresentou ganho adicional nos testes.
+
+A metaheurística \textit{Iterated Local Search} (ILS) combina buscas locais e perturbações para explorar outros ótimos locais \cite{lourenco2001}. A implementação perturba a melhor grade global com movimentos viáveis aleatórios da vizinhança combinada, evitando o retorno imediato à grade anterior. A melhor grade é preservada por aceitação estrita.
+
+\begin{quote}\small\setlength{\parskip}{0pt}
+\textbf{Algoritmo 4 -- Esquema da ILS experimental}\\
+\textbf{Entrada:} grade inicial, intensidade $d$, busca interna, limites globais e semente.\\
+Aplique busca local à grade inicial e registre a melhor solução.\\
+\textbf{enquanto} houver orçamento e iterações externas \textbf{faça}\\
+\hspace*{1em} Perturbe a melhor grade global com $d$ movimentos aleatórios viáveis; se falhar, encerre.\\
+\hspace*{1em} Atualize a melhor grade se a perturbada melhorar o objetivo.\\
+\hspace*{1em} Aplique busca local à perturbada com o orçamento restante.\\
+\hspace*{1em} Atualize a melhor grade se o resultado melhorar o objetivo.\\
+\textbf{retorne} a melhor solução global.
+\end{quote}
+
+\section{Experimentos computacionais}
+\subsection{Ambiente e delineamento}
+Os métodos foram implementados em Python, na versão 3.14.4. Os experimentos históricos utilizaram: Intel Core i3-8130U, 2 núcleos físicos e 4 processadores lógicos, Ubuntu Linux; e Intel Core i7-13620H, 10 núcleos físicos e 16 processadores lógicos, Windows com Ubuntu via WSL. \pend{RAM, versões do SO, Python e Gurobi; confirmar máquina das baterias finais}. As baterias finais utilizam Gurobi com uma thread, semente 1 e limite de resolução de 300 s. O tempo total da F2 inclui a construção; o da heurística inclui a construção H2 e, quando aplicável, a busca local.
+
+As grades heurísticas foram submetidas a validação cruzada: fixam-se seus horários no modelo agregado com o calendário completo e verifica-se, com CBC, a viabilidade e a consistência entre a função objetivo e os conflitos calculados pela heurística. Essa validação não certifica a otimalidade global da grade.
+
+Para comparar configurações em instâncias com escalas de custo diferentes, define-se, para cada método $M$,
+\begin{equation}
+D_M=100\frac{Z_M-LB}{LB},
+\label{eq:desvio}
+\end{equation}
+em que $LB$ é o melhor limite inferior obtido pela F2 na mesma instância. Como o problema é de minimização e os limites usados na calibração e avaliação são positivos, $D_M$ é um limite superior para o desvio percentual ao ótimo. Quando $LB=Z^*$, a medida é a distância efetiva ao ótimo. Distingue-se o gap do solver, que utiliza o incumbente no denominador, de \eqref{eq:desvio}.
+
+\subsection{Avaliação e desenvolvimento das formulações exatas}
+
+Em Computação, a F1 com Gurobi encontrou objetivo 12,50
+em 300 s nos três primeiros períodos, mas permaneceu com
+limite inferior zero. A F2 reduziu a dimensão do modelo,
+embora a resolução de instâncias maiores ainda apresentasse
+dificuldades computacionais.
+
+A Tabela~\ref{tab:f2_desenvolvimento} apresenta os resultados
+de diferentes configurações da F2 para sete períodos,
+considerando limite de resolução de 300 s e uma thread.
+O calendário completo utiliza todos os horários de início,
+enquanto o reduzido utiliza apenas os representantes disjuntos.
+O corte A7 integra todas as configurações.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação das configurações da F2 em Computação,
+considerando sete períodos.}
+\label{tab:f2_desenvolvimento}
+\begin{tabular}{llrrr}
+\hline
+Calendário & Cortes adicionais & Incumbente & Limite inferior & Gap (\%) \\
+\hline
+Completo & Nenhum & 54,58 & 3,03 & 94,4 \\
+Completo & A9 & 52,17 & 18,02 & 65,5 \\
+Completo & A9, A10 & 54,13 & 30,25 & 44,1 \\
+Reduzido & A9, A10, A11, A12 & 52,67 & 36,27 & 31,1 \\
+\hline
+\end{tabular}
+\end{table}
+
+A incorporação dos cortes A9 e A10 elevou o limite inferior
+de 3,03 para 30,25. A combinação da redução de horários
+com A11 e A12 proporcionou um fortalecimento adicional,
+resultando no menor gap entre as configurações apresentadas.
+Para três períodos, essa configuração comprovou o ótimo de
+12,50 em aproximadamente 0,14 s de resolução. Dessa forma,
+adotou-se a F2 com horários reduzidos e cortes A9--A12
+como referência nos experimentos subsequentes.
+
+\subsection{Calibração das construtivas e da busca local}
+A calibração empregou Computação, Sistemas de Informação e Administração Pública, nos recortes de três e sete períodos. Para cada uma das seis instâncias, foram executadas F2, H1 e nove configurações H2, totalizando 66 execuções. A H2 utilizou seleção por custo, $k\in\{3,7,15\}$ e $N\in\{5,10,15\}$. As 60 grades heurísticas foram aprovadas na validação cruzada. A Tabela~\ref{tab:cal} apresenta a média de \eqref{eq:desvio} e os tempos, calculados sobre as mesmas seis instâncias. Escolheu-se a configuração de menor desvio médio; o tempo médio constitui critério secundário.
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Calibração da H2: média das seis instâncias.}
+\label{tab:cal}
+\begin{tabular}{rrrrr}
+\toprule
+$k$&$N$&Desvio médio (\%)&Tempo médio (s)&Máximo (s)\\
+\midrule
+15&10&35,52&49,57&116,77\\
+15&15&35,86&70,70&171,53\\
+3&10&36,46&13,28&30,52\\
+3&15&36,46&19,75&43,59\\
+7&15&37,87&38,46&82,80\\
+7&10&37,98&27,32&51,85\\
+15&5&39,69&22,94&52,12\\
+7&5&46,25&14,90&26,92\\
+3&5&48,19&7,15&14,09\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A configuração $k=15$, $N=10$ obteve o menor desvio médio e o melhor objetivo entre as configurações H2 em três das seis instâncias, incluindo empates. A H1 é consideravelmente mais rápida, mas a H2 selecionada obteve custo menor em cinco instâncias e empatou em uma. Logo, o ganho da antecipação sobre a escolha imediata justificou a seleção da H2 quando a prioridade é a qualidade.
+
+Sobre as seis grades iniciais da H2 selecionada, compararam-se as buscas combinada e composta com a política melhor parcial, usando 30 s, 30 iterações e 20.000 avaliações. A combinada apresentou desvio médio de 33,87\% e tempo médio de busca de 2,95 s; a composta, 34,52\% e 4,85 s. A primeira foi escolhida para a avaliação. Nos experimentos históricos sobre Computação, a composta havia reduzido o objetivo de 56,00 para 55,75 em uma grade na qual a combinada não avançava; esse resultado pontual não se repetiu como vantagem geral na calibração.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Investigação histórica da ILS sobre H2 de objetivo 56,00.}
+\label{tab:ils}
+\begin{tabular}{lrrr}
+\toprule
+Método & Intensidade & Objetivo & Busca (s)\\
+\midrule
+Relocate--Swap & -- & 55,75 & 26,31\\
+ILS + Relocate--Swap & 2 & 55,75 & 102,60\\
+ILS + Relocate--Swap & 5 & 55,75 & 120,05\\
+ILS + Relocate--Swap & 10 & 55,75 & 120,07\\
+\bottomrule
+\end{tabular}
+\end{table}
+Nos testes da ILS, com semente 7 e limites globais de 120 s, 10 varreduras, 300.000 avaliações, 150.000 sequências, 5 iterações externas e 100 tentativas por perturbação, nenhuma intensidade de perturbação produziu objetivo inferior ao alcançado pela busca composta isolada (Tabela~\ref{tab:ils}). A ILS com busca interna combinada também não melhorou o objetivo inicial nos testes preliminares. Por isso, a metaheurística não foi incorporada ao método final. Não se conclui que a ILS seja inferior em geral, uma vez que o estudo foi exploratório e restrito a uma grade e configuração específicas.
+
+\subsection{Avaliação nas cinco matrizes}
+A configuração final H2 ($k=15$, $N=10$, seleção por custo) seguida da busca local combinada foi aplicada sem ajustes entre cursos. Física e Direito não participaram da calibração. Das 15 instâncias da Tabela~\ref{tab:inst}, quatro reaproveitaram resultados compatíveis da calibração; portanto, a avaliação não é integralmente independente. Todas as grades finais foram consideradas viáveis. Os resultados da F2 e da H2 seguida de busca local (H2+BL) estão na Tabela~\ref{tab:eval}.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Avaliação final: objetivos, limite inferior e tempos totais (s).}
+\label{tab:eval}
+\begin{tabular}{lrrrrrr}
+\toprule
+Curso&Per.&$LB$&F2&H2+BL&$t_{F2}$&$t_{H2+BL}$\\
+\midrule
+G010&3&12,50&\textbf{12,50}&13,50&0,51&18,34\\
+G014&3&4,00&\textbf{4,00}&5,50&0,42&30,68\\
+G018&3&5,50&\textbf{5,50}&9,50&0,26&11,57\\
+G026&3&1,50&\textbf{1,50}&\textbf{1,50}&0,24&9,48\\
+G027&3&1,50&\textbf{1,50}&\textbf{1,50}&0,25&7,61\\
+\midrule
+G010&5&35,17&46,00&\textbf{45,83}&308,27&44,99\\
+G014&5&20,17&\textbf{23,50}&25,00&304,11&28,00\\
+G018&5&62,08&71,83&\textbf{70,67}&303,55&124,40\\
+G026&5&15,25&\textbf{15,67}&16,83&303,66&27,97\\
+G027&5&18,67&\textbf{21,58}&24,58&303,07&32,01\\
+\midrule
+G010&7&36,27&\textbf{52,67}&55,80&314,39&61,28\\
+G014&8&25,21&\textbf{37,58}&40,08&316,26&79,36\\
+G018&8&89,47&160,28&\textbf{143,81}&320,95&225,23\\
+G026&8&30,58&\textbf{46,09}&47,34&326,22&114,36\\
+G027&10&37,09&101,73&\textbf{76,06}&354,11&138,96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A F2 comprovou os cinco ótimos de três períodos em menos de um segundo; a heurística atingiu o ótimo em Administração Pública e Direito. Em Computação, obteve 13,50 ante o ótimo 12,50 (8\%). Nas dez instâncias maiores, a F2 atingiu o limite de resolução sem prova de otimalidade; a heurística foi sempre mais rápida e superou quatro incumbentes. Em Direito completo, reduziu o incumbente em 25,23\%. O desvio médio da heurística ao limite inferior foi 37,46\% e, nos recortes completos, 66,70\%, refletindo também a dificuldade de obter limites mais fortes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{figures/qualidade_tempo.pdf}
+\caption{Relação qualidade--tempo na avaliação final. O desvio utiliza o mesmo limite inferior por instância; segmentos conectam resultados da mesma instância.}
+\label{fig:qt}
+\end{figure}
+
+A Figura~\ref{fig:qt} mostra a complementaridade das abordagens. Os tempos são observações individuais, não médias de repetições. Em Física completa, a heurística demandou 225,23 s, ante 138,96 s em Direito, apesar de menos disciplinas, pois a carga e as alternativas semanais também influenciam o esforço de construção.
+
+A busca local melhorou quatro das 15 grades da H2: Computação com três períodos (14,00 para 13,50), Direito com cinco (25,42 para 24,58), Sistemas de Informação completo (41,27 para 40,08) e Administração Pública completa (48,00 para 47,34). Nos demais casos manteve a solução inicial, com as vizinhanças e os limites adotados. A obtenção de soluções viáveis também nos dois cursos que não participaram da calibração constitui evidência de aplicabilidade a diferentes estruturas, sem garantir a generalização para toda matriz curricular.
+
+\section{Análise de sensibilidade e incerteza dos dados}
+Para investigar os efeitos das incertezas e variações nos
+dados de entrada, foram definidos cenários de perturbação
+de alguns dados de entrada, avaliando seus impactos na
+viabilidade, na qualidade e na estabilidade das grades.
+
+Em particular, como as matrizes curriculares não informam
+a quantidade de turmas ofertadas, os cenários hipotéticos
+de aumento da demanda permitem investigar o desempenho
+dos métodos na presença de múltiplas turmas, aproximando
+os experimentos das condições reais de oferta.
+
+Utilizou-se a matriz de Computação com sete períodos (33 disciplinas, 33 turmas e 66 encontros), como cenário padrão. Foram definidas seis perturbações, cada uma alterando apenas uma dimensão: ponderação de criticidade, oferta de turmas ou calendário. As configurações dos métodos permaneceram fixas. A Tabela~\ref{tab:sens} inclui os objetivos e as quantidades de encontros preexistentes alterados. Todas as grades foram viáveis segundo o modelo; nenhuma execução da F2 certificou otimalidade nesses cenários.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Sensibilidade: objetivos e encontros originais alterados (de 66).}
+\label{tab:sens}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cenário&$LB$&F2&H2+BL&Alt. F2&Alt. H2+BL&Adic.\\
+\midrule
+Original&36,27&52,67&55,80&0&0&0\\
+Criticidade uniforme&12,62&13,62&15,62&57&58&0\\
+Criticidade intensificada&102,88&190,95&189,77&48&44&0\\
+Demanda inicial&20,65&27,83&34,42&45&47&8\\
+Demanda crítica&23,12&32,28&36,88&50&42&6\\
+Horários reduzidos&56,23&98,08&92,37&57&54&0\\
+Horários ampliados&15,75&19,05&21,33&58&54&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Criticidade.} O cenário uniforme substitui o numerador de \eqref{eq:peso} por 1; o intensificado eleva somente o numerador ao quadrado, mantendo linear a influência da distância curricular. Como os pesos mudam, os objetivos dos três cenários não são diretamente comparáveis. As grades foram reavaliadas pelos pesos originais e foram contados conflitos envolvendo ao menos uma disciplina de criticidade $C_i\ge5$ (Figura~\ref{fig:crit}). Na H2+BL, a quantidade de conflitos críticos passou de nove no cenário uniforme para quatro no original e um no intensificado. Na F2, os números foram treze, quatro e um. Em contrapartida, intensificar a criticidade aumentou o total de pares penalizados da heurística de 40 para 50 e seu custo sob pesos originais de 55,80 para 60,77. A ponderação permite, portanto, direcionar a proteção às disciplinas mais críticas, sem necessariamente reduzir a quantidade total de conflitos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.71\linewidth]{figures/criticidade.pdf}
+\caption{Pares conflitantes envolvendo disciplinas com criticidade pelo menos cinco, segundo a ponderação adotada.}
+\label{fig:crit}
+\end{figure}
+
+\noindent\textbf{Demanda.} Para representar indiretamente o aumento da demanda, acrescentou-se uma segunda turma a Introdução aos Algoritmos, Cálculo I e Geometria Analítica e Álgebra Linear (demanda inicial, simulação de maior procura no ingresso), ou a Introdução aos Algoritmos, Laboratório de Circuitos Digitais e Introdução aos Circuitos Digitais (demanda crítica, priorização das três disciplinas de maior criticidade). Os cenários incluem, respectivamente, 74 e 72 encontros, com 36 turmas em ambos. Não se supõe demanda reprimida constatada, pois não se dispõe de dados de matrícula. Apesar da maior carga, os objetivos heurísticos reduziram-se em 38,32\% e 33,90\%, uma vez que turmas alternativas podem permitir combinações compatíveis. A busca local reduziu o custo construtivo em 9,39\% e 8,67\%. Contudo, a enumeração com múltiplas turmas elevou o tempo total para 668,91 s e 317,54 s, frente a 310,36 s e 311,42 s da F2. O consumo de memória motivou uma alteração na implementação da seleção de candidatas, preservando seu critério; por isso, comparações temporais entre etapas anteriores e posteriores devem ser tratadas com cautela.
+
+\noindent\textbf{Horários.} O cenário reduzido restringe os inícios a 7, 8, 9, 10, 13, 14 e 15h (20 posições disjuntas por semana); o ampliado inclui 19, 20 e 21h no calendário padrão (35 posições). Representam, respectivamente, a restrição de disponibilidade diurna e a possibilidade hipotética de oferta noturna. Na H2+BL, o custo aumentou 65,53\% no primeiro e diminuiu 61,77\% no segundo em relação ao padrão. O tempo passou de 32,00 s no calendário reduzido para 114,47 s no ampliado. A ampliação permite distribuir melhor os encontros, mas aumenta a quantidade de alternativas de construção.
+
+\noindent\textbf{Estabilidade da grade.} Comparou-se a grade de cada cenário à grade padrão do mesmo método. Um encontro é preservado quando dia e início coincidem. Com turmas adicionais, associa-se a turma original à que preserva mais encontros; as demais são contabilizadas como adicionais. As alterações variaram de 45 a 58 na F2 (68,18--87,88\%) e de 42 a 58 na H2+BL (63,64--87,88\%). Como as grades são construídas independentemente e há simetrias, não se trata do mínimo de remanejamentos necessários.
+
+Peso, oferta e calendário podem ser atualizados nas entradas sem modificar a formulação central. Para lidar com mudanças após a publicação da grade, uma extensão seria penalizar remanejamentos ou fixar encontros não afetados e reotimizar os demais. O estudo atual é uma análise determinística de sensibilidade, não de otimização robusta ou estocástica.
+
+\section{Estudo de caso: grade adaptada da UFLA}
+Para investigar a relevância prática da proposta, foi utilizada uma grade de Ciência da Computação identificada como 2026/2, restringindo-se aos componentes obrigatórios agendáveis da matriz 2023/01 presentes na página analisada. Como a grade não identifica inequivocamente as turmas, os encontros foram agrupados a partir dos registros disponíveis, descartando ocorrências ambíguas ou excedentes e ajustando as cargas semanais aos encontros selecionados. A instância resultante possui 26 disciplinas, 29 turmas, 46 encontros e 30 posições disjuntas por semana. Todos os métodos utilizaram essa mesma configuração.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Comparação com a grade institucional adaptada.}
+\label{tab:real}
+\begin{tabular}{lrrrr}
+\toprule
+Indicador & Referência & F2 & H2 & H2+BL\\
+\midrule
+Objetivo &86,62&2,53&4,83&3,67\\
+Pares penalizados &35&5&6&4\\
+Conflitos críticos &8&0&0&0\\
+Redução do custo (\%) &--&97,08&94,42&95,77\\
+Tempo total (s)&--&2,23&25,08&27,66\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A referência adaptada é viável segundo as restrições do problema. A F2 comprovou o ótimo de 2,53 e a H2+BL obteve 3,67, reduzindo em 97,08\% e 95,77\%, respectivamente, o custo da referência. Todos os métodos de otimização eliminaram os oito conflitos que envolviam disciplinas críticas. A busca local reduziu o objetivo da H2 em 24,14\%, eliminando dois pares penalizados. A solução final heurística tem menos pares conflitantes que a F2, mas custo ponderado maior, ilustrando a diferença entre minimizar quantidade e relevância dos conflitos. A instância adaptada tem menor carga e maior disponibilidade de posições disjuntas do que o cenário padrão de Computação, o que contribui para a resolução mais rápida.
+
+Esses resultados não estimam diretamente a melhoria operacional da grade oficial. A reconstrução é parcial e o modelo não contempla salas, docentes, capacidades nem compartilhamento de disciplinas entre cursos, ampliando a liberdade das soluções otimizadas.
+
+\section{Conclusões}
+A formulação agregada, os cortes e a redução de horários melhoraram os limites inferiores em relação às versões iniciais. A F2 comprovou otimalidade rapidamente nas instâncias pequenas. Nas maiores, H2+BL forneceu grades viáveis em menor tempo e superou quatro incumbentes da F2. A ILS não apresentou vantagem nos testes exploratórios.
+
+A sensibilidade indicou que a ponderação protege disciplinas críticas e que a oferta de turmas e horários pode reduzir conflitos inevitáveis. A enumeração com múltiplas turmas, contudo, eleva o esforço heurístico. O estudo de caso indicou potencial de redução de conflitos em relação à grade adaptada, sem demonstrar redução efetiva de atrasos na graduação.
+
+As limitações incluem a ausência de dados individuais e restrições de recursos, as cinco matrizes analisadas, a falta de repetições e a sensibilidade restrita a um curso. Trabalhos futuros podem incorporar esses dados, melhorar a enumeração e fortalecer os modelos, além de minimizar remanejamentos diante de perturbações.
+
+\paragraph{Declaração de uso de inteligência artificial.} O desenvolvimento e o fortalecimento da formulação F2 contaram com o suporte das ferramentas ChatGPT, Codex e Claude. Na etapa computacional, o Codex teve papel relevante no apoio aos demais códigos e na geração de scripts, submetidos à revisão antes da consolidação dos resultados. Todo o conteúdo e as implementações apresentadas são de integral responsabilidade da autora.
+
+\IfFileExists{sbc.bst}{\bibliographystyle{sbc}}{\bibliographystyle{plain}}
+\bibliography{references}
+\end{document}

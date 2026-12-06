@@ -1,0 +1,32 @@
+RELATÓRIO CONSOLIDADO — VERSÃO INICIAL
+
+Para usar no projeto Overleaf já criado:
+1. Substitua o arquivo .tex principal pelo conteúdo de main.tex.
+2. Adicione references.bib e a pasta figures (os dois arquivos PDF vetoriais).
+3. Preserve o sbc-template.sty e o sbc.bst originais do projeto que o professor recomendou.
+4. Recompile e confirme o limite de 14 páginas.
+
+Os arquivos de estilo incluídos neste pacote permitem uma compilação independente.
+São uma versão pública anterior do formato SBC (cópia disponibilizada em
+https://github.com/uefs/sbc-template-latex); a prévia foi compilada com essa versão.
+No Overleaf existente, mantenha a versão recomendada (v2017).
+A prévia foi compilada em 14 páginas, incluindo referências.
+
+Pendências antes da entrega: completar o trecho "A confirmar" do ambiente
+computacional (RAM, versão de Python, Gurobi e SO e máquina das baterias finais);
+conferir nome completo e identificação institucional da autora; revisar o texto
+e as referências. O código histórico da ILS foi consultado no commit
+f1ad977a267b2042fcd2a9b15af7a2bd798722bb.
+
+Fontes técnicas: branch feature/final-stage de
+https://github.com/lanamiranda17/curriculum-graph-timetabling
+- modeling/formulation_1/model.md e modeling/formulation_2/model.md
+- experiments/development/formulation_1/metrics.csv
+- experiments/development/formulation_2/README.md
+- experiments/development/local_search/README.md e metrics.csv
+- experiments/evaluation/benchmark/analysis/evaluation_summary.csv
+- experiments/evaluation/sensitivity/analysis/README.md e sensitivity_summary.csv
+- CSVs de calibração e relatório da grade real enviados na conversa.
+As referências bibliográficas foram verificadas em fontes dos autores, editoras
+ou repositórios acadêmicos. Os dados numéricos são os das execuções, não foram
+gerados novos experimentos.
