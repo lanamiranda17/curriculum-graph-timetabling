@@ -1,0 +1,10 @@
+{
+  "curso": "G026",
+  "base_curricular": "2023/01",
+  "excluir": [
+    "EAP2617",
+    "TAP2612"
+  ],
+  "pdf_sha256": "0a9a8265719507b57d82bea9a24c8b68b3d7044bb755ecbf73387b9e39477c67",
+  "fonte_criticidade": "7dca5f38539496ad1f051a3a4de3ea6f5181cf33dbf9142db7fa944030149d51"
+}

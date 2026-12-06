@@ -1,0 +1,10 @@
+{
+  "curso": "G010",
+  "base_curricular": "2023/01",
+  "excluir": [
+    "TCC1070",
+    "TCC1071"
+  ],
+  "pdf_sha256": "ad91b302e418db27faf1ec8f8ba6bc442bf21abf77dfac91ad1c6321b2bef0bf",
+  "fonte_criticidade": "c8235555c3bb7d8ae1f89bd2c13d375fb0e5ef5ea6008601d30b1f73ea9acd00"
+}

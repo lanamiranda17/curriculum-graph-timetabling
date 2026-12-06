@@ -1,0 +1,46 @@
+﻿codigo_disciplina,nome_disciplina,periodo_recomendado,numero_pre_requisitos,dependentes_diretos,criticidade_estrutural
+GAP144,Fundamentos de Administração Pública,1,0,2,7
+GAP147,Modelos de Administração Pública,3,1,2,5
+GAP130,Estratégia no Setor Público,4,1,1,3
+GEL102,Leitura e Produção de Textos I,1,0,1,2
+GAP101,Contabilidade Geral,3,0,1,2
+GDI169,Direito Administrativo,4,0,2,2
+GAP150,Ética Profissional na Administração Pública,4,0,1,2
+GAE328,Elaboração de Projetos Públicos,6,1,2,2
+GAP111,Políticas Públicas no Brasil,5,0,1,2
+GAP139,Metodologia de Pesquisa,2,0,1,2
+GAP113,Introdução à Economia,2,0,1,2
+GDI158,Direito e Cidadania,2,0,1,1
+GMM101,Matemática Fundamental,1,0,1,1
+GAP126,Modelos de Análise de Políticas Públicas,7,1,1,1
+GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,1,1
+GAP106,Macroeconomia,4,1,1,1
+GAP151,Orçamento e Contabilidade Pública I,5,1,1,1
+GCH102,Introdução à Filosofia,1,0,0,0
+GAP145,Experiência Acadêmica,1,0,0,0
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,0,0,0
+GCH104,Sociologia,1,0,0,0
+GES107,Estatística Aplicada,2,1,0,0
+GCH189,Ciências Políticas,2,0,0,0
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,0,0
+GAE211,Administração de Materiais e Patrimônio Público,5,1,0,0
+GAP115,Economia Brasileira Contemporânea,5,1,0,0
+GAP148,Ação Coletiva,3,0,0,0
+GAP149,Gestão Ambiental Pública,3,0,0,0
+GDI170,Direito Constitucional,3,1,0,0
+GAE260,Gestão de Serviços Públicos,6,1,0,0
+GAP122,Governança na Administração Pública,5,0,0,0
+GAP121,"Licitação, Contrato e Convênios",5,1,0,0
+GAP154,Marketing Público,6,0,0,0
+GAP159,Relações Internacionais,6,0,0,0
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,0,0,0
+GAE207,Sistema de Informação para o Setor Público,7,0,0,0
+GAP152,Orçamento e Contabilidade Pública II,6,1,0,0
+GAP108,Teoria das Finanças Públicas,7,0,0,0
+GAP153,Práticas em Administração Pública,7,1,0,0
+GAP155,Estado e Políticas Públicas,7,1,0,0
+GAP105,Redes de Cooperação,8,0,0,0
+GAP125,Políticas Públicas e Desenvolvimento,8,1,0,0
+GAP127,Gestão Social,8,0,0,0
+EAP2617,Estágio Obrigatório,9,0,0,0
+TAP2612,Trabalho de Conclusão de Curso,9,1,0,0

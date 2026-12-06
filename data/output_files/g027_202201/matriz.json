@@ -1,0 +1,11 @@
+{
+  "curso": "G027",
+  "base_curricular": "2022/01",
+  "excluir": [
+    "PRG271",
+    "PRG272",
+    "PRG727"
+  ],
+  "pdf_sha256": "547da98b0f6c9d44488d8e83eb7a07f53f423e761a526e5d166364e9f1d74403",
+  "fonte_criticidade": "c024a1689722e3c092cf5d2258f9c2363d6d41b558951cf3dde9c11dd556bff9"
+}

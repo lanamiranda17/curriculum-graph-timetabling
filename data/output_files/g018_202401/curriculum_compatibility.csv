@@ -1,0 +1,628 @@
+﻿course_a_code,course_a_name,course_a_semester,course_b_code,course_b_name,course_b_semester,semester_distance,has_precedence,dependency_direction,precedence_type,corequisite_limitation,percentage_requirement_limitation
+GFM156,Introdução à Licenciatura em Física A,1,GDE120,Psicologia da Educação I,2,1,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM158,Física Geral e Experimental I,2,1,True,course_a_to_course_b,minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM212,Educação e Gestão nos Processos Inclusivos,2,1,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GMM160,Cálculo B,2,1,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GPE106,Língua Brasileira de Sinais (Libras),2,1,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM159,Física Geral e Experimental II,3,2,True,course_a_to_course_b,minimum,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM211,Didática para o Ensino de Física e Matemática,3,2,True,course_a_to_course_b,strong,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GMM114,Equações Diferenciais Ordinárias,3,2,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GMM161,Cálculo C,3,2,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,NFM1875,Projetos de Extensão 1 em Física,3,2,False,none,none,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI151,Introdução à Termodinâmica Estatística,4,3,True,course_a_to_course_b,minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM161,Física Geral e Experimental III,4,3,True,course_a_to_course_b,minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM162,Aspectos Teóricos de Ensino de Física,4,3,True,course_a_to_course_b,strong,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GMM109,Álgebra Linear,4,3,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI119,Métodos Matemáticos,5,4,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM164,Física Geral e Experimental IV,5,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM213,Metodologia de Pesquisa,5,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,4,True,course_a_to_course_b,strong,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,True,course_a_to_course_b,strong,no,no
+GFM156,Introdução à Licenciatura em Física A,1,NFM1876,Projetos de Extensão 2 em Física,5,4,False,none,none,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,TFM1817,TCC 1 - Física,5,4,False,none,none,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI111,Mecânica Teórica,6,5,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI149,Teoria Atômica e Estrutura da Matéria,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,5,True,course_a_to_course_b,strong,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM249,Educação Ambiental,6,5,True,course_a_to_course_b,strong,no,no
+GFM156,Introdução à Licenciatura em Física A,1,TFM1818,TCC 2 - Física,6,5,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI112,Teoria Eletromagnética,7,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,True,course_a_to_course_b,strong,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,TFM1819,TCC 3 - Física,7,6,False,none,none,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFI114,Mecânica Quântica I,8,7,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,7,True,course_a_to_course_b,strong,yes,no
+GFM156,Introdução à Licenciatura em Física A,1,GFM252,História e Filosofia no Ensino de Ciências,8,7,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM210,Introdução à Astronomia,1,GDE120,Psicologia da Educação I,2,1,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM158,Física Geral e Experimental I,2,1,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM212,Educação e Gestão nos Processos Inclusivos,2,1,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GMM160,Cálculo B,2,1,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GPE106,Língua Brasileira de Sinais (Libras),2,1,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM159,Física Geral e Experimental II,3,2,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM211,Didática para o Ensino de Física e Matemática,3,2,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GMM114,Equações Diferenciais Ordinárias,3,2,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GMM161,Cálculo C,3,2,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,NFM1875,Projetos de Extensão 1 em Física,3,2,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFI151,Introdução à Termodinâmica Estatística,4,3,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM161,Física Geral e Experimental III,4,3,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM162,Aspectos Teóricos de Ensino de Física,4,3,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GMM109,Álgebra Linear,4,3,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFI119,Métodos Matemáticos,5,4,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM164,Física Geral e Experimental IV,5,4,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM213,Metodologia de Pesquisa,5,4,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,4,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,NFM1876,Projetos de Extensão 2 em Física,5,4,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,TFM1817,TCC 1 - Física,5,4,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFI111,Mecânica Teórica,6,5,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFI149,Teoria Atômica e Estrutura da Matéria,6,5,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,5,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM249,Educação Ambiental,6,5,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,TFM1818,TCC 2 - Física,6,5,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFI112,Teoria Eletromagnética,7,6,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,6,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,TFM1819,TCC 3 - Física,7,6,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFI114,Mecânica Quântica I,8,7,False,none,none,no,no
+GFM210,Introdução à Astronomia,1,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,7,False,none,none,yes,no
+GFM210,Introdução à Astronomia,1,GFM252,História e Filosofia no Ensino de Ciências,8,7,False,none,none,no,no
+GFM245,Mentoria I,1,GDE120,Psicologia da Educação I,2,1,False,none,none,no,no
+GFM245,Mentoria I,1,GFM158,Física Geral e Experimental I,2,1,False,none,none,no,no
+GFM245,Mentoria I,1,GFM212,Educação e Gestão nos Processos Inclusivos,2,1,False,none,none,no,no
+GFM245,Mentoria I,1,GMM160,Cálculo B,2,1,False,none,none,no,no
+GFM245,Mentoria I,1,GPE106,Língua Brasileira de Sinais (Libras),2,1,False,none,none,no,no
+GFM245,Mentoria I,1,GFM159,Física Geral e Experimental II,3,2,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM211,Didática para o Ensino de Física e Matemática,3,2,False,none,none,no,no
+GFM245,Mentoria I,1,GMM114,Equações Diferenciais Ordinárias,3,2,False,none,none,no,no
+GFM245,Mentoria I,1,GMM161,Cálculo C,3,2,False,none,none,no,no
+GFM245,Mentoria I,1,NFM1875,Projetos de Extensão 1 em Física,3,2,False,none,none,yes,no
+GFM245,Mentoria I,1,GFI151,Introdução à Termodinâmica Estatística,4,3,False,none,none,no,no
+GFM245,Mentoria I,1,GFM161,Física Geral e Experimental III,4,3,False,none,none,no,no
+GFM245,Mentoria I,1,GFM162,Aspectos Teóricos de Ensino de Física,4,3,False,none,none,no,no
+GFM245,Mentoria I,1,GMM109,Álgebra Linear,4,3,False,none,none,no,no
+GFM245,Mentoria I,1,GFI119,Métodos Matemáticos,5,4,False,none,none,no,no
+GFM245,Mentoria I,1,GFM164,Física Geral e Experimental IV,5,4,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM213,Metodologia de Pesquisa,5,4,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,4,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,False,none,none,no,no
+GFM245,Mentoria I,1,NFM1876,Projetos de Extensão 2 em Física,5,4,False,none,none,yes,no
+GFM245,Mentoria I,1,TFM1817,TCC 1 - Física,5,4,False,none,none,yes,no
+GFM245,Mentoria I,1,GFI111,Mecânica Teórica,6,5,False,none,none,no,no
+GFM245,Mentoria I,1,GFI149,Teoria Atômica e Estrutura da Matéria,6,5,False,none,none,no,no
+GFM245,Mentoria I,1,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,5,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM249,Educação Ambiental,6,5,False,none,none,no,no
+GFM245,Mentoria I,1,TFM1818,TCC 2 - Física,6,5,False,none,none,no,no
+GFM245,Mentoria I,1,GFI112,Teoria Eletromagnética,7,6,False,none,none,no,no
+GFM245,Mentoria I,1,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,6,False,none,none,no,no
+GFM245,Mentoria I,1,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,False,none,none,yes,no
+GFM245,Mentoria I,1,TFM1819,TCC 3 - Física,7,6,False,none,none,no,no
+GFM245,Mentoria I,1,GFI114,Mecânica Quântica I,8,7,False,none,none,no,no
+GFM245,Mentoria I,1,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,7,False,none,none,yes,no
+GFM245,Mentoria I,1,GFM252,História e Filosofia no Ensino de Ciências,8,7,False,none,none,no,no
+GMM159,Cálculo A,1,GDE120,Psicologia da Educação I,2,1,False,none,none,no,no
+GMM159,Cálculo A,1,GFM158,Física Geral e Experimental I,2,1,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,GFM212,Educação e Gestão nos Processos Inclusivos,2,1,False,none,none,no,no
+GMM159,Cálculo A,1,GMM160,Cálculo B,2,1,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,GPE106,Língua Brasileira de Sinais (Libras),2,1,False,none,none,no,no
+GMM159,Cálculo A,1,GFM159,Física Geral e Experimental II,3,2,True,course_a_to_course_b,minimum,yes,no
+GMM159,Cálculo A,1,GFM211,Didática para o Ensino de Física e Matemática,3,2,False,none,none,no,no
+GMM159,Cálculo A,1,GMM114,Equações Diferenciais Ordinárias,3,2,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,GMM161,Cálculo C,3,2,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,NFM1875,Projetos de Extensão 1 em Física,3,2,False,none,none,yes,no
+GMM159,Cálculo A,1,GFI151,Introdução à Termodinâmica Estatística,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM161,Física Geral e Experimental III,4,3,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,GFM162,Aspectos Teóricos de Ensino de Física,4,3,False,none,none,no,no
+GMM159,Cálculo A,1,GMM109,Álgebra Linear,4,3,True,course_a_to_course_b,minimum,no,no
+GMM159,Cálculo A,1,GFI119,Métodos Matemáticos,5,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM164,Física Geral e Experimental IV,5,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM159,Cálculo A,1,GFM213,Metodologia de Pesquisa,5,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM159,Cálculo A,1,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,4,False,none,none,yes,no
+GMM159,Cálculo A,1,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,False,none,none,no,no
+GMM159,Cálculo A,1,NFM1876,Projetos de Extensão 2 em Física,5,4,False,none,none,yes,no
+GMM159,Cálculo A,1,TFM1817,TCC 1 - Física,5,4,False,none,none,yes,no
+GMM159,Cálculo A,1,GFI111,Mecânica Teórica,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFI149,Teoria Atômica e Estrutura da Matéria,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,5,False,none,none,yes,no
+GMM159,Cálculo A,1,GFM249,Educação Ambiental,6,5,False,none,none,no,no
+GMM159,Cálculo A,1,TFM1818,TCC 2 - Física,6,5,False,none,none,no,no
+GMM159,Cálculo A,1,GFI112,Teoria Eletromagnética,7,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,False,none,none,yes,no
+GMM159,Cálculo A,1,TFM1819,TCC 3 - Física,7,6,False,none,none,no,no
+GMM159,Cálculo A,1,GFI114,Mecânica Quântica I,8,7,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM159,Cálculo A,1,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,7,False,none,none,yes,no
+GMM159,Cálculo A,1,GFM252,História e Filosofia no Ensino de Ciências,8,7,True,course_a_to_course_b,strong_and_minimum,no,no
+GPE101,Filosofia da Educação,1,GDE120,Psicologia da Educação I,2,1,True,course_a_to_course_b,minimum,no,no
+GPE101,Filosofia da Educação,1,GFM158,Física Geral e Experimental I,2,1,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM212,Educação e Gestão nos Processos Inclusivos,2,1,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GMM160,Cálculo B,2,1,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GPE106,Língua Brasileira de Sinais (Libras),2,1,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM159,Física Geral e Experimental II,3,2,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM211,Didática para o Ensino de Física e Matemática,3,2,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GMM114,Equações Diferenciais Ordinárias,3,2,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GMM161,Cálculo C,3,2,False,none,none,no,no
+GPE101,Filosofia da Educação,1,NFM1875,Projetos de Extensão 1 em Física,3,2,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFI151,Introdução à Termodinâmica Estatística,4,3,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM161,Física Geral e Experimental III,4,3,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM162,Aspectos Teóricos de Ensino de Física,4,3,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GMM109,Álgebra Linear,4,3,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFI119,Métodos Matemáticos,5,4,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM164,Física Geral e Experimental IV,5,4,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM213,Metodologia de Pesquisa,5,4,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,4,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,False,none,none,no,no
+GPE101,Filosofia da Educação,1,NFM1876,Projetos de Extensão 2 em Física,5,4,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,TFM1817,TCC 1 - Física,5,4,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFI111,Mecânica Teórica,6,5,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFI149,Teoria Atômica e Estrutura da Matéria,6,5,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,5,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM249,Educação Ambiental,6,5,False,none,none,no,no
+GPE101,Filosofia da Educação,1,TFM1818,TCC 2 - Física,6,5,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFI112,Teoria Eletromagnética,7,6,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,6,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,TFM1819,TCC 3 - Física,7,6,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFI114,Mecânica Quântica I,8,7,False,none,none,no,no
+GPE101,Filosofia da Educação,1,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,7,False,none,none,yes,no
+GPE101,Filosofia da Educação,1,GFM252,História e Filosofia no Ensino de Ciências,8,7,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM159,Física Geral e Experimental II,3,1,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM211,Didática para o Ensino de Física e Matemática,3,1,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GMM114,Equações Diferenciais Ordinárias,3,1,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GMM161,Cálculo C,3,1,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,NFM1875,Projetos de Extensão 1 em Física,3,1,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFI151,Introdução à Termodinâmica Estatística,4,2,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM161,Física Geral e Experimental III,4,2,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM162,Aspectos Teóricos de Ensino de Física,4,2,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GMM109,Álgebra Linear,4,2,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFI119,Métodos Matemáticos,5,3,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM164,Física Geral e Experimental IV,5,3,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM213,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,3,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,3,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,NFM1876,Projetos de Extensão 2 em Física,5,3,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,TFM1817,TCC 1 - Física,5,3,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFI111,Mecânica Teórica,6,4,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFI149,Teoria Atômica e Estrutura da Matéria,6,4,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,4,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM249,Educação Ambiental,6,4,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,TFM1818,TCC 2 - Física,6,4,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFI112,Teoria Eletromagnética,7,5,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,5,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,5,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,TFM1819,TCC 3 - Física,7,5,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFI114,Mecânica Quântica I,8,6,False,none,none,no,no
+GDE120,Psicologia da Educação I,2,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,False,none,none,yes,no
+GDE120,Psicologia da Educação I,2,GFM252,História e Filosofia no Ensino de Ciências,8,6,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFM159,Física Geral e Experimental II,3,1,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFM211,Didática para o Ensino de Física e Matemática,3,1,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GMM114,Equações Diferenciais Ordinárias,3,1,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GMM161,Cálculo C,3,1,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,NFM1875,Projetos de Extensão 1 em Física,3,1,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFI151,Introdução à Termodinâmica Estatística,4,2,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFM161,Física Geral e Experimental III,4,2,True,course_a_to_course_b,minimum,no,no
+GFM158,Física Geral e Experimental I,2,GFM162,Aspectos Teóricos de Ensino de Física,4,2,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GMM109,Álgebra Linear,4,2,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFI119,Métodos Matemáticos,5,3,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFM164,Física Geral e Experimental IV,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GFM158,Física Geral e Experimental I,2,GFM213,Metodologia de Pesquisa,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GFM158,Física Geral e Experimental I,2,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,3,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,3,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,NFM1876,Projetos de Extensão 2 em Física,5,3,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,TFM1817,TCC 1 - Física,5,3,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFI111,Mecânica Teórica,6,4,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFI149,Teoria Atômica e Estrutura da Matéria,6,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM158,Física Geral e Experimental I,2,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,4,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFM249,Educação Ambiental,6,4,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,TFM1818,TCC 2 - Física,6,4,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFI112,Teoria Eletromagnética,7,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM158,Física Geral e Experimental I,2,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM158,Física Geral e Experimental I,2,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,5,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,TFM1819,TCC 3 - Física,7,5,False,none,none,no,no
+GFM158,Física Geral e Experimental I,2,GFI114,Mecânica Quântica I,8,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM158,Física Geral e Experimental I,2,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,False,none,none,yes,no
+GFM158,Física Geral e Experimental I,2,GFM252,História e Filosofia no Ensino de Ciências,8,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM159,Física Geral e Experimental II,3,1,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM211,Didática para o Ensino de Física e Matemática,3,1,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GMM114,Equações Diferenciais Ordinárias,3,1,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GMM161,Cálculo C,3,1,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,NFM1875,Projetos de Extensão 1 em Física,3,1,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI151,Introdução à Termodinâmica Estatística,4,2,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM161,Física Geral e Experimental III,4,2,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM162,Aspectos Teóricos de Ensino de Física,4,2,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GMM109,Álgebra Linear,4,2,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI119,Métodos Matemáticos,5,3,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM164,Física Geral e Experimental IV,5,3,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM213,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,3,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,3,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,NFM1876,Projetos de Extensão 2 em Física,5,3,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,TFM1817,TCC 1 - Física,5,3,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI111,Mecânica Teórica,6,4,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI149,Teoria Atômica e Estrutura da Matéria,6,4,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,4,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM249,Educação Ambiental,6,4,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,TFM1818,TCC 2 - Física,6,4,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI112,Teoria Eletromagnética,7,5,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,5,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,5,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,TFM1819,TCC 3 - Física,7,5,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFI114,Mecânica Quântica I,8,6,False,none,none,no,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,False,none,none,yes,no
+GFM212,Educação e Gestão nos Processos Inclusivos,2,GFM252,História e Filosofia no Ensino de Ciências,8,6,False,none,none,no,no
+GMM160,Cálculo B,2,GFM159,Física Geral e Experimental II,3,1,False,none,none,yes,no
+GMM160,Cálculo B,2,GFM211,Didática para o Ensino de Física e Matemática,3,1,False,none,none,no,no
+GMM160,Cálculo B,2,GMM114,Equações Diferenciais Ordinárias,3,1,True,course_a_to_course_b,minimum,no,no
+GMM160,Cálculo B,2,GMM161,Cálculo C,3,1,True,course_a_to_course_b,minimum,no,no
+GMM160,Cálculo B,2,NFM1875,Projetos de Extensão 1 em Física,3,1,False,none,none,yes,no
+GMM160,Cálculo B,2,GFI151,Introdução à Termodinâmica Estatística,4,2,True,course_a_to_course_b,strong,no,no
+GMM160,Cálculo B,2,GFM161,Física Geral e Experimental III,4,2,True,course_a_to_course_b,minimum,no,no
+GMM160,Cálculo B,2,GFM162,Aspectos Teóricos de Ensino de Física,4,2,False,none,none,no,no
+GMM160,Cálculo B,2,GMM109,Álgebra Linear,4,2,True,course_a_to_course_b,minimum,no,no
+GMM160,Cálculo B,2,GFI119,Métodos Matemáticos,5,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFM164,Física Geral e Experimental IV,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM160,Cálculo B,2,GFM213,Metodologia de Pesquisa,5,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM160,Cálculo B,2,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,3,False,none,none,yes,no
+GMM160,Cálculo B,2,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,3,False,none,none,no,no
+GMM160,Cálculo B,2,NFM1876,Projetos de Extensão 2 em Física,5,3,False,none,none,yes,no
+GMM160,Cálculo B,2,TFM1817,TCC 1 - Física,5,3,False,none,none,yes,no
+GMM160,Cálculo B,2,GFI111,Mecânica Teórica,6,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFI149,Teoria Atômica e Estrutura da Matéria,6,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,4,False,none,none,yes,no
+GMM160,Cálculo B,2,GFM249,Educação Ambiental,6,4,False,none,none,no,no
+GMM160,Cálculo B,2,TFM1818,TCC 2 - Física,6,4,False,none,none,no,no
+GMM160,Cálculo B,2,GFI112,Teoria Eletromagnética,7,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,5,False,none,none,yes,no
+GMM160,Cálculo B,2,TFM1819,TCC 3 - Física,7,5,False,none,none,no,no
+GMM160,Cálculo B,2,GFI114,Mecânica Quântica I,8,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM160,Cálculo B,2,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,False,none,none,yes,no
+GMM160,Cálculo B,2,GFM252,História e Filosofia no Ensino de Ciências,8,6,True,course_a_to_course_b,strong_and_minimum,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM159,Física Geral e Experimental II,3,1,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM211,Didática para o Ensino de Física e Matemática,3,1,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GMM114,Equações Diferenciais Ordinárias,3,1,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GMM161,Cálculo C,3,1,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,NFM1875,Projetos de Extensão 1 em Física,3,1,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI151,Introdução à Termodinâmica Estatística,4,2,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM161,Física Geral e Experimental III,4,2,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM162,Aspectos Teóricos de Ensino de Física,4,2,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GMM109,Álgebra Linear,4,2,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI119,Métodos Matemáticos,5,3,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM164,Física Geral e Experimental IV,5,3,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM213,Metodologia de Pesquisa,5,3,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,3,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,3,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,NFM1876,Projetos de Extensão 2 em Física,5,3,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,TFM1817,TCC 1 - Física,5,3,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI111,Mecânica Teórica,6,4,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI149,Teoria Atômica e Estrutura da Matéria,6,4,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,4,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM249,Educação Ambiental,6,4,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,TFM1818,TCC 2 - Física,6,4,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI112,Teoria Eletromagnética,7,5,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,5,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,5,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,TFM1819,TCC 3 - Física,7,5,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFI114,Mecânica Quântica I,8,6,False,none,none,no,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,False,none,none,yes,no
+GPE106,Língua Brasileira de Sinais (Libras),2,GFM252,História e Filosofia no Ensino de Ciências,8,6,False,none,none,no,no
+GFM159,Física Geral e Experimental II,3,GFI151,Introdução à Termodinâmica Estatística,4,1,True,course_a_to_course_b,minimum,yes,no
+GFM159,Física Geral e Experimental II,3,GFM161,Física Geral e Experimental III,4,1,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM162,Aspectos Teóricos de Ensino de Física,4,1,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GMM109,Álgebra Linear,4,1,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFI119,Métodos Matemáticos,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM164,Física Geral e Experimental IV,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM213,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,NFM1876,Projetos de Extensão 2 em Física,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,TFM1817,TCC 1 - Física,5,2,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFI111,Mecânica Teórica,6,3,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFI149,Teoria Atômica e Estrutura da Matéria,6,3,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,3,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM249,Educação Ambiental,6,3,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,TFM1818,TCC 2 - Física,6,3,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFI112,Teoria Eletromagnética,7,4,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,4,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,TFM1819,TCC 3 - Física,7,4,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFI114,Mecânica Quântica I,8,5,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,5,False,none,none,yes,no
+GFM159,Física Geral e Experimental II,3,GFM252,História e Filosofia no Ensino de Ciências,8,5,False,none,none,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI151,Introdução à Termodinâmica Estatística,4,1,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM161,Física Geral e Experimental III,4,1,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM162,Aspectos Teóricos de Ensino de Física,4,1,True,course_a_to_course_b,strong,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GMM109,Álgebra Linear,4,1,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI119,Métodos Matemáticos,5,2,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM164,Física Geral e Experimental IV,5,2,False,none,none,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM213,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,2,True,course_a_to_course_b,strong,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,2,True,course_a_to_course_b,strong,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,NFM1876,Projetos de Extensão 2 em Física,5,2,False,none,none,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,TFM1817,TCC 1 - Física,5,2,False,none,none,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI111,Mecânica Teórica,6,3,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI149,Teoria Atômica e Estrutura da Matéria,6,3,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,3,True,course_a_to_course_b,strong,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM249,Educação Ambiental,6,3,True,course_a_to_course_b,strong,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,TFM1818,TCC 2 - Física,6,3,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI112,Teoria Eletromagnética,7,4,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,4,True,course_a_to_course_b,strong,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,TFM1819,TCC 3 - Física,7,4,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFI114,Mecânica Quântica I,8,5,False,none,none,no,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,5,True,course_a_to_course_b,strong,yes,no
+GFM211,Didática para o Ensino de Física e Matemática,3,GFM252,História e Filosofia no Ensino de Ciências,8,5,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI151,Introdução à Termodinâmica Estatística,4,1,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM161,Física Geral e Experimental III,4,1,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM162,Aspectos Teóricos de Ensino de Física,4,1,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GMM109,Álgebra Linear,4,1,True,course_a_to_course_b,minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI119,Métodos Matemáticos,5,2,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM164,Física Geral e Experimental IV,5,2,True,course_a_to_course_b,minimum,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM213,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,2,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,2,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,NFM1876,Projetos de Extensão 2 em Física,5,2,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,TFM1817,TCC 1 - Física,5,2,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI111,Mecânica Teórica,6,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI149,Teoria Atômica e Estrutura da Matéria,6,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,3,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM249,Educação Ambiental,6,3,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,TFM1818,TCC 2 - Física,6,3,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI112,Teoria Eletromagnética,7,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,True,course_a_to_course_b,minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,4,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,TFM1819,TCC 3 - Física,7,4,False,none,none,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFI114,Mecânica Quântica I,8,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,5,False,none,none,yes,no
+GMM114,Equações Diferenciais Ordinárias,3,GFM252,História e Filosofia no Ensino de Ciências,8,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM161,Cálculo C,3,GFI151,Introdução à Termodinâmica Estatística,4,1,False,none,none,no,no
+GMM161,Cálculo C,3,GFM161,Física Geral e Experimental III,4,1,True,course_a_to_course_b,minimum,no,no
+GMM161,Cálculo C,3,GFM162,Aspectos Teóricos de Ensino de Física,4,1,False,none,none,no,no
+GMM161,Cálculo C,3,GMM109,Álgebra Linear,4,1,False,none,none,no,no
+GMM161,Cálculo C,3,GFI119,Métodos Matemáticos,5,2,True,course_a_to_course_b,strong,no,no
+GMM161,Cálculo C,3,GFM164,Física Geral e Experimental IV,5,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM161,Cálculo C,3,GFM213,Metodologia de Pesquisa,5,2,True,course_a_to_course_b,strong_and_minimum,yes,no
+GMM161,Cálculo C,3,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,2,False,none,none,yes,no
+GMM161,Cálculo C,3,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,2,False,none,none,no,no
+GMM161,Cálculo C,3,NFM1876,Projetos de Extensão 2 em Física,5,2,False,none,none,yes,no
+GMM161,Cálculo C,3,TFM1817,TCC 1 - Física,5,2,False,none,none,yes,no
+GMM161,Cálculo C,3,GFI111,Mecânica Teórica,6,3,True,course_a_to_course_b,strong,no,no
+GMM161,Cálculo C,3,GFI149,Teoria Atômica e Estrutura da Matéria,6,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM161,Cálculo C,3,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,3,False,none,none,yes,no
+GMM161,Cálculo C,3,GFM249,Educação Ambiental,6,3,False,none,none,no,no
+GMM161,Cálculo C,3,TFM1818,TCC 2 - Física,6,3,False,none,none,no,no
+GMM161,Cálculo C,3,GFI112,Teoria Eletromagnética,7,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM161,Cálculo C,3,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM161,Cálculo C,3,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,4,False,none,none,yes,no
+GMM161,Cálculo C,3,TFM1819,TCC 3 - Física,7,4,False,none,none,no,no
+GMM161,Cálculo C,3,GFI114,Mecânica Quântica I,8,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GMM161,Cálculo C,3,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,5,False,none,none,yes,no
+GMM161,Cálculo C,3,GFM252,História e Filosofia no Ensino de Ciências,8,5,True,course_a_to_course_b,strong_and_minimum,no,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI151,Introdução à Termodinâmica Estatística,4,1,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM161,Física Geral e Experimental III,4,1,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM162,Aspectos Teóricos de Ensino de Física,4,1,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GMM109,Álgebra Linear,4,1,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI119,Métodos Matemáticos,5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM164,Física Geral e Experimental IV,5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM213,Metodologia de Pesquisa,5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,NFM1876,Projetos de Extensão 2 em Física,5,2,True,course_a_to_course_b,strong,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,TFM1817,TCC 1 - Física,5,2,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI111,Mecânica Teórica,6,3,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI149,Teoria Atômica e Estrutura da Matéria,6,3,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,3,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM249,Educação Ambiental,6,3,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,TFM1818,TCC 2 - Física,6,3,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI112,Teoria Eletromagnética,7,4,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,4,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,TFM1819,TCC 3 - Física,7,4,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFI114,Mecânica Quântica I,8,5,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,5,False,none,none,yes,no
+NFM1875,Projetos de Extensão 1 em Física,3,GFM252,História e Filosofia no Ensino de Ciências,8,5,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFI119,Métodos Matemáticos,5,1,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM164,Física Geral e Experimental IV,5,1,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM213,Metodologia de Pesquisa,5,1,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,1,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,1,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,NFM1876,Projetos de Extensão 2 em Física,5,1,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,TFM1817,TCC 1 - Física,5,1,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFI111,Mecânica Teórica,6,2,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFI149,Teoria Atômica e Estrutura da Matéria,6,2,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,2,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM249,Educação Ambiental,6,2,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,TFM1818,TCC 2 - Física,6,2,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFI112,Teoria Eletromagnética,7,3,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,3,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,3,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,TFM1819,TCC 3 - Física,7,3,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFI114,Mecânica Quântica I,8,4,False,none,none,no,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,4,False,none,none,yes,no
+GFI151,Introdução à Termodinâmica Estatística,4,GFM252,História e Filosofia no Ensino de Ciências,8,4,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,GFI119,Métodos Matemáticos,5,1,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,GFM164,Física Geral e Experimental IV,5,1,True,course_a_to_course_b,strong,yes,no
+GFM161,Física Geral e Experimental III,4,GFM213,Metodologia de Pesquisa,5,1,True,course_a_to_course_b,strong,yes,no
+GFM161,Física Geral e Experimental III,4,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,1,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,1,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,NFM1876,Projetos de Extensão 2 em Física,5,1,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,TFM1817,TCC 1 - Física,5,1,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,GFI111,Mecânica Teórica,6,2,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,GFI149,Teoria Atômica e Estrutura da Matéria,6,2,True,course_a_to_course_b,strong,no,no
+GFM161,Física Geral e Experimental III,4,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,2,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,GFM249,Educação Ambiental,6,2,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,TFM1818,TCC 2 - Física,6,2,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,GFI112,Teoria Eletromagnética,7,3,True,course_a_to_course_b,strong,no,no
+GFM161,Física Geral e Experimental III,4,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GFM161,Física Geral e Experimental III,4,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,3,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,TFM1819,TCC 3 - Física,7,3,False,none,none,no,no
+GFM161,Física Geral e Experimental III,4,GFI114,Mecânica Quântica I,8,4,True,course_a_to_course_b,strong,no,no
+GFM161,Física Geral e Experimental III,4,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,4,False,none,none,yes,no
+GFM161,Física Geral e Experimental III,4,GFM252,História e Filosofia no Ensino de Ciências,8,4,True,course_a_to_course_b,strong,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFI119,Métodos Matemáticos,5,1,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM164,Física Geral e Experimental IV,5,1,False,none,none,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM213,Metodologia de Pesquisa,5,1,False,none,none,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,1,True,course_a_to_course_b,strong,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,1,True,course_a_to_course_b,strong,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,NFM1876,Projetos de Extensão 2 em Física,5,1,False,none,none,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,TFM1817,TCC 1 - Física,5,1,False,none,none,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFI111,Mecânica Teórica,6,2,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFI149,Teoria Atômica e Estrutura da Matéria,6,2,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,2,True,course_a_to_course_b,strong,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM249,Educação Ambiental,6,2,True,course_a_to_course_b,strong,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,TFM1818,TCC 2 - Física,6,2,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFI112,Teoria Eletromagnética,7,3,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,3,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,3,True,course_a_to_course_b,strong,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,TFM1819,TCC 3 - Física,7,3,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFI114,Mecânica Quântica I,8,4,False,none,none,no,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,4,True,course_a_to_course_b,strong,yes,no
+GFM162,Aspectos Teóricos de Ensino de Física,4,GFM252,História e Filosofia no Ensino de Ciências,8,4,False,none,none,no,no
+GMM109,Álgebra Linear,4,GFI119,Métodos Matemáticos,5,1,True,course_a_to_course_b,strong,no,no
+GMM109,Álgebra Linear,4,GFM164,Física Geral e Experimental IV,5,1,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFM213,Metodologia de Pesquisa,5,1,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,1,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,1,False,none,none,no,no
+GMM109,Álgebra Linear,4,NFM1876,Projetos de Extensão 2 em Física,5,1,False,none,none,yes,no
+GMM109,Álgebra Linear,4,TFM1817,TCC 1 - Física,5,1,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFI111,Mecânica Teórica,6,2,True,course_a_to_course_b,strong,no,no
+GMM109,Álgebra Linear,4,GFI149,Teoria Atômica e Estrutura da Matéria,6,2,False,none,none,no,no
+GMM109,Álgebra Linear,4,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,2,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFM249,Educação Ambiental,6,2,False,none,none,no,no
+GMM109,Álgebra Linear,4,TFM1818,TCC 2 - Física,6,2,False,none,none,no,no
+GMM109,Álgebra Linear,4,GFI112,Teoria Eletromagnética,7,3,True,course_a_to_course_b,strong,no,no
+GMM109,Álgebra Linear,4,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,3,False,none,none,no,no
+GMM109,Álgebra Linear,4,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,3,False,none,none,yes,no
+GMM109,Álgebra Linear,4,TFM1819,TCC 3 - Física,7,3,False,none,none,no,no
+GMM109,Álgebra Linear,4,GFI114,Mecânica Quântica I,8,4,True,course_a_to_course_b,strong,no,no
+GMM109,Álgebra Linear,4,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,4,False,none,none,yes,no
+GMM109,Álgebra Linear,4,GFM252,História e Filosofia no Ensino de Ciências,8,4,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,GFI111,Mecânica Teórica,6,1,True,course_a_to_course_b,strong,no,no
+GFI119,Métodos Matemáticos,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+GFI119,Métodos Matemáticos,5,GFM249,Educação Ambiental,6,1,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,TFM1818,TCC 2 - Física,6,1,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,GFI112,Teoria Eletromagnética,7,2,True,course_a_to_course_b,strong,no,no
+GFI119,Métodos Matemáticos,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+GFI119,Métodos Matemáticos,5,TFM1819,TCC 3 - Física,7,2,False,none,none,no,no
+GFI119,Métodos Matemáticos,5,GFI114,Mecânica Quântica I,8,3,True,course_a_to_course_b,strong,no,no
+GFI119,Métodos Matemáticos,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+GFI119,Métodos Matemáticos,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,no,no
+GFM164,Física Geral e Experimental IV,5,GFI111,Mecânica Teórica,6,1,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,True,course_a_to_course_b,strong,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM249,Educação Ambiental,6,1,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,TFM1818,TCC 2 - Física,6,1,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFI112,Teoria Eletromagnética,7,2,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,True,course_a_to_course_b,minimum,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,TFM1819,TCC 3 - Física,7,2,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFI114,Mecânica Quântica I,8,3,True,course_a_to_course_b,strong,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+GFM164,Física Geral e Experimental IV,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,True,course_a_to_course_b,strong,yes,no
+GFM213,Metodologia de Pesquisa,5,GFI111,Mecânica Teórica,6,1,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM249,Educação Ambiental,6,1,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,TFM1818,TCC 2 - Física,6,1,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFI112,Teoria Eletromagnética,7,2,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,TFM1819,TCC 3 - Física,7,2,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFI114,Mecânica Quântica I,8,3,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+GFM213,Metodologia de Pesquisa,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFI111,Mecânica Teórica,6,1,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,True,course_a_to_course_b,strong,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM249,Educação Ambiental,6,1,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,TFM1818,TCC 2 - Física,6,1,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFI112,Teoria Eletromagnética,7,2,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,True,course_a_to_course_b,strong,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,TFM1819,TCC 3 - Física,7,2,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFI114,Mecânica Quântica I,8,3,False,none,none,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,True,course_a_to_course_b,strong,yes,no
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,yes,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFI111,Mecânica Teórica,6,1,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM249,Educação Ambiental,6,1,True,course_a_to_course_b,strong,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,TFM1818,TCC 2 - Física,6,1,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFI112,Teoria Eletromagnética,7,2,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,TFM1819,TCC 3 - Física,7,2,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFI114,Mecânica Quântica I,8,3,False,none,none,no,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,no,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFI111,Mecânica Teórica,6,1,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM249,Educação Ambiental,6,1,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,TFM1818,TCC 2 - Física,6,1,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFI112,Teoria Eletromagnética,7,2,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,TFM1819,TCC 3 - Física,7,2,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFI114,Mecânica Quântica I,8,3,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+NFM1876,Projetos de Extensão 2 em Física,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFI111,Mecânica Teórica,6,1,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFI149,Teoria Atômica e Estrutura da Matéria,6,1,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,1,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM249,Educação Ambiental,6,1,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,TFM1818,TCC 2 - Física,6,1,True,course_a_to_course_b,strong,yes,no
+TFM1817,TCC 1 - Física,5,GFI112,Teoria Eletromagnética,7,2,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,2,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,TFM1819,TCC 3 - Física,7,2,True,course_a_to_course_b,strong,yes,no
+TFM1817,TCC 1 - Física,5,GFI114,Mecânica Quântica I,8,3,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,3,False,none,none,yes,no
+TFM1817,TCC 1 - Física,5,GFM252,História e Filosofia no Ensino de Ciências,8,3,False,none,none,yes,no
+GFI111,Mecânica Teórica,6,GFI112,Teoria Eletromagnética,7,1,False,none,none,no,no
+GFI111,Mecânica Teórica,6,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,False,none,none,no,no
+GFI111,Mecânica Teórica,6,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,1,False,none,none,yes,no
+GFI111,Mecânica Teórica,6,TFM1819,TCC 3 - Física,7,1,False,none,none,no,no
+GFI111,Mecânica Teórica,6,GFI114,Mecânica Quântica I,8,2,True,course_a_to_course_b,strong,no,no
+GFI111,Mecânica Teórica,6,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,False,none,none,yes,no
+GFI111,Mecânica Teórica,6,GFM252,História e Filosofia no Ensino de Ciências,8,2,False,none,none,no,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFI112,Teoria Eletromagnética,7,1,False,none,none,no,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,False,none,none,no,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,1,False,none,none,yes,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,TFM1819,TCC 3 - Física,7,1,False,none,none,no,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFI114,Mecânica Quântica I,8,2,True,course_a_to_course_b,strong,no,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,False,none,none,yes,no
+GFI149,Teoria Atômica e Estrutura da Matéria,6,GFM252,História e Filosofia no Ensino de Ciências,8,2,False,none,none,no,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFI112,Teoria Eletromagnética,7,1,False,none,none,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,False,none,none,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,1,True,course_a_to_course_b,strong,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,TFM1819,TCC 3 - Física,7,1,False,none,none,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFI114,Mecânica Quântica I,8,2,False,none,none,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,True,course_a_to_course_b,strong,yes,no
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,GFM252,História e Filosofia no Ensino de Ciências,8,2,False,none,none,yes,no
+GFM249,Educação Ambiental,6,GFI112,Teoria Eletromagnética,7,1,False,none,none,no,no
+GFM249,Educação Ambiental,6,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,False,none,none,no,no
+GFM249,Educação Ambiental,6,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,1,False,none,none,yes,no
+GFM249,Educação Ambiental,6,TFM1819,TCC 3 - Física,7,1,False,none,none,no,no
+GFM249,Educação Ambiental,6,GFI114,Mecânica Quântica I,8,2,False,none,none,no,no
+GFM249,Educação Ambiental,6,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,False,none,none,yes,no
+GFM249,Educação Ambiental,6,GFM252,História e Filosofia no Ensino de Ciências,8,2,False,none,none,no,no
+TFM1818,TCC 2 - Física,6,GFI112,Teoria Eletromagnética,7,1,False,none,none,no,no
+TFM1818,TCC 2 - Física,6,GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,False,none,none,no,no
+TFM1818,TCC 2 - Física,6,GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,1,False,none,none,yes,no
+TFM1818,TCC 2 - Física,6,TFM1819,TCC 3 - Física,7,1,True,course_a_to_course_b,strong,no,no
+TFM1818,TCC 2 - Física,6,GFI114,Mecânica Quântica I,8,2,False,none,none,no,no
+TFM1818,TCC 2 - Física,6,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,False,none,none,yes,no
+TFM1818,TCC 2 - Física,6,GFM252,História e Filosofia no Ensino de Ciências,8,2,False,none,none,no,no
+GFI112,Teoria Eletromagnética,7,GFI114,Mecânica Quântica I,8,1,False,none,none,no,no
+GFI112,Teoria Eletromagnética,7,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,1,False,none,none,yes,no
+GFI112,Teoria Eletromagnética,7,GFM252,História e Filosofia no Ensino de Ciências,8,1,False,none,none,no,no
+GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,GFI114,Mecânica Quântica I,8,1,False,none,none,no,no
+GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,1,False,none,none,yes,no
+GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,GFM252,História e Filosofia no Ensino de Ciências,8,1,False,none,none,no,no
+GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,GFI114,Mecânica Quântica I,8,1,False,none,none,yes,no
+GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,1,False,none,none,yes,no
+GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,GFM252,História e Filosofia no Ensino de Ciências,8,1,False,none,none,yes,no
+TFM1819,TCC 3 - Física,7,GFI114,Mecânica Quântica I,8,1,False,none,none,no,no
+TFM1819,TCC 3 - Física,7,GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,1,False,none,none,yes,no
+TFM1819,TCC 3 - Física,7,GFM252,História e Filosofia no Ensino de Ciências,8,1,False,none,none,no,no

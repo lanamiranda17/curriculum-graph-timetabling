@@ -1,0 +1,9 @@
+{
+  "curso": "G014",
+  "base_curricular": "2023/01",
+  "excluir": [
+    "TCC1448"
+  ],
+  "pdf_sha256": "be17ae62b5455a01d135c966d86ab871e0bbefb67e31346a44f3a52d9d6337b1",
+  "fonte_criticidade": "15279cacc8d39325cbbe946f80bbb40766a38cc8741c702e06def9aa97cc54e9"
+}

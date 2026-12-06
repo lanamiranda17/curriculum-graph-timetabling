@@ -1,0 +1,38 @@
+﻿course_code,course_name,recommended_semester,credits,theoretical_hours,practical_hours,minimum_percentage,strong_prerequisite,minimum_prerequisite,corequisite,total_hours
+GAC124,Introdução aos Algoritmos,1,6,0,102,,,,,102
+GAE325,Administração aplicada a Sistemas de Informação,1,4,68,0,,,,,68
+GAT136,Introdução aos Sistemas Digitais,1,4,68,0,,,,,68
+GCC241,Introdução a Computação,1,2,34,0,,,,,34
+GMM126,Funções Elementares,1,4,68,0,,,,,68
+GAC125,Introdução à Programação Orientada a Objetos,2,4,0,68,,GAC124,,,68
+GAE117,Administração Estratégica,2,4,34,34,,,,,68
+GCC174,Sistemas de Informação,2,4,68,0,,,,,68
+GES107,Estatística Aplicada,2,4,68,0,,,GMM126,,68
+GMM135,Matemática Discreta,2,4,68,0,,,,,68
+GAC108,Estruturas de Dados,3,6,68,34,,GAC125,,,102
+GAE108,Teoria Econômica,3,4,68,0,,,,,68
+GCC194,Arquitetura de Computadores,3,4,68,0,,GAT136,GAC124,,68
+GCC263,Introdução a Sistemas de Banco de Dados,3,4,0,68,,,,,68
+GCC265,Mentoria Acadêmica I,3,2,34,0,,,,,34
+GGA133,"Organizações, Sistemas e Métodos",3,2,34,0,,,,,34
+GCC116,Sistemas Operacionais,4,4,68,0,,GCC194,,,68
+GCC125,Redes de Computadores,4,4,68,0,,,GCC194,,68
+GCC176,Gestão de Tecnologia da Informação,4,4,68,0,,"GCC174, GAE117",,,68
+GCC188,Engenharia de Software,4,4,68,0,,,,GCC263,68
+GCC219,Interação Humano-Computador,4,4,68,0,,,,,68
+GCC129,Sistemas Distribuídos,5,4,68,0,,GCC116,,,68
+GCC137,Empreendedorismo em Sistemas de Informação,5,4,68,0,,GCC174,,,68
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,68,0,,GCC263,GAC108,,68
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,68,0,,,,,68
+GCC262,Grafos e suas Aplicações,5,4,68,0,,GAC108,,,68
+GAC116,Programação WEB,6,4,0,68,,,"GCC125, GCC188",,68
+GCC128,Inteligência Artificial,6,4,68,0,,GAC108,,,68
+GCC135,Gerência de Projetos de Software,6,4,68,0,,GCC188,,,68
+GCC244,Processos de Software,6,4,68,0,,GCC188,,,68
+GCC253,Complexidade e Projetos de Algoritmos,6,4,68,0,,"GMM135, GMM126, GCC262",,,68
+GCC220,Metodologia de Pesquisa,7,4,68,0,50,,,,68
+GCC243,Qualidade de Software,7,4,68,0,,GCC188,,,68
+GCC266,Mentoria Acadêmica II,7,2,34,0,40,,,,34
+GCC267,Projeto Integrador I,7,4,68,0,,,,GCC188,68
+GCC222,"Ética, Computador e Sociedade",8,4,68,0,40,,,,68
+TCC1448,Estágio Supervisionado/TCC,8,0,0,340,60,,,,340

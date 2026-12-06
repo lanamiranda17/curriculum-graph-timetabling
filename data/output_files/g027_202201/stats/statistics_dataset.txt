@@ -1,0 +1,172 @@
+=== ESTATÍSTICAS DO CONJUNTO DE DADOS ===
+Número de disciplinas: 53
+Número de relações de pré-requisito: 36
+O grafo de pré-requisitos é acíclico? Sim
+
+Disciplinas por período:
+1º período: 5
+2º período: 6
+3º período: 6
+4º período: 5
+5º período: 5
+6º período: 5
+7º período: 5
+8º período: 5
+9º período: 5
+10º período: 6
+
+Disciplinas ordenadas por número de dependentes diretos:
+GDI101: 4
+GDI109: 3
+GDI107: 3
+GDI114: 3
+GDI124: 3
+GCH238: 2
+GDI108: 2
+GDI120: 2
+GDI113: 2
+PRG271: 2
+GDI105: 1
+GDI106: 1
+GDI175: 1
+GDI111: 1
+GDI126: 1
+GDI122: 1
+GDI123: 1
+GDI128: 1
+GDI129: 1
+GDI137: 1
+
+Disciplinas sem dependentes diretos:
+GCH102
+GCH225
+GEL234
+GAE247
+GDI262
+GCH228
+GDI112
+GDI156
+GDI118
+GDI138
+GDI117
+GDI157
+GDI176
+GDI263
+GDI131
+GDI130
+GDI134
+GDI161
+GDI165
+GDI264
+GDI132
+GDI162
+GDI121
+GDI141
+GDI163
+GDI265
+PRG272
+GDI116
+GDI142
+GDI143
+GDI177
+GDI266
+PRG727
+
+Disciplinas ordenadas por número de pré-requisitos:
+GDI266: 2
+GDI105: 1
+GDI106: 1
+GDI109: 1
+GDI107: 1
+GDI108: 1
+GDI112: 1
+GDI120: 1
+GDI111: 1
+GDI114: 1
+GDI118: 1
+GDI124: 1
+GDI138: 1
+GDI117: 1
+GDI176: 1
+GDI263: 1
+GDI122: 1
+GDI123: 1
+GDI129: 1
+GDI131: 1
+GDI130: 1
+GDI134: 1
+GDI161: 1
+GDI165: 1
+GDI264: 1
+GDI132: 1
+GDI137: 1
+GDI162: 1
+PRG271: 1
+GDI121: 1
+GDI141: 1
+PRG272: 1
+GDI142: 1
+GDI177: 1
+PRG727: 1
+
+Disciplinas sem pré-requisitos:
+GCH102
+GCH225
+GCH238
+GDI101
+GEL234
+GAE247
+GDI175
+GDI262
+GCH228
+GDI156
+GDI126
+GDI157
+GDI128
+GDI113
+GDI163
+GDI265
+GDI116
+GDI143
+
+Disciplinas isoladas no grafo:
+GCH102
+GCH225
+GEL234
+GAE247
+GDI262
+GCH228
+GDI156
+GDI157
+GDI163
+GDI265
+GDI116
+GDI143
+
+Densidade do grafo: 0.0131
+
+Disciplinas ordenadas por criticidade estrutural:
+GDI101: 19
+GCH238: 10
+GDI105: 8
+GDI108: 7
+GDI106: 6
+GDI120: 6
+GDI107: 5
+GDI114: 4
+GDI109: 3
+GDI175: 3
+GDI124: 3
+GDI113: 2
+PRG271: 2
+GDI111: 1
+GDI126: 1
+GDI122: 1
+GDI123: 1
+GDI128: 1
+GDI129: 1
+GDI137: 1
+
+Total de créditos das disciplinas obrigatórias: 194
+
+Carga horária total das disciplinas obrigatórias: 3298 horas

@@ -1,0 +1,806 @@
+﻿course_a_code,course_a_name,course_a_semester,course_b_code,course_b_name,course_b_semester,semester_distance,has_precedence,dependency_direction,precedence_type,corequisite_limitation,percentage_requirement_limitation
+GAP144,Fundamentos de Administração Pública,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP147,Modelos de Administração Pública,3,2,True,course_a_to_course_b,strong,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP130,Estratégia no Setor Público,4,3,True,course_a_to_course_b,strong,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAE260,Gestão de Serviços Públicos,6,5,True,course_a_to_course_b,minimum,no,no
+GAP144,Fundamentos de Administração Pública,1,GAE328,Elaboração de Projetos Públicos,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP153,Práticas em Administração Pública,7,6,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP144,Fundamentos de Administração Pública,1,GAP155,Estado e Políticas Públicas,7,6,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP144,Fundamentos de Administração Pública,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GAP144,Fundamentos de Administração Pública,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP147,Modelos de Administração Pública,3,2,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP130,Estratégia no Setor Público,4,3,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAE260,Gestão de Serviços Públicos,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAE328,Elaboração de Projetos Públicos,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP153,Práticas em Administração Pública,7,6,False,none,none,yes,no
+GAP145,Experiência Acadêmica,1,GAP155,Estado e Políticas Públicas,7,6,False,none,none,yes,no
+GAP145,Experiência Acadêmica,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GAP145,Experiência Acadêmica,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP147,Modelos de Administração Pública,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP130,Estratégia no Setor Público,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAE260,Gestão de Serviços Públicos,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAE328,Elaboração de Projetos Públicos,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP153,Práticas em Administração Pública,7,6,False,none,none,yes,no
+GCH102,Introdução à Filosofia,1,GAP155,Estado e Políticas Públicas,7,6,False,none,none,yes,no
+GCH102,Introdução à Filosofia,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GCH104,Sociologia,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GCH104,Sociologia,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GCH104,Sociologia,1,GAP147,Modelos de Administração Pública,3,2,False,none,none,no,no
+GCH104,Sociologia,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GCH104,Sociologia,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GCH104,Sociologia,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GCH104,Sociologia,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,False,none,none,no,no
+GCH104,Sociologia,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GCH104,Sociologia,1,GAP130,Estratégia no Setor Público,4,3,False,none,none,no,no
+GCH104,Sociologia,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GCH104,Sociologia,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GCH104,Sociologia,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GCH104,Sociologia,1,GAE260,Gestão de Serviços Públicos,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAE328,Elaboração de Projetos Públicos,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GCH104,Sociologia,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GCH104,Sociologia,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GCH104,Sociologia,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GCH104,Sociologia,1,GAP153,Práticas em Administração Pública,7,6,False,none,none,yes,no
+GCH104,Sociologia,1,GAP155,Estado e Políticas Públicas,7,6,False,none,none,yes,no
+GCH104,Sociologia,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,False,none,none,no,no
+GCH104,Sociologia,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GCH104,Sociologia,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GCH104,Sociologia,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP147,Modelos de Administração Pública,3,2,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP130,Estratégia no Setor Público,4,3,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAE260,Gestão de Serviços Públicos,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAE328,Elaboração de Projetos Públicos,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP153,Práticas em Administração Pública,7,6,False,none,none,yes,no
+GEL102,Leitura e Produção de Textos I,1,GAP155,Estado e Políticas Públicas,7,6,False,none,none,yes,no
+GEL102,Leitura e Produção de Textos I,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,True,course_a_to_course_b,strong,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GEL102,Leitura e Produção de Textos I,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP113,Introdução à Economia,2,1,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP139,Metodologia de Pesquisa,2,1,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,1,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GCH189,Ciências Políticas,2,1,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GDI158,Direito e Cidadania,2,1,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GES107,Estatística Aplicada,2,1,True,course_a_to_course_b,strong,no,no
+GMM101,Matemática Fundamental,1,GAP101,Contabilidade Geral,3,2,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP147,Modelos de Administração Pública,3,2,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP148,Ação Coletiva,3,2,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP149,Gestão Ambiental Pública,3,2,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GDI170,Direito Constitucional,3,2,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,3,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP106,Macroeconomia,4,3,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP130,Estratégia no Setor Público,4,3,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP150,Ética Profissional na Administração Pública,4,3,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GDI169,Direito Administrativo,4,3,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAE211,Administração de Materiais e Patrimônio Público,5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP111,Políticas Públicas no Brasil,5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP115,Economia Brasileira Contemporânea,5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP121,"Licitação, Contrato e Convênios",5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP122,Governança na Administração Pública,5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP151,Orçamento e Contabilidade Pública I,5,4,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAE260,Gestão de Serviços Públicos,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAE328,Elaboração de Projetos Públicos,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP152,Orçamento e Contabilidade Pública II,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP154,Marketing Público,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP159,Relações Internacionais,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,5,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAE207,Sistema de Informação para o Setor Público,7,6,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP108,Teoria das Finanças Públicas,7,6,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP126,Modelos de Análise de Políticas Públicas,7,6,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP153,Práticas em Administração Pública,7,6,False,none,none,yes,no
+GMM101,Matemática Fundamental,1,GAP155,Estado e Políticas Públicas,7,6,False,none,none,yes,no
+GMM101,Matemática Fundamental,1,GAP156,Projeto do Trabalho de Conclusão de Curso,7,6,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP105,Redes de Cooperação,8,7,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP125,Políticas Públicas e Desenvolvimento,8,7,False,none,none,no,no
+GMM101,Matemática Fundamental,1,GAP127,Gestão Social,8,7,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GAP113,Introdução à Economia,2,GDI170,Direito Constitucional,3,1,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP106,Macroeconomia,4,2,True,course_a_to_course_b,minimum,no,no
+GAP113,Introdução à Economia,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GAP113,Introdução à Economia,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP115,Economia Brasileira Contemporânea,5,3,True,course_a_to_course_b,minimum,no,no
+GAP113,Introdução à Economia,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GAP113,Introdução à Economia,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GAP113,Introdução à Economia,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GAP113,Introdução à Economia,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GDI170,Direito Constitucional,3,1,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP106,Macroeconomia,4,2,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP115,Economia Brasileira Contemporânea,5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GAP139,Metodologia de Pesquisa,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GAP139,Metodologia de Pesquisa,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,True,course_a_to_course_b,strong,no,no
+GAP139,Metodologia de Pesquisa,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GAP139,Metodologia de Pesquisa,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GDI170,Direito Constitucional,3,1,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP106,Macroeconomia,4,2,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP115,Economia Brasileira Contemporânea,5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GCH189,Ciências Políticas,2,GDI170,Direito Constitucional,3,1,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP106,Macroeconomia,4,2,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GCH189,Ciências Políticas,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP115,Economia Brasileira Contemporânea,5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GCH189,Ciências Políticas,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GCH189,Ciências Políticas,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GCH189,Ciências Políticas,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GDI170,Direito Constitucional,3,1,True,course_a_to_course_b,strong,no,no
+GDI158,Direito e Cidadania,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP106,Macroeconomia,4,2,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP115,Economia Brasileira Contemporânea,5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GDI158,Direito e Cidadania,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GDI158,Direito e Cidadania,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GDI158,Direito e Cidadania,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP101,Contabilidade Geral,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP147,Modelos de Administração Pública,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP148,Ação Coletiva,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP149,Gestão Ambiental Pública,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GDI170,Direito Constitucional,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP106,Macroeconomia,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP130,Estratégia no Setor Público,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP150,Ética Profissional na Administração Pública,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GDI169,Direito Administrativo,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE211,Administração de Materiais e Patrimônio Público,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP111,Políticas Públicas no Brasil,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP115,Economia Brasileira Contemporânea,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP121,"Licitação, Contrato e Convênios",5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP122,Governança na Administração Pública,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP151,Orçamento e Contabilidade Pública I,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE260,Gestão de Serviços Públicos,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE328,Elaboração de Projetos Públicos,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP152,Orçamento e Contabilidade Pública II,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP154,Marketing Público,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP159,Relações Internacionais,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE207,Sistema de Informação para o Setor Público,7,5,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP108,Teoria das Finanças Públicas,7,5,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP126,Modelos de Análise de Políticas Públicas,7,5,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP153,Práticas em Administração Pública,7,5,False,none,none,yes,no
+GES107,Estatística Aplicada,2,GAP155,Estado e Políticas Públicas,7,5,False,none,none,yes,no
+GES107,Estatística Aplicada,2,GAP156,Projeto do Trabalho de Conclusão de Curso,7,5,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP105,Redes de Cooperação,8,6,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP125,Políticas Públicas e Desenvolvimento,8,6,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAP127,Gestão Social,8,6,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP106,Macroeconomia,4,1,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP130,Estratégia no Setor Público,4,1,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP150,Ética Profissional na Administração Pública,4,1,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GDI169,Direito Administrativo,4,1,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAE211,Administração de Materiais e Patrimônio Público,5,2,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP111,Políticas Públicas no Brasil,5,2,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP115,Economia Brasileira Contemporânea,5,2,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP121,"Licitação, Contrato e Convênios",5,2,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP122,Governança na Administração Pública,5,2,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP151,Orçamento e Contabilidade Pública I,5,2,True,course_a_to_course_b,strong,no,no
+GAP101,Contabilidade Geral,3,GAE260,Gestão de Serviços Públicos,6,3,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAE328,Elaboração de Projetos Públicos,6,3,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP152,Orçamento e Contabilidade Pública II,6,3,True,course_a_to_course_b,strong,no,no
+GAP101,Contabilidade Geral,3,GAP154,Marketing Público,6,3,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP159,Relações Internacionais,6,3,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,3,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAE207,Sistema de Informação para o Setor Público,7,4,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP108,Teoria das Finanças Públicas,7,4,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP126,Modelos de Análise de Políticas Públicas,7,4,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP153,Práticas em Administração Pública,7,4,False,none,none,yes,no
+GAP101,Contabilidade Geral,3,GAP155,Estado e Políticas Públicas,7,4,False,none,none,yes,no
+GAP101,Contabilidade Geral,3,GAP156,Projeto do Trabalho de Conclusão de Curso,7,4,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP105,Redes de Cooperação,8,5,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP125,Políticas Públicas e Desenvolvimento,8,5,False,none,none,no,no
+GAP101,Contabilidade Geral,3,GAP127,Gestão Social,8,5,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,True,course_a_to_course_b,minimum,no,no
+GAP147,Modelos de Administração Pública,3,GAP106,Macroeconomia,4,1,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP130,Estratégia no Setor Público,4,1,True,course_a_to_course_b,strong,no,no
+GAP147,Modelos de Administração Pública,3,GAP150,Ética Profissional na Administração Pública,4,1,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GDI169,Direito Administrativo,4,1,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAE211,Administração de Materiais e Patrimônio Público,5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP111,Políticas Públicas no Brasil,5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP115,Economia Brasileira Contemporânea,5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP121,"Licitação, Contrato e Convênios",5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP122,Governança na Administração Pública,5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP151,Orçamento e Contabilidade Pública I,5,2,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAE260,Gestão de Serviços Públicos,6,3,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAE328,Elaboração de Projetos Públicos,6,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAP147,Modelos de Administração Pública,3,GAP152,Orçamento e Contabilidade Pública II,6,3,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP154,Marketing Público,6,3,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP159,Relações Internacionais,6,3,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,3,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAE207,Sistema de Informação para o Setor Público,7,4,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP108,Teoria das Finanças Públicas,7,4,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP126,Modelos de Análise de Políticas Públicas,7,4,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP153,Práticas em Administração Pública,7,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP147,Modelos de Administração Pública,3,GAP155,Estado e Políticas Públicas,7,4,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP147,Modelos de Administração Pública,3,GAP156,Projeto do Trabalho de Conclusão de Curso,7,4,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP105,Redes de Cooperação,8,5,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP125,Políticas Públicas e Desenvolvimento,8,5,False,none,none,no,no
+GAP147,Modelos de Administração Pública,3,GAP127,Gestão Social,8,5,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP106,Macroeconomia,4,1,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP130,Estratégia no Setor Público,4,1,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP150,Ética Profissional na Administração Pública,4,1,False,none,none,no,no
+GAP148,Ação Coletiva,3,GDI169,Direito Administrativo,4,1,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAE211,Administração de Materiais e Patrimônio Público,5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP111,Políticas Públicas no Brasil,5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP115,Economia Brasileira Contemporânea,5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP121,"Licitação, Contrato e Convênios",5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP122,Governança na Administração Pública,5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP151,Orçamento e Contabilidade Pública I,5,2,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAE260,Gestão de Serviços Públicos,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAE328,Elaboração de Projetos Públicos,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP152,Orçamento e Contabilidade Pública II,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP154,Marketing Público,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP159,Relações Internacionais,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,3,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAE207,Sistema de Informação para o Setor Público,7,4,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP108,Teoria das Finanças Públicas,7,4,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP126,Modelos de Análise de Políticas Públicas,7,4,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP153,Práticas em Administração Pública,7,4,False,none,none,yes,no
+GAP148,Ação Coletiva,3,GAP155,Estado e Políticas Públicas,7,4,False,none,none,yes,no
+GAP148,Ação Coletiva,3,GAP156,Projeto do Trabalho de Conclusão de Curso,7,4,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP105,Redes de Cooperação,8,5,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP125,Políticas Públicas e Desenvolvimento,8,5,False,none,none,no,no
+GAP148,Ação Coletiva,3,GAP127,Gestão Social,8,5,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP106,Macroeconomia,4,1,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP130,Estratégia no Setor Público,4,1,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP150,Ética Profissional na Administração Pública,4,1,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GDI169,Direito Administrativo,4,1,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAE211,Administração de Materiais e Patrimônio Público,5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP111,Políticas Públicas no Brasil,5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP115,Economia Brasileira Contemporânea,5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP121,"Licitação, Contrato e Convênios",5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP122,Governança na Administração Pública,5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP151,Orçamento e Contabilidade Pública I,5,2,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAE260,Gestão de Serviços Públicos,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAE328,Elaboração de Projetos Públicos,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP152,Orçamento e Contabilidade Pública II,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP154,Marketing Público,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP159,Relações Internacionais,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,3,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAE207,Sistema de Informação para o Setor Público,7,4,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP108,Teoria das Finanças Públicas,7,4,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP126,Modelos de Análise de Políticas Públicas,7,4,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP153,Práticas em Administração Pública,7,4,False,none,none,yes,no
+GAP149,Gestão Ambiental Pública,3,GAP155,Estado e Políticas Públicas,7,4,False,none,none,yes,no
+GAP149,Gestão Ambiental Pública,3,GAP156,Projeto do Trabalho de Conclusão de Curso,7,4,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP105,Redes de Cooperação,8,5,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP125,Políticas Públicas e Desenvolvimento,8,5,False,none,none,no,no
+GAP149,Gestão Ambiental Pública,3,GAP127,Gestão Social,8,5,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,1,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP106,Macroeconomia,4,1,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP130,Estratégia no Setor Público,4,1,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP150,Ética Profissional na Administração Pública,4,1,False,none,none,no,no
+GDI170,Direito Constitucional,3,GDI169,Direito Administrativo,4,1,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAE211,Administração de Materiais e Patrimônio Público,5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP111,Políticas Públicas no Brasil,5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP115,Economia Brasileira Contemporânea,5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP121,"Licitação, Contrato e Convênios",5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP122,Governança na Administração Pública,5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP151,Orçamento e Contabilidade Pública I,5,2,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAE260,Gestão de Serviços Públicos,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAE328,Elaboração de Projetos Públicos,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP152,Orçamento e Contabilidade Pública II,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP154,Marketing Público,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP159,Relações Internacionais,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,3,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAE207,Sistema de Informação para o Setor Público,7,4,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP108,Teoria das Finanças Públicas,7,4,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP126,Modelos de Análise de Políticas Públicas,7,4,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP153,Práticas em Administração Pública,7,4,False,none,none,yes,no
+GDI170,Direito Constitucional,3,GAP155,Estado e Políticas Públicas,7,4,False,none,none,yes,no
+GDI170,Direito Constitucional,3,GAP156,Projeto do Trabalho de Conclusão de Curso,7,4,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP105,Redes de Cooperação,8,5,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP125,Políticas Públicas e Desenvolvimento,8,5,False,none,none,no,no
+GDI170,Direito Constitucional,3,GAP127,Gestão Social,8,5,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAE211,Administração de Materiais e Patrimônio Público,5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP111,Políticas Públicas no Brasil,5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP115,Economia Brasileira Contemporânea,5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP121,"Licitação, Contrato e Convênios",5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP122,Governança na Administração Pública,5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP151,Orçamento e Contabilidade Pública I,5,1,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAE260,Gestão de Serviços Públicos,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAE328,Elaboração de Projetos Públicos,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP152,Orçamento e Contabilidade Pública II,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP154,Marketing Público,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP159,Relações Internacionais,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,2,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAE207,Sistema de Informação para o Setor Público,7,3,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP108,Teoria das Finanças Públicas,7,3,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP126,Modelos de Análise de Políticas Públicas,7,3,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP153,Práticas em Administração Pública,7,3,False,none,none,yes,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP155,Estado e Políticas Públicas,7,3,False,none,none,yes,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP105,Redes de Cooperação,8,4,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP125,Políticas Públicas e Desenvolvimento,8,4,False,none,none,no,no
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,GAP127,Gestão Social,8,4,False,none,none,no,no
+GAP106,Macroeconomia,4,GAE211,Administração de Materiais e Patrimônio Público,5,1,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP111,Políticas Públicas no Brasil,5,1,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP115,Economia Brasileira Contemporânea,5,1,True,course_a_to_course_b,minimum,no,no
+GAP106,Macroeconomia,4,GAP121,"Licitação, Contrato e Convênios",5,1,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP122,Governança na Administração Pública,5,1,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP151,Orçamento e Contabilidade Pública I,5,1,False,none,none,no,no
+GAP106,Macroeconomia,4,GAE260,Gestão de Serviços Públicos,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAE328,Elaboração de Projetos Públicos,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP152,Orçamento e Contabilidade Pública II,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP154,Marketing Público,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP159,Relações Internacionais,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,2,False,none,none,no,no
+GAP106,Macroeconomia,4,GAE207,Sistema de Informação para o Setor Público,7,3,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP108,Teoria das Finanças Públicas,7,3,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP126,Modelos de Análise de Políticas Públicas,7,3,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP153,Práticas em Administração Pública,7,3,False,none,none,yes,no
+GAP106,Macroeconomia,4,GAP155,Estado e Políticas Públicas,7,3,False,none,none,yes,no
+GAP106,Macroeconomia,4,GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP105,Redes de Cooperação,8,4,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP125,Políticas Públicas e Desenvolvimento,8,4,False,none,none,no,no
+GAP106,Macroeconomia,4,GAP127,Gestão Social,8,4,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAE211,Administração de Materiais e Patrimônio Público,5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP111,Políticas Públicas no Brasil,5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP115,Economia Brasileira Contemporânea,5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP121,"Licitação, Contrato e Convênios",5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP122,Governança na Administração Pública,5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP151,Orçamento e Contabilidade Pública I,5,1,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAE260,Gestão de Serviços Públicos,6,2,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAE328,Elaboração de Projetos Públicos,6,2,True,course_a_to_course_b,minimum,no,no
+GAP130,Estratégia no Setor Público,4,GAP152,Orçamento e Contabilidade Pública II,6,2,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP154,Marketing Público,6,2,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP159,Relações Internacionais,6,2,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,2,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAE207,Sistema de Informação para o Setor Público,7,3,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP108,Teoria das Finanças Públicas,7,3,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP126,Modelos de Análise de Políticas Públicas,7,3,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP153,Práticas em Administração Pública,7,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP130,Estratégia no Setor Público,4,GAP155,Estado e Políticas Públicas,7,3,True,course_a_to_course_b,strong_and_minimum,yes,no
+GAP130,Estratégia no Setor Público,4,GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP105,Redes de Cooperação,8,4,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP125,Políticas Públicas e Desenvolvimento,8,4,False,none,none,no,no
+GAP130,Estratégia no Setor Público,4,GAP127,Gestão Social,8,4,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAE211,Administração de Materiais e Patrimônio Público,5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP111,Políticas Públicas no Brasil,5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP115,Economia Brasileira Contemporânea,5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP121,"Licitação, Contrato e Convênios",5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP122,Governança na Administração Pública,5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP151,Orçamento e Contabilidade Pública I,5,1,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAE260,Gestão de Serviços Públicos,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAE328,Elaboração de Projetos Públicos,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP152,Orçamento e Contabilidade Pública II,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP154,Marketing Público,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP159,Relações Internacionais,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,2,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAE207,Sistema de Informação para o Setor Público,7,3,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP108,Teoria das Finanças Públicas,7,3,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP126,Modelos de Análise de Políticas Públicas,7,3,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP153,Práticas em Administração Pública,7,3,False,none,none,yes,no
+GAP150,Ética Profissional na Administração Pública,4,GAP155,Estado e Políticas Públicas,7,3,False,none,none,yes,no
+GAP150,Ética Profissional na Administração Pública,4,GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,True,course_a_to_course_b,strong,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP105,Redes de Cooperação,8,4,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP125,Políticas Públicas e Desenvolvimento,8,4,False,none,none,no,no
+GAP150,Ética Profissional na Administração Pública,4,GAP127,Gestão Social,8,4,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAE211,Administração de Materiais e Patrimônio Público,5,1,True,course_a_to_course_b,minimum,no,no
+GDI169,Direito Administrativo,4,GAP111,Políticas Públicas no Brasil,5,1,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP115,Economia Brasileira Contemporânea,5,1,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP121,"Licitação, Contrato e Convênios",5,1,True,course_a_to_course_b,strong,no,no
+GDI169,Direito Administrativo,4,GAP122,Governança na Administração Pública,5,1,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP151,Orçamento e Contabilidade Pública I,5,1,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAE260,Gestão de Serviços Públicos,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAE328,Elaboração de Projetos Públicos,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP152,Orçamento e Contabilidade Pública II,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP154,Marketing Público,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP159,Relações Internacionais,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,2,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAE207,Sistema de Informação para o Setor Público,7,3,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP108,Teoria das Finanças Públicas,7,3,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP126,Modelos de Análise de Políticas Públicas,7,3,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP153,Práticas em Administração Pública,7,3,False,none,none,yes,no
+GDI169,Direito Administrativo,4,GAP155,Estado e Políticas Públicas,7,3,False,none,none,yes,no
+GDI169,Direito Administrativo,4,GAP156,Projeto do Trabalho de Conclusão de Curso,7,3,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP105,Redes de Cooperação,8,4,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP125,Políticas Públicas e Desenvolvimento,8,4,False,none,none,no,no
+GDI169,Direito Administrativo,4,GAP127,Gestão Social,8,4,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP152,Orçamento e Contabilidade Pública II,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP126,Modelos de Análise de Políticas Públicas,7,2,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP125,Políticas Públicas e Desenvolvimento,8,3,False,none,none,no,no
+GAE211,Administração de Materiais e Patrimônio Público,5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP152,Orçamento e Contabilidade Pública II,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP126,Modelos de Análise de Políticas Públicas,7,2,True,course_a_to_course_b,strong,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAP111,Políticas Públicas no Brasil,5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAP111,Políticas Públicas no Brasil,5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP125,Políticas Públicas e Desenvolvimento,8,3,True,course_a_to_course_b,strong,no,no
+GAP111,Políticas Públicas no Brasil,5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP152,Orçamento e Contabilidade Pública II,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP126,Modelos de Análise de Políticas Públicas,7,2,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAP115,Economia Brasileira Contemporânea,5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAP115,Economia Brasileira Contemporânea,5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP125,Políticas Públicas e Desenvolvimento,8,3,False,none,none,no,no
+GAP115,Economia Brasileira Contemporânea,5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP152,Orçamento e Contabilidade Pública II,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP126,Modelos de Análise de Políticas Públicas,7,2,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP125,Políticas Públicas e Desenvolvimento,8,3,False,none,none,no,no
+GAP121,"Licitação, Contrato e Convênios",5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP152,Orçamento e Contabilidade Pública II,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP126,Modelos de Análise de Políticas Públicas,7,2,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAP122,Governança na Administração Pública,5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAP122,Governança na Administração Pública,5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP125,Políticas Públicas e Desenvolvimento,8,3,False,none,none,no,no
+GAP122,Governança na Administração Pública,5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAE260,Gestão de Serviços Públicos,6,1,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAE328,Elaboração de Projetos Públicos,6,1,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP152,Orçamento e Contabilidade Pública II,6,1,True,course_a_to_course_b,strong,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP154,Marketing Público,6,1,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP159,Relações Internacionais,6,1,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,1,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAE207,Sistema de Informação para o Setor Público,7,2,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP108,Teoria das Finanças Públicas,7,2,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP126,Modelos de Análise de Políticas Públicas,7,2,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP153,Práticas em Administração Pública,7,2,False,none,none,yes,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP155,Estado e Políticas Públicas,7,2,False,none,none,yes,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP105,Redes de Cooperação,8,3,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP125,Políticas Públicas e Desenvolvimento,8,3,False,none,none,no,no
+GAP151,Orçamento e Contabilidade Pública I,5,GAP127,Gestão Social,8,3,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP153,Práticas em Administração Pública,7,1,False,none,none,yes,no
+GAE260,Gestão de Serviços Públicos,6,GAP155,Estado e Políticas Públicas,7,1,False,none,none,yes,no
+GAE260,Gestão de Serviços Públicos,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAE260,Gestão de Serviços Públicos,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP153,Práticas em Administração Pública,7,1,True,course_a_to_course_b,strong,yes,no
+GAE328,Elaboração de Projetos Públicos,6,GAP155,Estado e Políticas Públicas,7,1,True,course_a_to_course_b,strong,yes,no
+GAE328,Elaboração de Projetos Públicos,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAE328,Elaboração de Projetos Públicos,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP153,Práticas em Administração Pública,7,1,False,none,none,yes,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP155,Estado e Políticas Públicas,7,1,False,none,none,yes,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAP152,Orçamento e Contabilidade Pública II,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAP154,Marketing Público,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAP154,Marketing Público,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAP154,Marketing Público,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAP154,Marketing Público,6,GAP153,Práticas em Administração Pública,7,1,False,none,none,yes,no
+GAP154,Marketing Público,6,GAP155,Estado e Políticas Públicas,7,1,False,none,none,yes,no
+GAP154,Marketing Público,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAP154,Marketing Público,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAP154,Marketing Público,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAP154,Marketing Público,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP153,Práticas em Administração Pública,7,1,False,none,none,yes,no
+GAP159,Relações Internacionais,6,GAP155,Estado e Políticas Públicas,7,1,False,none,none,yes,no
+GAP159,Relações Internacionais,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAP159,Relações Internacionais,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAE207,Sistema de Informação para o Setor Público,7,1,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP108,Teoria das Finanças Públicas,7,1,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP126,Modelos de Análise de Políticas Públicas,7,1,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP153,Práticas em Administração Pública,7,1,False,none,none,yes,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP155,Estado e Políticas Públicas,7,1,False,none,none,yes,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP156,Projeto do Trabalho de Conclusão de Curso,7,1,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP105,Redes de Cooperação,8,2,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP125,Políticas Públicas e Desenvolvimento,8,2,False,none,none,no,no
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,GAP127,Gestão Social,8,2,False,none,none,no,no
+GAE207,Sistema de Informação para o Setor Público,7,GAP105,Redes de Cooperação,8,1,False,none,none,no,no
+GAE207,Sistema de Informação para o Setor Público,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,False,none,none,no,no
+GAE207,Sistema de Informação para o Setor Público,7,GAP127,Gestão Social,8,1,False,none,none,no,no
+GAP108,Teoria das Finanças Públicas,7,GAP105,Redes de Cooperação,8,1,False,none,none,no,no
+GAP108,Teoria das Finanças Públicas,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,False,none,none,no,no
+GAP108,Teoria das Finanças Públicas,7,GAP127,Gestão Social,8,1,False,none,none,no,no
+GAP126,Modelos de Análise de Políticas Públicas,7,GAP105,Redes de Cooperação,8,1,False,none,none,no,no
+GAP126,Modelos de Análise de Políticas Públicas,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,True,course_a_to_course_b,strong,no,no
+GAP126,Modelos de Análise de Políticas Públicas,7,GAP127,Gestão Social,8,1,False,none,none,no,no
+GAP153,Práticas em Administração Pública,7,GAP105,Redes de Cooperação,8,1,False,none,none,yes,no
+GAP153,Práticas em Administração Pública,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,False,none,none,yes,no
+GAP153,Práticas em Administração Pública,7,GAP127,Gestão Social,8,1,False,none,none,yes,no
+GAP155,Estado e Políticas Públicas,7,GAP105,Redes de Cooperação,8,1,False,none,none,yes,no
+GAP155,Estado e Políticas Públicas,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,False,none,none,yes,no
+GAP155,Estado e Políticas Públicas,7,GAP127,Gestão Social,8,1,False,none,none,yes,no
+GAP156,Projeto do Trabalho de Conclusão de Curso,7,GAP105,Redes de Cooperação,8,1,False,none,none,no,no
+GAP156,Projeto do Trabalho de Conclusão de Curso,7,GAP125,Políticas Públicas e Desenvolvimento,8,1,False,none,none,no,no
+GAP156,Projeto do Trabalho de Conclusão de Curso,7,GAP127,Gestão Social,8,1,False,none,none,no,no

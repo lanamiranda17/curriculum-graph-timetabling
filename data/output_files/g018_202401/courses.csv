@@ -1,0 +1,48 @@
+﻿course_code,course_name,recommended_semester,credits,theoretical_hours,practical_hours,minimum_percentage,strong_prerequisite,minimum_prerequisite,corequisite,total_hours
+GFM156,Introdução à Licenciatura em Física A,1,6,34,68,,,,,102
+GFM210,Introdução à Astronomia,1,4,51,17,,,,,68
+GFM245,Mentoria I,1,2,0,34,,,,,34
+GMM159,Cálculo A,1,6,102,0,,,,,102
+GPE101,Filosofia da Educação,1,4,68,0,,,,,68
+GDE120,Psicologia da Educação I,2,4,68,0,,,GPE101,,68
+GFM158,Física Geral e Experimental I,2,6,68,34,,,"GFM156, GMM159",,102
+GFM212,Educação e Gestão nos Processos Inclusivos,2,4,68,0,,,,,68
+GMM160,Cálculo B,2,4,68,0,,,GMM159,,68
+GPE106,Língua Brasileira de Sinais (Libras),2,2,34,0,,,,,34
+GFM159,Física Geral e Experimental II,3,6,68,34,,,"GFM156, GMM159",NFM1875,102
+GFM211,Didática para o Ensino de Física e Matemática,3,4,68,0,,GFM156,,,68
+GMM114,Equações Diferenciais Ordinárias,3,4,68,0,,,GMM160,,68
+GMM161,Cálculo C,3,4,68,0,,,GMM160,,68
+NFM1875,Projetos de Extensão 1 em Física,3,2,34,0,,,,GFM159,34
+NFM1877,Prática Extensionista: Educação Inclusiva,3,0,0,51,,GFM212,,,51
+GFI151,Introdução à Termodinâmica Estatística,4,4,68,0,,GMM160,GFM159,,68
+GFM161,Física Geral e Experimental III,4,6,68,34,,,"GFM158, GMM161",,102
+GFM162,Aspectos Teóricos de Ensino de Física,4,4,68,0,,GFM211,,,68
+GMM109,Álgebra Linear,4,4,68,0,,,GMM114,,68
+EFM1890,Estágio supervisionado I,5,0,0,100,,GFM162,,GFM246,100
+GFI119,Métodos Matemáticos,5,6,102,0,,"GMM109, GMM161",,,102
+GFM164,Física Geral e Experimental IV,5,6,68,34,,GFM161,GMM114,,102
+GFM213,Metodologia de Pesquisa,5,4,68,0,,GFM161,,TFM1817,68
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,6,51,51,,GFM162,,EFM1890,102
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,4,34,34,,GFM162,,,68
+NFM1876,Projetos de Extensão 2 em Física,5,2,34,0,,NFM1875,,GFM164,34
+TFM1817,TCC 1 - Física,5,2,34,0,,,,GFM213,34
+EFM1891,Estágio supervisionado II,6,0,0,100,,"EFM1890, GFM246",,GFM248,100
+GFI111,Mecânica Teórica,6,4,68,0,,GFI119,,,68
+GFI149,Teoria Atômica e Estrutura da Matéria,6,4,68,0,,GFM164,,,68
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,6,51,51,,"GFM246, EFM1890",,EFM1891,102
+GFM249,Educação Ambiental,6,4,68,0,,GFM247,,,68
+NFM1878,"Prática Extensionista: Gênero, Etnia, Diversidade e Direitos Humanos",6,0,0,51,,NFM1877,GFM247,,51
+TFM1818,TCC 2 - Física,6,2,34,0,,TFM1817,,,34
+EFM1892,Estágio supervisionado III,7,0,0,100,,"EFM1891, GFM248",,GFM250,100
+GFI112,Teoria Eletromagnética,7,4,68,0,,"GFM161, GFI119",,,68
+GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,4,34,34,,,GFM164,,68
+GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,6,51,51,,"EFM1891, GFM248",,EFM1892,102
+NFM1879,Prática Extensionista: Educação Ambiental,7,0,0,51,,NFM1878,GFM249,,51
+TFM1819,TCC 3 - Física,7,2,34,0,,TFM1818,,,34
+EFM1893,Estágio supervisionado IV,8,0,0,100,,"EFM1891, GFM248",,GFM251,100
+GFI114,Mecânica Quântica I,8,4,68,0,,"GFI111, GFI149",,,68
+GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,6,51,51,,"EFM1891, GFM248",,EFM1893,102
+GFM252,História e Filosofia no Ensino de Ciências,8,4,34,34,,GFM164,,,68
+NFM1880,Extensão no Ensino de Física,8,0,0,105,,NFM1879,,,105
+TFM1820,TCC 4 - Física,8,0,34,0,,TFM1818,,,34

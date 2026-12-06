@@ -1,0 +1,158 @@
+=== ESTATÍSTICAS DO CONJUNTO DE DADOS ===
+Número de disciplinas: 47
+Número de relações de pré-requisito: 54
+O grafo de pré-requisitos é acíclico? Sim
+
+Disciplinas por período:
+1º período: 5
+2º período: 5
+3º período: 6
+4º período: 4
+5º período: 8
+6º período: 7
+7º período: 6
+8º período: 6
+
+Disciplinas ordenadas por número de dependentes diretos:
+EFM1891: 4
+GFM248: 4
+GFM156: 3
+GMM159: 3
+GMM160: 3
+GFM161: 3
+GFM162: 3
+GFM164: 3
+GMM114: 2
+GMM161: 2
+EFM1890: 2
+GFI119: 2
+GFM246: 2
+GFM247: 2
+TFM1818: 2
+GPE101: 1
+GFM158: 1
+GFM212: 1
+GFM159: 1
+GFM211: 1
+NFM1875: 1
+NFM1877: 1
+GMM109: 1
+TFM1817: 1
+GFI111: 1
+GFI149: 1
+GFM249: 1
+NFM1878: 1
+NFM1879: 1
+
+Disciplinas sem dependentes diretos:
+GFM210
+GFM245
+GDE120
+GPE106
+GFI151
+GFM213
+NFM1876
+EFM1892
+GFI112
+GFM215
+GFM250
+TFM1819
+EFM1893
+GFI114
+GFM251
+GFM252
+NFM1880
+TFM1820
+
+Disciplinas ordenadas por número de pré-requisitos:
+GFM158: 2
+GFM159: 2
+GFI151: 2
+GFM161: 2
+GFI119: 2
+GFM164: 2
+EFM1891: 2
+GFM248: 2
+NFM1878: 2
+EFM1892: 2
+GFI112: 2
+GFM250: 2
+NFM1879: 2
+EFM1893: 2
+GFI114: 2
+GFM251: 2
+GDE120: 1
+GMM160: 1
+GFM211: 1
+GMM114: 1
+GMM161: 1
+NFM1877: 1
+GFM162: 1
+GMM109: 1
+EFM1890: 1
+GFM213: 1
+GFM246: 1
+GFM247: 1
+NFM1876: 1
+GFI111: 1
+GFI149: 1
+GFM249: 1
+TFM1818: 1
+GFM215: 1
+TFM1819: 1
+GFM252: 1
+NFM1880: 1
+TFM1820: 1
+
+Disciplinas sem pré-requisitos:
+GFM156
+GFM210
+GFM245
+GMM159
+GPE101
+GFM212
+GPE106
+NFM1875
+TFM1817
+
+Disciplinas isoladas no grafo:
+GFM210
+GFM245
+GPE106
+
+Densidade do grafo: 0.0250
+
+Disciplinas ordenadas por criticidade estrutural:
+GFM156: 26
+GMM159: 17
+GMM160: 14
+GFM211: 14
+GFM162: 13
+GMM161: 10
+GMM114: 9
+GFM158: 8
+GFM161: 7
+EFM1890: 6
+GFM246: 6
+GFM212: 4
+GMM109: 4
+GFM164: 4
+GFM247: 4
+EFM1891: 4
+GFM248: 4
+NFM1877: 3
+GFI119: 3
+TFM1817: 3
+GFM249: 2
+NFM1878: 2
+TFM1818: 2
+GPE101: 1
+GFM159: 1
+NFM1875: 1
+GFI111: 1
+GFI149: 1
+NFM1879: 1
+
+Total de créditos das disciplinas obrigatórias: 160
+
+Carga horária total das disciplinas obrigatórias: 3412 horas

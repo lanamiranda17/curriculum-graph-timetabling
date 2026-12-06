@@ -1,0 +1,560 @@
+﻿course_a_code,course_a_name,course_a_semester,course_b_code,course_b_name,course_b_semester,semester_distance,has_precedence,dependency_direction,precedence_type,corequisite_limitation,percentage_requirement_limitation
+GAC124,Introdução aos Algoritmos,1,GAC125,Introdução à Programação Orientada a Objetos,2,1,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GAE117,Administração Estratégica,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC174,Sistemas de Informação,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GAC108,Estruturas de Dados,3,2,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GAE108,Teoria Econômica,3,2,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC194,Arquitetura de Computadores,3,2,True,course_a_to_course_b,minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC265,Mentoria Acadêmica I,3,2,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GGA133,"Organizações, Sistemas e Métodos",3,2,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC116,Sistemas Operacionais,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC125,Redes de Computadores,4,3,True,course_a_to_course_b,minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC176,Gestão de Tecnologia da Informação,4,3,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC219,Interação Humano-Computador,4,3,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC129,Sistemas Distribuídos,5,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC137,Empreendedorismo em Sistemas de Informação,5,4,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC262,Grafos e suas Aplicações,5,4,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GAC116,Programação WEB,6,5,True,course_a_to_course_b,minimum,no,no
+GAC124,Introdução aos Algoritmos,1,GCC128,Inteligência Artificial,6,5,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GCC135,Gerência de Projetos de Software,6,5,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC244,Processos de Software,6,5,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC253,Complexidade e Projetos de Algoritmos,6,5,True,course_a_to_course_b,strong,no,no
+GAC124,Introdução aos Algoritmos,1,GCC220,Metodologia de Pesquisa,7,6,False,none,none,no,yes
+GAC124,Introdução aos Algoritmos,1,GCC243,Qualidade de Software,7,6,False,none,none,no,no
+GAC124,Introdução aos Algoritmos,1,GCC266,Mentoria Acadêmica II,7,6,False,none,none,no,yes
+GAC124,Introdução aos Algoritmos,1,GCC267,Projeto Integrador I,7,6,False,none,none,yes,no
+GAC124,Introdução aos Algoritmos,1,GCC222,"Ética, Computador e Sociedade",8,7,False,none,none,no,yes
+GAE325,Administração aplicada a Sistemas de Informação,1,GAC125,Introdução à Programação Orientada a Objetos,2,1,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GAE117,Administração Estratégica,2,1,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC174,Sistemas de Informação,2,1,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GAC108,Estruturas de Dados,3,2,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GAE108,Teoria Econômica,3,2,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC194,Arquitetura de Computadores,3,2,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,yes,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC265,Mentoria Acadêmica I,3,2,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GGA133,"Organizações, Sistemas e Métodos",3,2,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC125,Redes de Computadores,4,3,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC176,Gestão de Tecnologia da Informação,4,3,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC219,Interação Humano-Computador,4,3,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC129,Sistemas Distribuídos,5,4,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC137,Empreendedorismo em Sistemas de Informação,5,4,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC262,Grafos e suas Aplicações,5,4,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GAC116,Programação WEB,6,5,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC128,Inteligência Artificial,6,5,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC135,Gerência de Projetos de Software,6,5,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC244,Processos de Software,6,5,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC253,Complexidade e Projetos de Algoritmos,6,5,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC220,Metodologia de Pesquisa,7,6,False,none,none,no,yes
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC243,Qualidade de Software,7,6,False,none,none,no,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC266,Mentoria Acadêmica II,7,6,False,none,none,no,yes
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC267,Projeto Integrador I,7,6,False,none,none,yes,no
+GAE325,Administração aplicada a Sistemas de Informação,1,GCC222,"Ética, Computador e Sociedade",8,7,False,none,none,no,yes
+GAT136,Introdução aos Sistemas Digitais,1,GAC125,Introdução à Programação Orientada a Objetos,2,1,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GAE117,Administração Estratégica,2,1,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC174,Sistemas de Informação,2,1,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GAC108,Estruturas de Dados,3,2,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GAE108,Teoria Econômica,3,2,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC194,Arquitetura de Computadores,3,2,True,course_a_to_course_b,strong,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,yes,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC265,Mentoria Acadêmica I,3,2,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GGA133,"Organizações, Sistemas e Métodos",3,2,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC116,Sistemas Operacionais,4,3,True,course_a_to_course_b,strong,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC125,Redes de Computadores,4,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC176,Gestão de Tecnologia da Informação,4,3,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC219,Interação Humano-Computador,4,3,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC129,Sistemas Distribuídos,5,4,True,course_a_to_course_b,strong,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC137,Empreendedorismo em Sistemas de Informação,5,4,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC262,Grafos e suas Aplicações,5,4,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GAC116,Programação WEB,6,5,True,course_a_to_course_b,strong_and_minimum,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC128,Inteligência Artificial,6,5,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC135,Gerência de Projetos de Software,6,5,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC244,Processos de Software,6,5,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC253,Complexidade e Projetos de Algoritmos,6,5,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC220,Metodologia de Pesquisa,7,6,False,none,none,no,yes
+GAT136,Introdução aos Sistemas Digitais,1,GCC243,Qualidade de Software,7,6,False,none,none,no,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC266,Mentoria Acadêmica II,7,6,False,none,none,no,yes
+GAT136,Introdução aos Sistemas Digitais,1,GCC267,Projeto Integrador I,7,6,False,none,none,yes,no
+GAT136,Introdução aos Sistemas Digitais,1,GCC222,"Ética, Computador e Sociedade",8,7,False,none,none,no,yes
+GCC241,Introdução a Computação,1,GAC125,Introdução à Programação Orientada a Objetos,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAE117,Administração Estratégica,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC174,Sistemas de Informação,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GES107,Estatística Aplicada,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAC108,Estruturas de Dados,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAE108,Teoria Econômica,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC194,Arquitetura de Computadores,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC265,Mentoria Acadêmica I,3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GGA133,"Organizações, Sistemas e Métodos",3,2,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC125,Redes de Computadores,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC176,Gestão de Tecnologia da Informação,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC219,Interação Humano-Computador,4,3,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC129,Sistemas Distribuídos,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC137,Empreendedorismo em Sistemas de Informação,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC262,Grafos e suas Aplicações,5,4,False,none,none,no,no
+GCC241,Introdução a Computação,1,GAC116,Programação WEB,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC128,Inteligência Artificial,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC135,Gerência de Projetos de Software,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC244,Processos de Software,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC253,Complexidade e Projetos de Algoritmos,6,5,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC220,Metodologia de Pesquisa,7,6,False,none,none,no,yes
+GCC241,Introdução a Computação,1,GCC243,Qualidade de Software,7,6,False,none,none,no,no
+GCC241,Introdução a Computação,1,GCC266,Mentoria Acadêmica II,7,6,False,none,none,no,yes
+GCC241,Introdução a Computação,1,GCC267,Projeto Integrador I,7,6,False,none,none,yes,no
+GCC241,Introdução a Computação,1,GCC222,"Ética, Computador e Sociedade",8,7,False,none,none,no,yes
+GMM126,Funções Elementares,1,GAC125,Introdução à Programação Orientada a Objetos,2,1,False,none,none,no,no
+GMM126,Funções Elementares,1,GAE117,Administração Estratégica,2,1,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC174,Sistemas de Informação,2,1,False,none,none,no,no
+GMM126,Funções Elementares,1,GES107,Estatística Aplicada,2,1,True,course_a_to_course_b,minimum,no,no
+GMM126,Funções Elementares,1,GMM135,Matemática Discreta,2,1,False,none,none,no,no
+GMM126,Funções Elementares,1,GAC108,Estruturas de Dados,3,2,False,none,none,no,no
+GMM126,Funções Elementares,1,GAE108,Teoria Econômica,3,2,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC194,Arquitetura de Computadores,3,2,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC263,Introdução a Sistemas de Banco de Dados,3,2,False,none,none,yes,no
+GMM126,Funções Elementares,1,GCC265,Mentoria Acadêmica I,3,2,False,none,none,no,no
+GMM126,Funções Elementares,1,GGA133,"Organizações, Sistemas e Métodos",3,2,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC116,Sistemas Operacionais,4,3,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC125,Redes de Computadores,4,3,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC176,Gestão de Tecnologia da Informação,4,3,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC188,Engenharia de Software,4,3,False,none,none,yes,no
+GMM126,Funções Elementares,1,GCC219,Interação Humano-Computador,4,3,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC129,Sistemas Distribuídos,5,4,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC137,Empreendedorismo em Sistemas de Informação,5,4,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC175,Sistemas Gerenciadores de Banco de Dados,5,4,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,4,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC262,Grafos e suas Aplicações,5,4,False,none,none,no,no
+GMM126,Funções Elementares,1,GAC116,Programação WEB,6,5,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC128,Inteligência Artificial,6,5,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC135,Gerência de Projetos de Software,6,5,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC244,Processos de Software,6,5,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC253,Complexidade e Projetos de Algoritmos,6,5,True,course_a_to_course_b,strong,no,no
+GMM126,Funções Elementares,1,GCC220,Metodologia de Pesquisa,7,6,False,none,none,no,yes
+GMM126,Funções Elementares,1,GCC243,Qualidade de Software,7,6,False,none,none,no,no
+GMM126,Funções Elementares,1,GCC266,Mentoria Acadêmica II,7,6,False,none,none,no,yes
+GMM126,Funções Elementares,1,GCC267,Projeto Integrador I,7,6,False,none,none,yes,no
+GMM126,Funções Elementares,1,GCC222,"Ética, Computador e Sociedade",8,7,False,none,none,no,yes
+GAC125,Introdução à Programação Orientada a Objetos,2,GAC108,Estruturas de Dados,3,1,True,course_a_to_course_b,strong,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GAE108,Teoria Econômica,3,1,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC194,Arquitetura de Computadores,3,1,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC265,Mentoria Acadêmica I,3,1,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GGA133,"Organizações, Sistemas e Métodos",3,1,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC125,Redes de Computadores,4,2,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC176,Gestão de Tecnologia da Informação,4,2,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC219,Interação Humano-Computador,4,2,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC129,Sistemas Distribuídos,5,3,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC137,Empreendedorismo em Sistemas de Informação,5,3,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC175,Sistemas Gerenciadores de Banco de Dados,5,3,True,course_a_to_course_b,strong_and_minimum,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,3,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC262,Grafos e suas Aplicações,5,3,True,course_a_to_course_b,strong,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GAC116,Programação WEB,6,4,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC128,Inteligência Artificial,6,4,True,course_a_to_course_b,strong,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC135,Gerência de Projetos de Software,6,4,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC244,Processos de Software,6,4,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC253,Complexidade e Projetos de Algoritmos,6,4,True,course_a_to_course_b,strong,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC220,Metodologia de Pesquisa,7,5,False,none,none,no,yes
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC243,Qualidade de Software,7,5,False,none,none,no,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC266,Mentoria Acadêmica II,7,5,False,none,none,no,yes
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC267,Projeto Integrador I,7,5,False,none,none,yes,no
+GAC125,Introdução à Programação Orientada a Objetos,2,GCC222,"Ética, Computador e Sociedade",8,6,False,none,none,no,yes
+GAE117,Administração Estratégica,2,GAC108,Estruturas de Dados,3,1,False,none,none,no,no
+GAE117,Administração Estratégica,2,GAE108,Teoria Econômica,3,1,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC194,Arquitetura de Computadores,3,1,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GAE117,Administração Estratégica,2,GCC265,Mentoria Acadêmica I,3,1,False,none,none,no,no
+GAE117,Administração Estratégica,2,GGA133,"Organizações, Sistemas e Métodos",3,1,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC125,Redes de Computadores,4,2,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC176,Gestão de Tecnologia da Informação,4,2,True,course_a_to_course_b,strong,no,no
+GAE117,Administração Estratégica,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GAE117,Administração Estratégica,2,GCC219,Interação Humano-Computador,4,2,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC129,Sistemas Distribuídos,5,3,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC137,Empreendedorismo em Sistemas de Informação,5,3,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC175,Sistemas Gerenciadores de Banco de Dados,5,3,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,3,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC262,Grafos e suas Aplicações,5,3,False,none,none,no,no
+GAE117,Administração Estratégica,2,GAC116,Programação WEB,6,4,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC128,Inteligência Artificial,6,4,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC135,Gerência de Projetos de Software,6,4,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC244,Processos de Software,6,4,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC253,Complexidade e Projetos de Algoritmos,6,4,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC220,Metodologia de Pesquisa,7,5,False,none,none,no,yes
+GAE117,Administração Estratégica,2,GCC243,Qualidade de Software,7,5,False,none,none,no,no
+GAE117,Administração Estratégica,2,GCC266,Mentoria Acadêmica II,7,5,False,none,none,no,yes
+GAE117,Administração Estratégica,2,GCC267,Projeto Integrador I,7,5,False,none,none,yes,no
+GAE117,Administração Estratégica,2,GCC222,"Ética, Computador e Sociedade",8,6,False,none,none,no,yes
+GCC174,Sistemas de Informação,2,GAC108,Estruturas de Dados,3,1,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GAE108,Teoria Econômica,3,1,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC194,Arquitetura de Computadores,3,1,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GCC174,Sistemas de Informação,2,GCC265,Mentoria Acadêmica I,3,1,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GGA133,"Organizações, Sistemas e Métodos",3,1,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC125,Redes de Computadores,4,2,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC176,Gestão de Tecnologia da Informação,4,2,True,course_a_to_course_b,strong,no,no
+GCC174,Sistemas de Informação,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GCC174,Sistemas de Informação,2,GCC219,Interação Humano-Computador,4,2,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC129,Sistemas Distribuídos,5,3,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC137,Empreendedorismo em Sistemas de Informação,5,3,True,course_a_to_course_b,strong,no,no
+GCC174,Sistemas de Informação,2,GCC175,Sistemas Gerenciadores de Banco de Dados,5,3,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,3,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC262,Grafos e suas Aplicações,5,3,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GAC116,Programação WEB,6,4,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC128,Inteligência Artificial,6,4,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC135,Gerência de Projetos de Software,6,4,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC244,Processos de Software,6,4,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC253,Complexidade e Projetos de Algoritmos,6,4,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC220,Metodologia de Pesquisa,7,5,False,none,none,no,yes
+GCC174,Sistemas de Informação,2,GCC243,Qualidade de Software,7,5,False,none,none,no,no
+GCC174,Sistemas de Informação,2,GCC266,Mentoria Acadêmica II,7,5,False,none,none,no,yes
+GCC174,Sistemas de Informação,2,GCC267,Projeto Integrador I,7,5,False,none,none,yes,no
+GCC174,Sistemas de Informação,2,GCC222,"Ética, Computador e Sociedade",8,6,False,none,none,no,yes
+GES107,Estatística Aplicada,2,GAC108,Estruturas de Dados,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAE108,Teoria Econômica,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC194,Arquitetura de Computadores,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GES107,Estatística Aplicada,2,GCC265,Mentoria Acadêmica I,3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GGA133,"Organizações, Sistemas e Métodos",3,1,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC125,Redes de Computadores,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC176,Gestão de Tecnologia da Informação,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GES107,Estatística Aplicada,2,GCC219,Interação Humano-Computador,4,2,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC129,Sistemas Distribuídos,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC137,Empreendedorismo em Sistemas de Informação,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC175,Sistemas Gerenciadores de Banco de Dados,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC262,Grafos e suas Aplicações,5,3,False,none,none,no,no
+GES107,Estatística Aplicada,2,GAC116,Programação WEB,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC128,Inteligência Artificial,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC135,Gerência de Projetos de Software,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC244,Processos de Software,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC253,Complexidade e Projetos de Algoritmos,6,4,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC220,Metodologia de Pesquisa,7,5,False,none,none,no,yes
+GES107,Estatística Aplicada,2,GCC243,Qualidade de Software,7,5,False,none,none,no,no
+GES107,Estatística Aplicada,2,GCC266,Mentoria Acadêmica II,7,5,False,none,none,no,yes
+GES107,Estatística Aplicada,2,GCC267,Projeto Integrador I,7,5,False,none,none,yes,no
+GES107,Estatística Aplicada,2,GCC222,"Ética, Computador e Sociedade",8,6,False,none,none,no,yes
+GMM135,Matemática Discreta,2,GAC108,Estruturas de Dados,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GAE108,Teoria Econômica,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC194,Arquitetura de Computadores,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC263,Introdução a Sistemas de Banco de Dados,3,1,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC265,Mentoria Acadêmica I,3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GGA133,"Organizações, Sistemas e Métodos",3,1,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC116,Sistemas Operacionais,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC125,Redes de Computadores,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC176,Gestão de Tecnologia da Informação,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC188,Engenharia de Software,4,2,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC219,Interação Humano-Computador,4,2,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC129,Sistemas Distribuídos,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC137,Empreendedorismo em Sistemas de Informação,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC175,Sistemas Gerenciadores de Banco de Dados,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC262,Grafos e suas Aplicações,5,3,False,none,none,no,no
+GMM135,Matemática Discreta,2,GAC116,Programação WEB,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC128,Inteligência Artificial,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC135,Gerência de Projetos de Software,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC244,Processos de Software,6,4,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC253,Complexidade e Projetos de Algoritmos,6,4,True,course_a_to_course_b,strong,no,no
+GMM135,Matemática Discreta,2,GCC220,Metodologia de Pesquisa,7,5,False,none,none,no,yes
+GMM135,Matemática Discreta,2,GCC243,Qualidade de Software,7,5,False,none,none,no,no
+GMM135,Matemática Discreta,2,GCC266,Mentoria Acadêmica II,7,5,False,none,none,no,yes
+GMM135,Matemática Discreta,2,GCC267,Projeto Integrador I,7,5,False,none,none,yes,no
+GMM135,Matemática Discreta,2,GCC222,"Ética, Computador e Sociedade",8,6,False,none,none,no,yes
+GAC108,Estruturas de Dados,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC125,Redes de Computadores,4,1,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GAC108,Estruturas de Dados,3,GCC219,Interação Humano-Computador,4,1,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC129,Sistemas Distribuídos,5,2,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,True,course_a_to_course_b,minimum,no,no
+GAC108,Estruturas de Dados,3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC262,Grafos e suas Aplicações,5,2,True,course_a_to_course_b,strong,no,no
+GAC108,Estruturas de Dados,3,GAC116,Programação WEB,6,3,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC128,Inteligência Artificial,6,3,True,course_a_to_course_b,strong,no,no
+GAC108,Estruturas de Dados,3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC244,Processos de Software,6,3,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC253,Complexidade e Projetos de Algoritmos,6,3,True,course_a_to_course_b,strong,no,no
+GAC108,Estruturas de Dados,3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,no,yes
+GAC108,Estruturas de Dados,3,GCC243,Qualidade de Software,7,4,False,none,none,no,no
+GAC108,Estruturas de Dados,3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,no,yes
+GAC108,Estruturas de Dados,3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GAC108,Estruturas de Dados,3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,no,yes
+GAE108,Teoria Econômica,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC125,Redes de Computadores,4,1,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GAE108,Teoria Econômica,3,GCC219,Interação Humano-Computador,4,1,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC129,Sistemas Distribuídos,5,2,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC262,Grafos e suas Aplicações,5,2,False,none,none,no,no
+GAE108,Teoria Econômica,3,GAC116,Programação WEB,6,3,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC128,Inteligência Artificial,6,3,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC244,Processos de Software,6,3,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC253,Complexidade e Projetos de Algoritmos,6,3,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,no,yes
+GAE108,Teoria Econômica,3,GCC243,Qualidade de Software,7,4,False,none,none,no,no
+GAE108,Teoria Econômica,3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,no,yes
+GAE108,Teoria Econômica,3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GAE108,Teoria Econômica,3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,no,yes
+GCC194,Arquitetura de Computadores,3,GCC116,Sistemas Operacionais,4,1,True,course_a_to_course_b,strong,no,no
+GCC194,Arquitetura de Computadores,3,GCC125,Redes de Computadores,4,1,True,course_a_to_course_b,minimum,no,no
+GCC194,Arquitetura de Computadores,3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC194,Arquitetura de Computadores,3,GCC219,Interação Humano-Computador,4,1,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC129,Sistemas Distribuídos,5,2,True,course_a_to_course_b,strong,no,no
+GCC194,Arquitetura de Computadores,3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC262,Grafos e suas Aplicações,5,2,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GAC116,Programação WEB,6,3,True,course_a_to_course_b,minimum,no,no
+GCC194,Arquitetura de Computadores,3,GCC128,Inteligência Artificial,6,3,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC244,Processos de Software,6,3,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC253,Complexidade e Projetos de Algoritmos,6,3,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,no,yes
+GCC194,Arquitetura de Computadores,3,GCC243,Qualidade de Software,7,4,False,none,none,no,no
+GCC194,Arquitetura de Computadores,3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,no,yes
+GCC194,Arquitetura de Computadores,3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GCC194,Arquitetura de Computadores,3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,no,yes
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC116,Sistemas Operacionais,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC125,Redes de Computadores,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC219,Interação Humano-Computador,4,1,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC129,Sistemas Distribuídos,5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,True,course_a_to_course_b,strong,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC262,Grafos e suas Aplicações,5,2,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GAC116,Programação WEB,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC128,Inteligência Artificial,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC244,Processos de Software,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC253,Complexidade e Projetos de Algoritmos,6,3,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,yes,yes
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC243,Qualidade de Software,7,4,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,yes,yes
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GCC263,Introdução a Sistemas de Banco de Dados,3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,yes,yes
+GCC265,Mentoria Acadêmica I,3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC125,Redes de Computadores,4,1,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GCC265,Mentoria Acadêmica I,3,GCC219,Interação Humano-Computador,4,1,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC129,Sistemas Distribuídos,5,2,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC262,Grafos e suas Aplicações,5,2,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GAC116,Programação WEB,6,3,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC128,Inteligência Artificial,6,3,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC244,Processos de Software,6,3,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC253,Complexidade e Projetos de Algoritmos,6,3,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,no,yes
+GCC265,Mentoria Acadêmica I,3,GCC243,Qualidade de Software,7,4,False,none,none,no,no
+GCC265,Mentoria Acadêmica I,3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,no,yes
+GCC265,Mentoria Acadêmica I,3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GCC265,Mentoria Acadêmica I,3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,no,yes
+GGA133,"Organizações, Sistemas e Métodos",3,GCC116,Sistemas Operacionais,4,1,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC125,Redes de Computadores,4,1,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC176,Gestão de Tecnologia da Informação,4,1,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC188,Engenharia de Software,4,1,False,none,none,yes,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC219,Interação Humano-Computador,4,1,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC129,Sistemas Distribuídos,5,2,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC137,Empreendedorismo em Sistemas de Informação,5,2,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC175,Sistemas Gerenciadores de Banco de Dados,5,2,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,2,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC262,Grafos e suas Aplicações,5,2,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GAC116,Programação WEB,6,3,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC128,Inteligência Artificial,6,3,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC135,Gerência de Projetos de Software,6,3,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC244,Processos de Software,6,3,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC253,Complexidade e Projetos de Algoritmos,6,3,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC220,Metodologia de Pesquisa,7,4,False,none,none,no,yes
+GGA133,"Organizações, Sistemas e Métodos",3,GCC243,Qualidade de Software,7,4,False,none,none,no,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC266,Mentoria Acadêmica II,7,4,False,none,none,no,yes
+GGA133,"Organizações, Sistemas e Métodos",3,GCC267,Projeto Integrador I,7,4,False,none,none,yes,no
+GGA133,"Organizações, Sistemas e Métodos",3,GCC222,"Ética, Computador e Sociedade",8,5,False,none,none,no,yes
+GCC116,Sistemas Operacionais,4,GCC129,Sistemas Distribuídos,5,1,True,course_a_to_course_b,strong,no,no
+GCC116,Sistemas Operacionais,4,GCC137,Empreendedorismo em Sistemas de Informação,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC175,Sistemas Gerenciadores de Banco de Dados,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC262,Grafos e suas Aplicações,5,1,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GAC116,Programação WEB,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC128,Inteligência Artificial,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC135,Gerência de Projetos de Software,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC244,Processos de Software,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC253,Complexidade e Projetos de Algoritmos,6,2,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC220,Metodologia de Pesquisa,7,3,False,none,none,no,yes
+GCC116,Sistemas Operacionais,4,GCC243,Qualidade de Software,7,3,False,none,none,no,no
+GCC116,Sistemas Operacionais,4,GCC266,Mentoria Acadêmica II,7,3,False,none,none,no,yes
+GCC116,Sistemas Operacionais,4,GCC267,Projeto Integrador I,7,3,False,none,none,yes,no
+GCC116,Sistemas Operacionais,4,GCC222,"Ética, Computador e Sociedade",8,4,False,none,none,no,yes
+GCC125,Redes de Computadores,4,GCC129,Sistemas Distribuídos,5,1,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC137,Empreendedorismo em Sistemas de Informação,5,1,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC175,Sistemas Gerenciadores de Banco de Dados,5,1,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,1,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC262,Grafos e suas Aplicações,5,1,False,none,none,no,no
+GCC125,Redes de Computadores,4,GAC116,Programação WEB,6,2,True,course_a_to_course_b,minimum,no,no
+GCC125,Redes de Computadores,4,GCC128,Inteligência Artificial,6,2,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC135,Gerência de Projetos de Software,6,2,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC244,Processos de Software,6,2,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC253,Complexidade e Projetos de Algoritmos,6,2,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC220,Metodologia de Pesquisa,7,3,False,none,none,no,yes
+GCC125,Redes de Computadores,4,GCC243,Qualidade de Software,7,3,False,none,none,no,no
+GCC125,Redes de Computadores,4,GCC266,Mentoria Acadêmica II,7,3,False,none,none,no,yes
+GCC125,Redes de Computadores,4,GCC267,Projeto Integrador I,7,3,False,none,none,yes,no
+GCC125,Redes de Computadores,4,GCC222,"Ética, Computador e Sociedade",8,4,False,none,none,no,yes
+GCC176,Gestão de Tecnologia da Informação,4,GCC129,Sistemas Distribuídos,5,1,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC137,Empreendedorismo em Sistemas de Informação,5,1,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC175,Sistemas Gerenciadores de Banco de Dados,5,1,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,1,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC262,Grafos e suas Aplicações,5,1,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GAC116,Programação WEB,6,2,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC128,Inteligência Artificial,6,2,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC135,Gerência de Projetos de Software,6,2,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC244,Processos de Software,6,2,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC253,Complexidade e Projetos de Algoritmos,6,2,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC220,Metodologia de Pesquisa,7,3,False,none,none,no,yes
+GCC176,Gestão de Tecnologia da Informação,4,GCC243,Qualidade de Software,7,3,False,none,none,no,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC266,Mentoria Acadêmica II,7,3,False,none,none,no,yes
+GCC176,Gestão de Tecnologia da Informação,4,GCC267,Projeto Integrador I,7,3,False,none,none,yes,no
+GCC176,Gestão de Tecnologia da Informação,4,GCC222,"Ética, Computador e Sociedade",8,4,False,none,none,no,yes
+GCC188,Engenharia de Software,4,GCC129,Sistemas Distribuídos,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC137,Empreendedorismo em Sistemas de Informação,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC175,Sistemas Gerenciadores de Banco de Dados,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC262,Grafos e suas Aplicações,5,1,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GAC116,Programação WEB,6,2,True,course_a_to_course_b,minimum,yes,no
+GCC188,Engenharia de Software,4,GCC128,Inteligência Artificial,6,2,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC135,Gerência de Projetos de Software,6,2,True,course_a_to_course_b,strong,yes,no
+GCC188,Engenharia de Software,4,GCC244,Processos de Software,6,2,True,course_a_to_course_b,strong,yes,no
+GCC188,Engenharia de Software,4,GCC253,Complexidade e Projetos de Algoritmos,6,2,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC220,Metodologia de Pesquisa,7,3,False,none,none,yes,yes
+GCC188,Engenharia de Software,4,GCC243,Qualidade de Software,7,3,True,course_a_to_course_b,strong,yes,no
+GCC188,Engenharia de Software,4,GCC266,Mentoria Acadêmica II,7,3,False,none,none,yes,yes
+GCC188,Engenharia de Software,4,GCC267,Projeto Integrador I,7,3,False,none,none,yes,no
+GCC188,Engenharia de Software,4,GCC222,"Ética, Computador e Sociedade",8,4,False,none,none,yes,yes
+GCC219,Interação Humano-Computador,4,GCC129,Sistemas Distribuídos,5,1,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC137,Empreendedorismo em Sistemas de Informação,5,1,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC175,Sistemas Gerenciadores de Banco de Dados,5,1,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,1,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC262,Grafos e suas Aplicações,5,1,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GAC116,Programação WEB,6,2,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC128,Inteligência Artificial,6,2,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC135,Gerência de Projetos de Software,6,2,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC244,Processos de Software,6,2,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC253,Complexidade e Projetos de Algoritmos,6,2,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC220,Metodologia de Pesquisa,7,3,False,none,none,no,yes
+GCC219,Interação Humano-Computador,4,GCC243,Qualidade de Software,7,3,False,none,none,no,no
+GCC219,Interação Humano-Computador,4,GCC266,Mentoria Acadêmica II,7,3,False,none,none,no,yes
+GCC219,Interação Humano-Computador,4,GCC267,Projeto Integrador I,7,3,False,none,none,yes,no
+GCC219,Interação Humano-Computador,4,GCC222,"Ética, Computador e Sociedade",8,4,False,none,none,no,yes
+GCC129,Sistemas Distribuídos,5,GAC116,Programação WEB,6,1,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC128,Inteligência Artificial,6,1,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC135,Gerência de Projetos de Software,6,1,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC244,Processos de Software,6,1,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC253,Complexidade e Projetos de Algoritmos,6,1,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC220,Metodologia de Pesquisa,7,2,False,none,none,no,yes
+GCC129,Sistemas Distribuídos,5,GCC243,Qualidade de Software,7,2,False,none,none,no,no
+GCC129,Sistemas Distribuídos,5,GCC266,Mentoria Acadêmica II,7,2,False,none,none,no,yes
+GCC129,Sistemas Distribuídos,5,GCC267,Projeto Integrador I,7,2,False,none,none,yes,no
+GCC129,Sistemas Distribuídos,5,GCC222,"Ética, Computador e Sociedade",8,3,False,none,none,no,yes
+GCC137,Empreendedorismo em Sistemas de Informação,5,GAC116,Programação WEB,6,1,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC128,Inteligência Artificial,6,1,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC135,Gerência de Projetos de Software,6,1,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC244,Processos de Software,6,1,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC253,Complexidade e Projetos de Algoritmos,6,1,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC220,Metodologia de Pesquisa,7,2,False,none,none,no,yes
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC243,Qualidade de Software,7,2,False,none,none,no,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC266,Mentoria Acadêmica II,7,2,False,none,none,no,yes
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC267,Projeto Integrador I,7,2,False,none,none,yes,no
+GCC137,Empreendedorismo em Sistemas de Informação,5,GCC222,"Ética, Computador e Sociedade",8,3,False,none,none,no,yes
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GAC116,Programação WEB,6,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC128,Inteligência Artificial,6,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC135,Gerência de Projetos de Software,6,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC244,Processos de Software,6,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC253,Complexidade e Projetos de Algoritmos,6,1,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC220,Metodologia de Pesquisa,7,2,False,none,none,no,yes
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC243,Qualidade de Software,7,2,False,none,none,no,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC266,Mentoria Acadêmica II,7,2,False,none,none,no,yes
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC267,Projeto Integrador I,7,2,False,none,none,yes,no
+GCC175,Sistemas Gerenciadores de Banco de Dados,5,GCC222,"Ética, Computador e Sociedade",8,3,False,none,none,no,yes
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GAC116,Programação WEB,6,1,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC128,Inteligência Artificial,6,1,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC135,Gerência de Projetos de Software,6,1,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC244,Processos de Software,6,1,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC253,Complexidade e Projetos de Algoritmos,6,1,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC220,Metodologia de Pesquisa,7,2,False,none,none,no,yes
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC243,Qualidade de Software,7,2,False,none,none,no,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC266,Mentoria Acadêmica II,7,2,False,none,none,no,yes
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC267,Projeto Integrador I,7,2,False,none,none,yes,no
+GCC242,"Segurança, Auditoria e Avaliação de Sistemas de Informação",5,GCC222,"Ética, Computador e Sociedade",8,3,False,none,none,no,yes
+GCC262,Grafos e suas Aplicações,5,GAC116,Programação WEB,6,1,False,none,none,no,no
+GCC262,Grafos e suas Aplicações,5,GCC128,Inteligência Artificial,6,1,False,none,none,no,no
+GCC262,Grafos e suas Aplicações,5,GCC135,Gerência de Projetos de Software,6,1,False,none,none,no,no
+GCC262,Grafos e suas Aplicações,5,GCC244,Processos de Software,6,1,False,none,none,no,no
+GCC262,Grafos e suas Aplicações,5,GCC253,Complexidade e Projetos de Algoritmos,6,1,True,course_a_to_course_b,strong,no,no
+GCC262,Grafos e suas Aplicações,5,GCC220,Metodologia de Pesquisa,7,2,False,none,none,no,yes
+GCC262,Grafos e suas Aplicações,5,GCC243,Qualidade de Software,7,2,False,none,none,no,no
+GCC262,Grafos e suas Aplicações,5,GCC266,Mentoria Acadêmica II,7,2,False,none,none,no,yes
+GCC262,Grafos e suas Aplicações,5,GCC267,Projeto Integrador I,7,2,False,none,none,yes,no
+GCC262,Grafos e suas Aplicações,5,GCC222,"Ética, Computador e Sociedade",8,3,False,none,none,no,yes
+GAC116,Programação WEB,6,GCC220,Metodologia de Pesquisa,7,1,False,none,none,no,yes
+GAC116,Programação WEB,6,GCC243,Qualidade de Software,7,1,False,none,none,no,no
+GAC116,Programação WEB,6,GCC266,Mentoria Acadêmica II,7,1,False,none,none,no,yes
+GAC116,Programação WEB,6,GCC267,Projeto Integrador I,7,1,False,none,none,yes,no
+GAC116,Programação WEB,6,GCC222,"Ética, Computador e Sociedade",8,2,False,none,none,no,yes
+GCC128,Inteligência Artificial,6,GCC220,Metodologia de Pesquisa,7,1,False,none,none,no,yes
+GCC128,Inteligência Artificial,6,GCC243,Qualidade de Software,7,1,False,none,none,no,no
+GCC128,Inteligência Artificial,6,GCC266,Mentoria Acadêmica II,7,1,False,none,none,no,yes
+GCC128,Inteligência Artificial,6,GCC267,Projeto Integrador I,7,1,False,none,none,yes,no
+GCC128,Inteligência Artificial,6,GCC222,"Ética, Computador e Sociedade",8,2,False,none,none,no,yes
+GCC135,Gerência de Projetos de Software,6,GCC220,Metodologia de Pesquisa,7,1,False,none,none,no,yes
+GCC135,Gerência de Projetos de Software,6,GCC243,Qualidade de Software,7,1,False,none,none,no,no
+GCC135,Gerência de Projetos de Software,6,GCC266,Mentoria Acadêmica II,7,1,False,none,none,no,yes
+GCC135,Gerência de Projetos de Software,6,GCC267,Projeto Integrador I,7,1,False,none,none,yes,no
+GCC135,Gerência de Projetos de Software,6,GCC222,"Ética, Computador e Sociedade",8,2,False,none,none,no,yes
+GCC244,Processos de Software,6,GCC220,Metodologia de Pesquisa,7,1,False,none,none,no,yes
+GCC244,Processos de Software,6,GCC243,Qualidade de Software,7,1,False,none,none,no,no
+GCC244,Processos de Software,6,GCC266,Mentoria Acadêmica II,7,1,False,none,none,no,yes
+GCC244,Processos de Software,6,GCC267,Projeto Integrador I,7,1,False,none,none,yes,no
+GCC244,Processos de Software,6,GCC222,"Ética, Computador e Sociedade",8,2,False,none,none,no,yes
+GCC253,Complexidade e Projetos de Algoritmos,6,GCC220,Metodologia de Pesquisa,7,1,False,none,none,no,yes
+GCC253,Complexidade e Projetos de Algoritmos,6,GCC243,Qualidade de Software,7,1,False,none,none,no,no
+GCC253,Complexidade e Projetos de Algoritmos,6,GCC266,Mentoria Acadêmica II,7,1,False,none,none,no,yes
+GCC253,Complexidade e Projetos de Algoritmos,6,GCC267,Projeto Integrador I,7,1,False,none,none,yes,no
+GCC253,Complexidade e Projetos de Algoritmos,6,GCC222,"Ética, Computador e Sociedade",8,2,False,none,none,no,yes
+GCC220,Metodologia de Pesquisa,7,GCC222,"Ética, Computador e Sociedade",8,1,False,none,none,no,yes
+GCC243,Qualidade de Software,7,GCC222,"Ética, Computador e Sociedade",8,1,False,none,none,no,yes
+GCC266,Mentoria Acadêmica II,7,GCC222,"Ética, Computador e Sociedade",8,1,False,none,none,no,yes
+GCC267,Projeto Integrador I,7,GCC222,"Ética, Computador e Sociedade",8,1,False,none,none,yes,yes

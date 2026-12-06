@@ -1,0 +1,17 @@
+{
+  "curso": "G018",
+  "base_curricular": "2024/01",
+  "excluir": [
+    "NFM1877",
+    "EFM1890",
+    "EFM1891",
+    "NFM1878",
+    "EFM1892",
+    "NFM1879",
+    "EFM1893",
+    "NFM1880",
+    "TFM1820"
+  ],
+  "pdf_sha256": "8b764ecba8d0f5ec24db6e64a339dcc6c3d2358556b60801e1ebfa47d920023a",
+  "fonte_criticidade": "bcb5e8415f4cb27c4e77fc2daa69e04dd58e0f7359a940dd5e54babea64ee400"
+}

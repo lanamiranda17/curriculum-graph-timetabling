@@ -1,0 +1,48 @@
+﻿codigo_disciplina,nome_disciplina,periodo_recomendado,numero_pre_requisitos,dependentes_diretos,criticidade_estrutural
+GFM156,Introdução à Licenciatura em Física A,1,0,3,26
+GMM159,Cálculo A,1,0,3,17
+GMM160,Cálculo B,2,1,3,14
+GFM211,Didática para o Ensino de Física e Matemática,3,1,1,14
+GFM162,Aspectos Teóricos de Ensino de Física,4,1,3,13
+GMM161,Cálculo C,3,1,2,10
+GMM114,Equações Diferenciais Ordinárias,3,1,2,9
+GFM158,Física Geral e Experimental I,2,2,1,8
+GFM161,Física Geral e Experimental III,4,2,3,7
+GFM246,Metodologias de Ensino e Acompanhamento de Estágio I,5,1,2,6
+EFM1890,Estágio supervisionado I,5,1,2,6
+GFM212,Educação e Gestão nos Processos Inclusivos,2,0,1,4
+GFM247,"Gênero, Etnia, Diversidade e Direitos Humanos",5,1,2,4
+EFM1891,Estágio supervisionado II,6,2,4,4
+GFM164,Física Geral e Experimental IV,5,2,3,4
+GFM248,Metodologias de Ensino e Acompanhamento de Estágio II,6,2,4,4
+GMM109,Álgebra Linear,4,1,1,4
+TFM1817,TCC 1 - Física,5,0,1,3
+NFM1877,Prática Extensionista: Educação Inclusiva,3,1,1,3
+GFI119,Métodos Matemáticos,5,2,2,3
+TFM1818,TCC 2 - Física,6,1,2,2
+GFM249,Educação Ambiental,6,1,1,2
+NFM1878,"Prática Extensionista: Gênero, Etnia, Diversidade e Direitos Humanos",6,2,1,2
+NFM1879,Prática Extensionista: Educação Ambiental,7,2,1,1
+GFI149,Teoria Atômica e Estrutura da Matéria,6,1,1,1
+GFM159,Física Geral e Experimental II,3,2,1,1
+GFI111,Mecânica Teórica,6,1,1,1
+GPE101,Filosofia da Educação,1,0,1,1
+NFM1875,Projetos de Extensão 1 em Física,3,0,1,1
+GFM245,Mentoria I,1,0,0,0
+GDE120,Psicologia da Educação I,2,1,0,0
+GPE106,Língua Brasileira de Sinais (Libras),2,0,0,0
+GFM210,Introdução à Astronomia,1,0,0,0
+GFI151,Introdução à Termodinâmica Estatística,4,2,0,0
+NFM1876,Projetos de Extensão 2 em Física,5,1,0,0
+GFM213,Metodologia de Pesquisa,5,1,0,0
+EFM1892,Estágio supervisionado III,7,2,0,0
+GFM215,Tecnologias Aplicadas ao Ensino de Física e Matemática,7,1,0,0
+GFI112,Teoria Eletromagnética,7,2,0,0
+GFM250,Metodologias de Ensino e Acompanhamento de Estágio III,7,2,0,0
+TFM1819,TCC 3 - Física,7,1,0,0
+EFM1893,Estágio supervisionado IV,8,2,0,0
+GFI114,Mecânica Quântica I,8,2,0,0
+GFM251,Metodologias de Ensino e Acompanhamento de Estágio IV,8,2,0,0
+GFM252,História e Filosofia no Ensino de Ciências,8,1,0,0
+NFM1880,Extensão no Ensino de Física,8,1,0,0
+TFM1820,TCC 4 - Física,8,1,0,0

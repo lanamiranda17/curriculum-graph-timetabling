@@ -1,0 +1,156 @@
+=== ESTATÍSTICAS DO CONJUNTO DE DADOS ===
+Número de disciplinas: 45
+Número de relações de pré-requisito: 21
+O grafo de pré-requisitos é acíclico? Sim
+
+Disciplinas por período:
+1º período: 6
+2º período: 6
+3º período: 5
+4º período: 5
+5º período: 6
+6º período: 6
+7º período: 6
+8º período: 3
+9º período: 2
+
+Disciplinas ordenadas por número de dependentes diretos:
+GAP144: 2
+GAP147: 2
+GDI169: 2
+GAE328: 2
+GEL102: 1
+GMM101: 1
+GAP113: 1
+GAP139: 1
+GDI158: 1
+GAP101: 1
+GAP106: 1
+GAP130: 1
+GAP150: 1
+GAP111: 1
+GAP151: 1
+GAP126: 1
+GAP156: 1
+
+Disciplinas sem dependentes diretos:
+GAP145
+GCH102
+GCH104
+GAP146
+GCH189
+GES107
+GAP148
+GAP149
+GDI170
+GAE225
+GAE211
+GAP115
+GAP121
+GAP122
+GAE260
+GAP152
+GAP154
+GAP159
+GAP160
+GAE207
+GAP108
+GAP153
+GAP155
+GAP105
+GAP125
+GAP127
+EAP2617
+TAP2612
+
+Disciplinas ordenadas por número de pré-requisitos:
+GAP156: 3
+GES107: 1
+GAP147: 1
+GDI170: 1
+GAE225: 1
+GAP106: 1
+GAP130: 1
+GAE211: 1
+GAP115: 1
+GAP121: 1
+GAP151: 1
+GAE260: 1
+GAE328: 1
+GAP152: 1
+GAP126: 1
+GAP153: 1
+GAP155: 1
+GAP125: 1
+TAP2612: 1
+
+Disciplinas sem pré-requisitos:
+GAP144
+GAP145
+GCH102
+GCH104
+GEL102
+GMM101
+GAP113
+GAP139
+GAP146
+GCH189
+GDI158
+GAP101
+GAP148
+GAP149
+GAP150
+GDI169
+GAP111
+GAP122
+GAP154
+GAP159
+GAP160
+GAE207
+GAP108
+GAP105
+GAP127
+EAP2617
+
+Disciplinas isoladas no grafo:
+GAP145
+GCH102
+GCH104
+GAP146
+GCH189
+GAP148
+GAP149
+GAP122
+GAP154
+GAP159
+GAP160
+GAE207
+GAP108
+GAP105
+GAP127
+EAP2617
+
+Densidade do grafo: 0.0106
+
+Disciplinas ordenadas por criticidade estrutural:
+GAP144: 7
+GAP147: 5
+GAP130: 3
+GEL102: 2
+GAP113: 2
+GAP139: 2
+GAP101: 2
+GAP150: 2
+GDI169: 2
+GAP111: 2
+GAE328: 2
+GMM101: 1
+GDI158: 1
+GAP106: 1
+GAP151: 1
+GAP126: 1
+GAP156: 1
+
+Total de créditos das disciplinas obrigatórias: 160
+
+Carga horária total das disciplinas obrigatórias: 3094 horas

@@ -1,0 +1,1124 @@
+﻿course_a_code,course_a_name,course_a_semester,course_b_code,course_b_name,course_b_semester,semester_distance,has_precedence,dependency_direction,precedence_type,corequisite_limitation,percentage_requirement_limitation
+GCH102,Introdução à Filosofia,1,GAE247,Economia Aplicada ao Direito,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI105,Teoria da Constituição,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI106,Direito Civil I,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI109,Direito Penal I,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI175,Metodologia da Pesquisa Jurídica,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI262,Metodologias da Prática Extensionista,2,1,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GCH228,Psicologia Aplicada ao Direito,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI107,Direito Civil II,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI108,Direito Constitucional I,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI112,Direito Penal II,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI120,Teoria Geral do Processo,3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI156,"Negociação, Mediação e Arbitragem",3,2,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI111,Direito Civil III,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI114,Direito Constitucional II,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI118,Direito Penal III,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI124,Direito Processual Civil I,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI138,Direito Internacional Público,4,3,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI117,Direito Civil IV,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI126,Direito do Trabalho I,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI157,Ética Profissional,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI176,Direito Penal IV,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI263,Direito Processual Civil II,5,4,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI122,Direito Processual Penal I,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI123,Direito Civil V,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI128,Direito do Trabalho II,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI129,Direito Administrativo I,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI131,Direito Processual Civil III,6,5,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI130,Direito Processual Penal II,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI134,Direito Administrativo II,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI161,Direito Civil VI,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI165,Direito Ambiental,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI264,Direito Processual Civil IV,7,6,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI113,Direito Empresarial I,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI132,Direito Processual do Trabalho,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI137,Direito Tributário I,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI162,Direito Civil VII,8,7,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI121,Direito Empresarial II,9,8,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI141,Direito Tributário II,9,8,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI163,Filosofia do Direito,9,8,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI265,Direito Digital,9,8,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI116,Direito do Consumidor,10,9,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI142,Direito Internacional Privado,10,9,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI143,Hermenêutica Jurídica,10,9,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI177,Direito Empresarial III,10,9,False,none,none,no,no
+GCH102,Introdução à Filosofia,1,GDI266,Direito Previdenciário,10,9,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GAE247,Economia Aplicada ao Direito,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI105,Teoria da Constituição,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI106,Direito Civil I,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI109,Direito Penal I,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI175,Metodologia da Pesquisa Jurídica,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI262,Metodologias da Prática Extensionista,2,1,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GCH228,Psicologia Aplicada ao Direito,3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI107,Direito Civil II,3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI108,Direito Constitucional I,3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI112,Direito Penal II,3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI120,Teoria Geral do Processo,3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI156,"Negociação, Mediação e Arbitragem",3,2,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI111,Direito Civil III,4,3,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI114,Direito Constitucional II,4,3,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI118,Direito Penal III,4,3,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI124,Direito Processual Civil I,4,3,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI138,Direito Internacional Público,4,3,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI117,Direito Civil IV,5,4,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI126,Direito do Trabalho I,5,4,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI157,Ética Profissional,5,4,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI176,Direito Penal IV,5,4,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI263,Direito Processual Civil II,5,4,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI122,Direito Processual Penal I,6,5,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI123,Direito Civil V,6,5,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI128,Direito do Trabalho II,6,5,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI129,Direito Administrativo I,6,5,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI131,Direito Processual Civil III,6,5,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI130,Direito Processual Penal II,7,6,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI134,Direito Administrativo II,7,6,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI161,Direito Civil VI,7,6,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI165,Direito Ambiental,7,6,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI264,Direito Processual Civil IV,7,6,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI113,Direito Empresarial I,8,7,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI132,Direito Processual do Trabalho,8,7,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI137,Direito Tributário I,8,7,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI162,Direito Civil VII,8,7,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI121,Direito Empresarial II,9,8,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI141,Direito Tributário II,9,8,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI163,Filosofia do Direito,9,8,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI265,Direito Digital,9,8,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI116,Direito do Consumidor,10,9,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI142,Direito Internacional Privado,10,9,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI143,Hermenêutica Jurídica,10,9,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI177,Direito Empresarial III,10,9,False,none,none,no,no
+GCH225,Introdução à Sociologia e Antropologia,1,GDI266,Direito Previdenciário,10,9,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GAE247,Economia Aplicada ao Direito,2,1,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI105,Teoria da Constituição,2,1,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI106,Direito Civil I,2,1,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI109,Direito Penal I,2,1,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI175,Metodologia da Pesquisa Jurídica,2,1,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI262,Metodologias da Prática Extensionista,2,1,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GCH228,Psicologia Aplicada ao Direito,3,2,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI107,Direito Civil II,3,2,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI108,Direito Constitucional I,3,2,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI112,Direito Penal II,3,2,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI120,Teoria Geral do Processo,3,2,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI156,"Negociação, Mediação e Arbitragem",3,2,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI111,Direito Civil III,4,3,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI114,Direito Constitucional II,4,3,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI118,Direito Penal III,4,3,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI124,Direito Processual Civil I,4,3,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI138,Direito Internacional Público,4,3,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI117,Direito Civil IV,5,4,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI126,Direito do Trabalho I,5,4,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI157,Ética Profissional,5,4,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI176,Direito Penal IV,5,4,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI263,Direito Processual Civil II,5,4,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI122,Direito Processual Penal I,6,5,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI123,Direito Civil V,6,5,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI128,Direito do Trabalho II,6,5,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI129,Direito Administrativo I,6,5,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI131,Direito Processual Civil III,6,5,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI130,Direito Processual Penal II,7,6,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI134,Direito Administrativo II,7,6,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI161,Direito Civil VI,7,6,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI165,Direito Ambiental,7,6,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI264,Direito Processual Civil IV,7,6,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI113,Direito Empresarial I,8,7,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI132,Direito Processual do Trabalho,8,7,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI137,Direito Tributário I,8,7,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI162,Direito Civil VII,8,7,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI121,Direito Empresarial II,9,8,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI141,Direito Tributário II,9,8,True,course_a_to_course_b,strong,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI163,Filosofia do Direito,9,8,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI265,Direito Digital,9,8,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI116,Direito do Consumidor,10,9,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI142,Direito Internacional Privado,10,9,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI143,Hermenêutica Jurídica,10,9,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI177,Direito Empresarial III,10,9,False,none,none,no,no
+GCH238,Ciência Política e Teoria do Estado,1,GDI266,Direito Previdenciário,10,9,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GAE247,Economia Aplicada ao Direito,2,1,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI105,Teoria da Constituição,2,1,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI106,Direito Civil I,2,1,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI109,Direito Penal I,2,1,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI175,Metodologia da Pesquisa Jurídica,2,1,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI262,Metodologias da Prática Extensionista,2,1,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GCH228,Psicologia Aplicada ao Direito,3,2,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI107,Direito Civil II,3,2,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI108,Direito Constitucional I,3,2,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI112,Direito Penal II,3,2,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI120,Teoria Geral do Processo,3,2,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI156,"Negociação, Mediação e Arbitragem",3,2,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI111,Direito Civil III,4,3,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI114,Direito Constitucional II,4,3,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI118,Direito Penal III,4,3,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI124,Direito Processual Civil I,4,3,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI138,Direito Internacional Público,4,3,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI117,Direito Civil IV,5,4,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI126,Direito do Trabalho I,5,4,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI157,Ética Profissional,5,4,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI176,Direito Penal IV,5,4,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI263,Direito Processual Civil II,5,4,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI122,Direito Processual Penal I,6,5,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI123,Direito Civil V,6,5,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI128,Direito do Trabalho II,6,5,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI129,Direito Administrativo I,6,5,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI131,Direito Processual Civil III,6,5,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI130,Direito Processual Penal II,7,6,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI134,Direito Administrativo II,7,6,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI161,Direito Civil VI,7,6,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI165,Direito Ambiental,7,6,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI264,Direito Processual Civil IV,7,6,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI113,Direito Empresarial I,8,7,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI132,Direito Processual do Trabalho,8,7,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI137,Direito Tributário I,8,7,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI162,Direito Civil VII,8,7,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI121,Direito Empresarial II,9,8,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI141,Direito Tributário II,9,8,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI163,Filosofia do Direito,9,8,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI265,Direito Digital,9,8,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI116,Direito do Consumidor,10,9,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI142,Direito Internacional Privado,10,9,True,course_a_to_course_b,strong,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI143,Hermenêutica Jurídica,10,9,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI177,Direito Empresarial III,10,9,False,none,none,no,no
+GDI101,Introdução ao Estudo do Direito,1,GDI266,Direito Previdenciário,10,9,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GAE247,Economia Aplicada ao Direito,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI105,Teoria da Constituição,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI106,Direito Civil I,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI109,Direito Penal I,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI175,Metodologia da Pesquisa Jurídica,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI262,Metodologias da Prática Extensionista,2,1,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GCH228,Psicologia Aplicada ao Direito,3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI107,Direito Civil II,3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI108,Direito Constitucional I,3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI112,Direito Penal II,3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI120,Teoria Geral do Processo,3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI156,"Negociação, Mediação e Arbitragem",3,2,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI111,Direito Civil III,4,3,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI114,Direito Constitucional II,4,3,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI118,Direito Penal III,4,3,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI124,Direito Processual Civil I,4,3,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI138,Direito Internacional Público,4,3,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI117,Direito Civil IV,5,4,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI126,Direito do Trabalho I,5,4,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI157,Ética Profissional,5,4,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI176,Direito Penal IV,5,4,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI263,Direito Processual Civil II,5,4,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI122,Direito Processual Penal I,6,5,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI123,Direito Civil V,6,5,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI128,Direito do Trabalho II,6,5,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI129,Direito Administrativo I,6,5,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI131,Direito Processual Civil III,6,5,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI130,Direito Processual Penal II,7,6,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI134,Direito Administrativo II,7,6,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI161,Direito Civil VI,7,6,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI165,Direito Ambiental,7,6,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI264,Direito Processual Civil IV,7,6,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI113,Direito Empresarial I,8,7,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI132,Direito Processual do Trabalho,8,7,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI137,Direito Tributário I,8,7,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI162,Direito Civil VII,8,7,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI121,Direito Empresarial II,9,8,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI141,Direito Tributário II,9,8,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI163,Filosofia do Direito,9,8,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI265,Direito Digital,9,8,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI116,Direito do Consumidor,10,9,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI142,Direito Internacional Privado,10,9,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI143,Hermenêutica Jurídica,10,9,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI177,Direito Empresarial III,10,9,False,none,none,no,no
+GEL234,Leitura e Produção de Texto Jurídico,1,GDI266,Direito Previdenciário,10,9,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI107,Direito Civil II,3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI108,Direito Constitucional I,3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI112,Direito Penal II,3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI111,Direito Civil III,4,2,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI114,Direito Constitucional II,4,2,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI118,Direito Penal III,4,2,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI117,Direito Civil IV,5,3,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI176,Direito Penal IV,5,3,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI123,Direito Civil V,6,4,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI129,Direito Administrativo I,6,4,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI134,Direito Administrativo II,7,5,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI161,Direito Civil VI,7,5,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI165,Direito Ambiental,7,5,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI137,Direito Tributário I,8,6,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI162,Direito Civil VII,8,6,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI141,Direito Tributário II,9,7,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GAE247,Economia Aplicada ao Direito,2,GDI266,Direito Previdenciário,10,8,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI107,Direito Civil II,3,1,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI108,Direito Constitucional I,3,1,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI112,Direito Penal II,3,1,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI111,Direito Civil III,4,2,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI114,Direito Constitucional II,4,2,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI118,Direito Penal III,4,2,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI117,Direito Civil IV,5,3,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI176,Direito Penal IV,5,3,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI123,Direito Civil V,6,4,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI129,Direito Administrativo I,6,4,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI134,Direito Administrativo II,7,5,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI161,Direito Civil VI,7,5,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI165,Direito Ambiental,7,5,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI137,Direito Tributário I,8,6,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI162,Direito Civil VII,8,6,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI141,Direito Tributário II,9,7,True,course_a_to_course_b,strong,no,no
+GDI105,Teoria da Constituição,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GDI105,Teoria da Constituição,2,GDI266,Direito Previdenciário,10,8,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI107,Direito Civil II,3,1,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI108,Direito Constitucional I,3,1,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI112,Direito Penal II,3,1,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI111,Direito Civil III,4,2,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI114,Direito Constitucional II,4,2,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI118,Direito Penal III,4,2,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI117,Direito Civil IV,5,3,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI176,Direito Penal IV,5,3,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI123,Direito Civil V,6,4,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI129,Direito Administrativo I,6,4,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI134,Direito Administrativo II,7,5,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI161,Direito Civil VI,7,5,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI165,Direito Ambiental,7,5,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI137,Direito Tributário I,8,6,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI162,Direito Civil VII,8,6,True,course_a_to_course_b,strong,no,no
+GDI106,Direito Civil I,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI141,Direito Tributário II,9,7,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GDI106,Direito Civil I,2,GDI266,Direito Previdenciário,10,8,False,none,none,no,no
+GDI109,Direito Penal I,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI107,Direito Civil II,3,1,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI108,Direito Constitucional I,3,1,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI112,Direito Penal II,3,1,True,course_a_to_course_b,strong,no,no
+GDI109,Direito Penal I,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI111,Direito Civil III,4,2,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI114,Direito Constitucional II,4,2,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI118,Direito Penal III,4,2,True,course_a_to_course_b,strong,no,no
+GDI109,Direito Penal I,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI117,Direito Civil IV,5,3,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI176,Direito Penal IV,5,3,True,course_a_to_course_b,strong,no,no
+GDI109,Direito Penal I,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI123,Direito Civil V,6,4,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI129,Direito Administrativo I,6,4,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI134,Direito Administrativo II,7,5,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI161,Direito Civil VI,7,5,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI165,Direito Ambiental,7,5,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI137,Direito Tributário I,8,6,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI162,Direito Civil VII,8,6,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI141,Direito Tributário II,9,7,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GDI109,Direito Penal I,2,GDI266,Direito Previdenciário,10,8,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI107,Direito Civil II,3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI108,Direito Constitucional I,3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI112,Direito Penal II,3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI111,Direito Civil III,4,2,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI114,Direito Constitucional II,4,2,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI118,Direito Penal III,4,2,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI117,Direito Civil IV,5,3,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI176,Direito Penal IV,5,3,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI123,Direito Civil V,6,4,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI129,Direito Administrativo I,6,4,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI134,Direito Administrativo II,7,5,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI161,Direito Civil VI,7,5,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI165,Direito Ambiental,7,5,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI137,Direito Tributário I,8,6,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI162,Direito Civil VII,8,6,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI141,Direito Tributário II,9,7,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GDI175,Metodologia da Pesquisa Jurídica,2,GDI266,Direito Previdenciário,10,8,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GCH228,Psicologia Aplicada ao Direito,3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI107,Direito Civil II,3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI108,Direito Constitucional I,3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI112,Direito Penal II,3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI120,Teoria Geral do Processo,3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI156,"Negociação, Mediação e Arbitragem",3,1,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI111,Direito Civil III,4,2,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI114,Direito Constitucional II,4,2,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI118,Direito Penal III,4,2,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI124,Direito Processual Civil I,4,2,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI138,Direito Internacional Público,4,2,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI117,Direito Civil IV,5,3,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI126,Direito do Trabalho I,5,3,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI157,Ética Profissional,5,3,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI176,Direito Penal IV,5,3,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI263,Direito Processual Civil II,5,3,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI122,Direito Processual Penal I,6,4,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI123,Direito Civil V,6,4,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI128,Direito do Trabalho II,6,4,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI129,Direito Administrativo I,6,4,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI131,Direito Processual Civil III,6,4,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI130,Direito Processual Penal II,7,5,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI134,Direito Administrativo II,7,5,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI161,Direito Civil VI,7,5,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI165,Direito Ambiental,7,5,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI264,Direito Processual Civil IV,7,5,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI113,Direito Empresarial I,8,6,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI132,Direito Processual do Trabalho,8,6,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI137,Direito Tributário I,8,6,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI162,Direito Civil VII,8,6,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI121,Direito Empresarial II,9,7,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI141,Direito Tributário II,9,7,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI163,Filosofia do Direito,9,7,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI265,Direito Digital,9,7,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI116,Direito do Consumidor,10,8,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI142,Direito Internacional Privado,10,8,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI143,Hermenêutica Jurídica,10,8,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI177,Direito Empresarial III,10,8,False,none,none,no,no
+GDI262,Metodologias da Prática Extensionista,2,GDI266,Direito Previdenciário,10,8,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI111,Direito Civil III,4,1,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI114,Direito Constitucional II,4,1,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI124,Direito Processual Civil I,4,1,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI117,Direito Civil IV,5,2,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI263,Direito Processual Civil II,5,2,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI122,Direito Processual Penal I,6,3,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI123,Direito Civil V,6,3,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI129,Direito Administrativo I,6,3,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI131,Direito Processual Civil III,6,3,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI130,Direito Processual Penal II,7,4,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI134,Direito Administrativo II,7,4,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI161,Direito Civil VI,7,4,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI165,Direito Ambiental,7,4,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI264,Direito Processual Civil IV,7,4,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI137,Direito Tributário I,8,5,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI162,Direito Civil VII,8,5,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI141,Direito Tributário II,9,6,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GCH228,Psicologia Aplicada ao Direito,3,GDI266,Direito Previdenciário,10,7,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI111,Direito Civil III,4,1,True,course_a_to_course_b,strong,no,no
+GDI107,Direito Civil II,3,GDI114,Direito Constitucional II,4,1,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI124,Direito Processual Civil I,4,1,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI117,Direito Civil IV,5,2,True,course_a_to_course_b,strong,no,no
+GDI107,Direito Civil II,3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI263,Direito Processual Civil II,5,2,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI122,Direito Processual Penal I,6,3,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI123,Direito Civil V,6,3,True,course_a_to_course_b,strong,no,no
+GDI107,Direito Civil II,3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI129,Direito Administrativo I,6,3,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI131,Direito Processual Civil III,6,3,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI130,Direito Processual Penal II,7,4,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI134,Direito Administrativo II,7,4,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI161,Direito Civil VI,7,4,True,course_a_to_course_b,strong,no,no
+GDI107,Direito Civil II,3,GDI165,Direito Ambiental,7,4,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI264,Direito Processual Civil IV,7,4,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI137,Direito Tributário I,8,5,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI162,Direito Civil VII,8,5,True,course_a_to_course_b,strong,no,no
+GDI107,Direito Civil II,3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI141,Direito Tributário II,9,6,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GDI107,Direito Civil II,3,GDI266,Direito Previdenciário,10,7,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI111,Direito Civil III,4,1,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI114,Direito Constitucional II,4,1,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI124,Direito Processual Civil I,4,1,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI117,Direito Civil IV,5,2,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI263,Direito Processual Civil II,5,2,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI122,Direito Processual Penal I,6,3,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI123,Direito Civil V,6,3,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI129,Direito Administrativo I,6,3,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI131,Direito Processual Civil III,6,3,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI130,Direito Processual Penal II,7,4,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI134,Direito Administrativo II,7,4,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI161,Direito Civil VI,7,4,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI165,Direito Ambiental,7,4,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI264,Direito Processual Civil IV,7,4,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI137,Direito Tributário I,8,5,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI162,Direito Civil VII,8,5,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI141,Direito Tributário II,9,6,True,course_a_to_course_b,strong,no,no
+GDI108,Direito Constitucional I,3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GDI108,Direito Constitucional I,3,GDI266,Direito Previdenciário,10,7,True,course_a_to_course_b,strong,no,no
+GDI112,Direito Penal II,3,GDI111,Direito Civil III,4,1,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI114,Direito Constitucional II,4,1,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI124,Direito Processual Civil I,4,1,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI117,Direito Civil IV,5,2,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI263,Direito Processual Civil II,5,2,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI122,Direito Processual Penal I,6,3,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI123,Direito Civil V,6,3,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI129,Direito Administrativo I,6,3,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI131,Direito Processual Civil III,6,3,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI130,Direito Processual Penal II,7,4,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI134,Direito Administrativo II,7,4,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI161,Direito Civil VI,7,4,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI165,Direito Ambiental,7,4,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI264,Direito Processual Civil IV,7,4,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI137,Direito Tributário I,8,5,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI162,Direito Civil VII,8,5,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI141,Direito Tributário II,9,6,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GDI112,Direito Penal II,3,GDI266,Direito Previdenciário,10,7,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI111,Direito Civil III,4,1,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI114,Direito Constitucional II,4,1,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI124,Direito Processual Civil I,4,1,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI117,Direito Civil IV,5,2,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI263,Direito Processual Civil II,5,2,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI122,Direito Processual Penal I,6,3,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI123,Direito Civil V,6,3,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI129,Direito Administrativo I,6,3,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI131,Direito Processual Civil III,6,3,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI130,Direito Processual Penal II,7,4,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI134,Direito Administrativo II,7,4,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI161,Direito Civil VI,7,4,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI165,Direito Ambiental,7,4,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI264,Direito Processual Civil IV,7,4,True,course_a_to_course_b,strong,no,no
+GDI120,Teoria Geral do Processo,3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI137,Direito Tributário I,8,5,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI162,Direito Civil VII,8,5,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI141,Direito Tributário II,9,6,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GDI120,Teoria Geral do Processo,3,GDI266,Direito Previdenciário,10,7,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI111,Direito Civil III,4,1,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI114,Direito Constitucional II,4,1,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI118,Direito Penal III,4,1,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI124,Direito Processual Civil I,4,1,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI138,Direito Internacional Público,4,1,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI117,Direito Civil IV,5,2,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI126,Direito do Trabalho I,5,2,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI157,Ética Profissional,5,2,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI176,Direito Penal IV,5,2,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI263,Direito Processual Civil II,5,2,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI122,Direito Processual Penal I,6,3,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI123,Direito Civil V,6,3,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI128,Direito do Trabalho II,6,3,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI129,Direito Administrativo I,6,3,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI131,Direito Processual Civil III,6,3,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI130,Direito Processual Penal II,7,4,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI134,Direito Administrativo II,7,4,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI161,Direito Civil VI,7,4,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI165,Direito Ambiental,7,4,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI264,Direito Processual Civil IV,7,4,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI113,Direito Empresarial I,8,5,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI132,Direito Processual do Trabalho,8,5,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI137,Direito Tributário I,8,5,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI162,Direito Civil VII,8,5,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI121,Direito Empresarial II,9,6,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI141,Direito Tributário II,9,6,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI163,Filosofia do Direito,9,6,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI265,Direito Digital,9,6,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI116,Direito do Consumidor,10,7,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI142,Direito Internacional Privado,10,7,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI143,Hermenêutica Jurídica,10,7,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI177,Direito Empresarial III,10,7,False,none,none,no,no
+GDI156,"Negociação, Mediação e Arbitragem",3,GDI266,Direito Previdenciário,10,7,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI117,Direito Civil IV,5,1,True,course_a_to_course_b,strong,no,no
+GDI111,Direito Civil III,4,GDI126,Direito do Trabalho I,5,1,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI157,Ética Profissional,5,1,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI176,Direito Penal IV,5,1,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI263,Direito Processual Civil II,5,1,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI122,Direito Processual Penal I,6,2,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI123,Direito Civil V,6,2,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI128,Direito do Trabalho II,6,2,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI129,Direito Administrativo I,6,2,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI131,Direito Processual Civil III,6,2,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI130,Direito Processual Penal II,7,3,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI134,Direito Administrativo II,7,3,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI161,Direito Civil VI,7,3,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI165,Direito Ambiental,7,3,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI264,Direito Processual Civil IV,7,3,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI113,Direito Empresarial I,8,4,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI132,Direito Processual do Trabalho,8,4,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI137,Direito Tributário I,8,4,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI162,Direito Civil VII,8,4,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI121,Direito Empresarial II,9,5,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI141,Direito Tributário II,9,5,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI163,Filosofia do Direito,9,5,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI265,Direito Digital,9,5,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI116,Direito do Consumidor,10,6,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI142,Direito Internacional Privado,10,6,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI143,Hermenêutica Jurídica,10,6,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI177,Direito Empresarial III,10,6,False,none,none,no,no
+GDI111,Direito Civil III,4,GDI266,Direito Previdenciário,10,6,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI117,Direito Civil IV,5,1,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI126,Direito do Trabalho I,5,1,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI157,Ética Profissional,5,1,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI176,Direito Penal IV,5,1,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI263,Direito Processual Civil II,5,1,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI122,Direito Processual Penal I,6,2,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI123,Direito Civil V,6,2,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI128,Direito do Trabalho II,6,2,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI129,Direito Administrativo I,6,2,True,course_a_to_course_b,strong,no,no
+GDI114,Direito Constitucional II,4,GDI131,Direito Processual Civil III,6,2,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI130,Direito Processual Penal II,7,3,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI134,Direito Administrativo II,7,3,True,course_a_to_course_b,strong,no,no
+GDI114,Direito Constitucional II,4,GDI161,Direito Civil VI,7,3,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI165,Direito Ambiental,7,3,True,course_a_to_course_b,strong,no,no
+GDI114,Direito Constitucional II,4,GDI264,Direito Processual Civil IV,7,3,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI113,Direito Empresarial I,8,4,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI132,Direito Processual do Trabalho,8,4,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI137,Direito Tributário I,8,4,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI162,Direito Civil VII,8,4,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI121,Direito Empresarial II,9,5,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI141,Direito Tributário II,9,5,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI163,Filosofia do Direito,9,5,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI265,Direito Digital,9,5,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI116,Direito do Consumidor,10,6,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI142,Direito Internacional Privado,10,6,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI143,Hermenêutica Jurídica,10,6,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI177,Direito Empresarial III,10,6,False,none,none,no,no
+GDI114,Direito Constitucional II,4,GDI266,Direito Previdenciário,10,6,True,course_a_to_course_b,strong,no,no
+GDI118,Direito Penal III,4,GDI117,Direito Civil IV,5,1,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI126,Direito do Trabalho I,5,1,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI157,Ética Profissional,5,1,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI176,Direito Penal IV,5,1,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI263,Direito Processual Civil II,5,1,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI122,Direito Processual Penal I,6,2,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI123,Direito Civil V,6,2,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI128,Direito do Trabalho II,6,2,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI129,Direito Administrativo I,6,2,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI131,Direito Processual Civil III,6,2,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI130,Direito Processual Penal II,7,3,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI134,Direito Administrativo II,7,3,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI161,Direito Civil VI,7,3,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI165,Direito Ambiental,7,3,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI264,Direito Processual Civil IV,7,3,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI113,Direito Empresarial I,8,4,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI132,Direito Processual do Trabalho,8,4,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI137,Direito Tributário I,8,4,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI162,Direito Civil VII,8,4,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI121,Direito Empresarial II,9,5,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI141,Direito Tributário II,9,5,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI163,Filosofia do Direito,9,5,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI265,Direito Digital,9,5,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI116,Direito do Consumidor,10,6,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI142,Direito Internacional Privado,10,6,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI143,Hermenêutica Jurídica,10,6,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI177,Direito Empresarial III,10,6,False,none,none,no,no
+GDI118,Direito Penal III,4,GDI266,Direito Previdenciário,10,6,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI117,Direito Civil IV,5,1,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI126,Direito do Trabalho I,5,1,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI157,Ética Profissional,5,1,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI176,Direito Penal IV,5,1,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI263,Direito Processual Civil II,5,1,True,course_a_to_course_b,strong,no,no
+GDI124,Direito Processual Civil I,4,GDI122,Direito Processual Penal I,6,2,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI123,Direito Civil V,6,2,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI128,Direito do Trabalho II,6,2,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI129,Direito Administrativo I,6,2,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI131,Direito Processual Civil III,6,2,True,course_a_to_course_b,strong,no,no
+GDI124,Direito Processual Civil I,4,GDI130,Direito Processual Penal II,7,3,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI134,Direito Administrativo II,7,3,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI161,Direito Civil VI,7,3,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI165,Direito Ambiental,7,3,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI264,Direito Processual Civil IV,7,3,True,course_a_to_course_b,strong,no,no
+GDI124,Direito Processual Civil I,4,GDI113,Direito Empresarial I,8,4,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI132,Direito Processual do Trabalho,8,4,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI137,Direito Tributário I,8,4,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI162,Direito Civil VII,8,4,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI121,Direito Empresarial II,9,5,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI141,Direito Tributário II,9,5,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI163,Filosofia do Direito,9,5,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI265,Direito Digital,9,5,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI116,Direito do Consumidor,10,6,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI142,Direito Internacional Privado,10,6,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI143,Hermenêutica Jurídica,10,6,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI177,Direito Empresarial III,10,6,False,none,none,no,no
+GDI124,Direito Processual Civil I,4,GDI266,Direito Previdenciário,10,6,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI117,Direito Civil IV,5,1,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI126,Direito do Trabalho I,5,1,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI157,Ética Profissional,5,1,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI176,Direito Penal IV,5,1,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI263,Direito Processual Civil II,5,1,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI122,Direito Processual Penal I,6,2,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI123,Direito Civil V,6,2,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI128,Direito do Trabalho II,6,2,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI129,Direito Administrativo I,6,2,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI131,Direito Processual Civil III,6,2,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI130,Direito Processual Penal II,7,3,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI134,Direito Administrativo II,7,3,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI161,Direito Civil VI,7,3,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI165,Direito Ambiental,7,3,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI264,Direito Processual Civil IV,7,3,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI113,Direito Empresarial I,8,4,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI132,Direito Processual do Trabalho,8,4,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI137,Direito Tributário I,8,4,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI162,Direito Civil VII,8,4,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI121,Direito Empresarial II,9,5,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI141,Direito Tributário II,9,5,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI163,Filosofia do Direito,9,5,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI265,Direito Digital,9,5,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI116,Direito do Consumidor,10,6,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI142,Direito Internacional Privado,10,6,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI143,Hermenêutica Jurídica,10,6,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI177,Direito Empresarial III,10,6,False,none,none,no,no
+GDI138,Direito Internacional Público,4,GDI266,Direito Previdenciário,10,6,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI122,Direito Processual Penal I,6,1,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI123,Direito Civil V,6,1,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI128,Direito do Trabalho II,6,1,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI129,Direito Administrativo I,6,1,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI131,Direito Processual Civil III,6,1,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI130,Direito Processual Penal II,7,2,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI134,Direito Administrativo II,7,2,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI161,Direito Civil VI,7,2,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI165,Direito Ambiental,7,2,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI264,Direito Processual Civil IV,7,2,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI113,Direito Empresarial I,8,3,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI132,Direito Processual do Trabalho,8,3,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI137,Direito Tributário I,8,3,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI162,Direito Civil VII,8,3,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI121,Direito Empresarial II,9,4,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI141,Direito Tributário II,9,4,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI163,Filosofia do Direito,9,4,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI265,Direito Digital,9,4,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI116,Direito do Consumidor,10,5,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI142,Direito Internacional Privado,10,5,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI143,Hermenêutica Jurídica,10,5,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI177,Direito Empresarial III,10,5,False,none,none,no,no
+GDI117,Direito Civil IV,5,GDI266,Direito Previdenciário,10,5,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI122,Direito Processual Penal I,6,1,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI123,Direito Civil V,6,1,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI128,Direito do Trabalho II,6,1,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI129,Direito Administrativo I,6,1,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI131,Direito Processual Civil III,6,1,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI130,Direito Processual Penal II,7,2,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI134,Direito Administrativo II,7,2,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI161,Direito Civil VI,7,2,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI165,Direito Ambiental,7,2,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI264,Direito Processual Civil IV,7,2,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI113,Direito Empresarial I,8,3,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI132,Direito Processual do Trabalho,8,3,True,course_a_to_course_b,strong,no,no
+GDI126,Direito do Trabalho I,5,GDI137,Direito Tributário I,8,3,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI162,Direito Civil VII,8,3,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI121,Direito Empresarial II,9,4,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI141,Direito Tributário II,9,4,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI163,Filosofia do Direito,9,4,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI265,Direito Digital,9,4,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI116,Direito do Consumidor,10,5,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI142,Direito Internacional Privado,10,5,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI143,Hermenêutica Jurídica,10,5,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI177,Direito Empresarial III,10,5,False,none,none,no,no
+GDI126,Direito do Trabalho I,5,GDI266,Direito Previdenciário,10,5,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI122,Direito Processual Penal I,6,1,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI123,Direito Civil V,6,1,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI128,Direito do Trabalho II,6,1,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI129,Direito Administrativo I,6,1,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI131,Direito Processual Civil III,6,1,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI130,Direito Processual Penal II,7,2,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI134,Direito Administrativo II,7,2,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI161,Direito Civil VI,7,2,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI165,Direito Ambiental,7,2,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI264,Direito Processual Civil IV,7,2,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI113,Direito Empresarial I,8,3,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI132,Direito Processual do Trabalho,8,3,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI137,Direito Tributário I,8,3,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI162,Direito Civil VII,8,3,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI121,Direito Empresarial II,9,4,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI141,Direito Tributário II,9,4,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI163,Filosofia do Direito,9,4,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI265,Direito Digital,9,4,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI116,Direito do Consumidor,10,5,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI142,Direito Internacional Privado,10,5,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI143,Hermenêutica Jurídica,10,5,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI177,Direito Empresarial III,10,5,False,none,none,no,no
+GDI157,Ética Profissional,5,GDI266,Direito Previdenciário,10,5,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI122,Direito Processual Penal I,6,1,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI123,Direito Civil V,6,1,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI128,Direito do Trabalho II,6,1,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI129,Direito Administrativo I,6,1,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI131,Direito Processual Civil III,6,1,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI130,Direito Processual Penal II,7,2,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI134,Direito Administrativo II,7,2,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI161,Direito Civil VI,7,2,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI165,Direito Ambiental,7,2,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI264,Direito Processual Civil IV,7,2,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI113,Direito Empresarial I,8,3,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI132,Direito Processual do Trabalho,8,3,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI137,Direito Tributário I,8,3,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI162,Direito Civil VII,8,3,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI121,Direito Empresarial II,9,4,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI141,Direito Tributário II,9,4,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI163,Filosofia do Direito,9,4,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI265,Direito Digital,9,4,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI116,Direito do Consumidor,10,5,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI142,Direito Internacional Privado,10,5,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI143,Hermenêutica Jurídica,10,5,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI177,Direito Empresarial III,10,5,False,none,none,no,no
+GDI176,Direito Penal IV,5,GDI266,Direito Previdenciário,10,5,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI122,Direito Processual Penal I,6,1,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI123,Direito Civil V,6,1,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI128,Direito do Trabalho II,6,1,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI129,Direito Administrativo I,6,1,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI131,Direito Processual Civil III,6,1,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI130,Direito Processual Penal II,7,2,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI134,Direito Administrativo II,7,2,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI161,Direito Civil VI,7,2,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI165,Direito Ambiental,7,2,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI264,Direito Processual Civil IV,7,2,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI113,Direito Empresarial I,8,3,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI132,Direito Processual do Trabalho,8,3,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI137,Direito Tributário I,8,3,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI162,Direito Civil VII,8,3,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI121,Direito Empresarial II,9,4,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI141,Direito Tributário II,9,4,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI163,Filosofia do Direito,9,4,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI265,Direito Digital,9,4,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI116,Direito do Consumidor,10,5,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI142,Direito Internacional Privado,10,5,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI143,Hermenêutica Jurídica,10,5,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI177,Direito Empresarial III,10,5,False,none,none,no,no
+GDI263,Direito Processual Civil II,5,GDI266,Direito Previdenciário,10,5,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI130,Direito Processual Penal II,7,1,True,course_a_to_course_b,strong,no,no
+GDI122,Direito Processual Penal I,6,GDI134,Direito Administrativo II,7,1,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI161,Direito Civil VI,7,1,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI165,Direito Ambiental,7,1,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI264,Direito Processual Civil IV,7,1,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI113,Direito Empresarial I,8,2,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI132,Direito Processual do Trabalho,8,2,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI137,Direito Tributário I,8,2,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI162,Direito Civil VII,8,2,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI121,Direito Empresarial II,9,3,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI141,Direito Tributário II,9,3,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI163,Filosofia do Direito,9,3,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI265,Direito Digital,9,3,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI116,Direito do Consumidor,10,4,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI142,Direito Internacional Privado,10,4,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI143,Hermenêutica Jurídica,10,4,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI177,Direito Empresarial III,10,4,False,none,none,no,no
+GDI122,Direito Processual Penal I,6,GDI266,Direito Previdenciário,10,4,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI130,Direito Processual Penal II,7,1,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI134,Direito Administrativo II,7,1,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI161,Direito Civil VI,7,1,True,course_a_to_course_b,strong,no,no
+GDI123,Direito Civil V,6,GDI165,Direito Ambiental,7,1,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI264,Direito Processual Civil IV,7,1,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI113,Direito Empresarial I,8,2,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI132,Direito Processual do Trabalho,8,2,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI137,Direito Tributário I,8,2,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI162,Direito Civil VII,8,2,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI121,Direito Empresarial II,9,3,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI141,Direito Tributário II,9,3,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI163,Filosofia do Direito,9,3,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI265,Direito Digital,9,3,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI116,Direito do Consumidor,10,4,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI142,Direito Internacional Privado,10,4,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI143,Hermenêutica Jurídica,10,4,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI177,Direito Empresarial III,10,4,False,none,none,no,no
+GDI123,Direito Civil V,6,GDI266,Direito Previdenciário,10,4,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI130,Direito Processual Penal II,7,1,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI134,Direito Administrativo II,7,1,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI161,Direito Civil VI,7,1,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI165,Direito Ambiental,7,1,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI264,Direito Processual Civil IV,7,1,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI113,Direito Empresarial I,8,2,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI132,Direito Processual do Trabalho,8,2,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI137,Direito Tributário I,8,2,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI162,Direito Civil VII,8,2,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI121,Direito Empresarial II,9,3,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI141,Direito Tributário II,9,3,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI163,Filosofia do Direito,9,3,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI265,Direito Digital,9,3,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI116,Direito do Consumidor,10,4,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI142,Direito Internacional Privado,10,4,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI143,Hermenêutica Jurídica,10,4,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI177,Direito Empresarial III,10,4,False,none,none,no,no
+GDI128,Direito do Trabalho II,6,GDI266,Direito Previdenciário,10,4,True,course_a_to_course_b,strong,no,no
+GDI129,Direito Administrativo I,6,GDI130,Direito Processual Penal II,7,1,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI134,Direito Administrativo II,7,1,True,course_a_to_course_b,strong,no,no
+GDI129,Direito Administrativo I,6,GDI161,Direito Civil VI,7,1,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI165,Direito Ambiental,7,1,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI264,Direito Processual Civil IV,7,1,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI113,Direito Empresarial I,8,2,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI132,Direito Processual do Trabalho,8,2,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI137,Direito Tributário I,8,2,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI162,Direito Civil VII,8,2,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI121,Direito Empresarial II,9,3,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI141,Direito Tributário II,9,3,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI163,Filosofia do Direito,9,3,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI265,Direito Digital,9,3,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI116,Direito do Consumidor,10,4,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI142,Direito Internacional Privado,10,4,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI143,Hermenêutica Jurídica,10,4,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI177,Direito Empresarial III,10,4,False,none,none,no,no
+GDI129,Direito Administrativo I,6,GDI266,Direito Previdenciário,10,4,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI130,Direito Processual Penal II,7,1,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI134,Direito Administrativo II,7,1,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI161,Direito Civil VI,7,1,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI165,Direito Ambiental,7,1,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI264,Direito Processual Civil IV,7,1,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI113,Direito Empresarial I,8,2,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI132,Direito Processual do Trabalho,8,2,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI137,Direito Tributário I,8,2,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI162,Direito Civil VII,8,2,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI121,Direito Empresarial II,9,3,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI141,Direito Tributário II,9,3,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI163,Filosofia do Direito,9,3,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI265,Direito Digital,9,3,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI116,Direito do Consumidor,10,4,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI142,Direito Internacional Privado,10,4,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI143,Hermenêutica Jurídica,10,4,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI177,Direito Empresarial III,10,4,False,none,none,no,no
+GDI131,Direito Processual Civil III,6,GDI266,Direito Previdenciário,10,4,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI113,Direito Empresarial I,8,1,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI132,Direito Processual do Trabalho,8,1,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI137,Direito Tributário I,8,1,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI162,Direito Civil VII,8,1,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI121,Direito Empresarial II,9,2,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI141,Direito Tributário II,9,2,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI163,Filosofia do Direito,9,2,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI265,Direito Digital,9,2,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI116,Direito do Consumidor,10,3,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI142,Direito Internacional Privado,10,3,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI143,Hermenêutica Jurídica,10,3,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI177,Direito Empresarial III,10,3,False,none,none,no,no
+GDI130,Direito Processual Penal II,7,GDI266,Direito Previdenciário,10,3,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI113,Direito Empresarial I,8,1,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI132,Direito Processual do Trabalho,8,1,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI137,Direito Tributário I,8,1,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI162,Direito Civil VII,8,1,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI121,Direito Empresarial II,9,2,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI141,Direito Tributário II,9,2,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI163,Filosofia do Direito,9,2,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI265,Direito Digital,9,2,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI116,Direito do Consumidor,10,3,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI142,Direito Internacional Privado,10,3,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI143,Hermenêutica Jurídica,10,3,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI177,Direito Empresarial III,10,3,False,none,none,no,no
+GDI134,Direito Administrativo II,7,GDI266,Direito Previdenciário,10,3,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI113,Direito Empresarial I,8,1,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI132,Direito Processual do Trabalho,8,1,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI137,Direito Tributário I,8,1,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI162,Direito Civil VII,8,1,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI121,Direito Empresarial II,9,2,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI141,Direito Tributário II,9,2,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI163,Filosofia do Direito,9,2,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI265,Direito Digital,9,2,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI116,Direito do Consumidor,10,3,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI142,Direito Internacional Privado,10,3,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI143,Hermenêutica Jurídica,10,3,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI177,Direito Empresarial III,10,3,False,none,none,no,no
+GDI161,Direito Civil VI,7,GDI266,Direito Previdenciário,10,3,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI113,Direito Empresarial I,8,1,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI132,Direito Processual do Trabalho,8,1,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI137,Direito Tributário I,8,1,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI162,Direito Civil VII,8,1,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI121,Direito Empresarial II,9,2,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI141,Direito Tributário II,9,2,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI163,Filosofia do Direito,9,2,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI265,Direito Digital,9,2,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI116,Direito do Consumidor,10,3,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI142,Direito Internacional Privado,10,3,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI143,Hermenêutica Jurídica,10,3,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI177,Direito Empresarial III,10,3,False,none,none,no,no
+GDI165,Direito Ambiental,7,GDI266,Direito Previdenciário,10,3,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI113,Direito Empresarial I,8,1,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI132,Direito Processual do Trabalho,8,1,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI137,Direito Tributário I,8,1,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI162,Direito Civil VII,8,1,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI121,Direito Empresarial II,9,2,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI141,Direito Tributário II,9,2,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI163,Filosofia do Direito,9,2,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI265,Direito Digital,9,2,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI116,Direito do Consumidor,10,3,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI142,Direito Internacional Privado,10,3,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI143,Hermenêutica Jurídica,10,3,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI177,Direito Empresarial III,10,3,False,none,none,no,no
+GDI264,Direito Processual Civil IV,7,GDI266,Direito Previdenciário,10,3,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI121,Direito Empresarial II,9,1,True,course_a_to_course_b,strong,no,no
+GDI113,Direito Empresarial I,8,GDI141,Direito Tributário II,9,1,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI163,Filosofia do Direito,9,1,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI265,Direito Digital,9,1,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI116,Direito do Consumidor,10,2,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI142,Direito Internacional Privado,10,2,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI143,Hermenêutica Jurídica,10,2,False,none,none,no,no
+GDI113,Direito Empresarial I,8,GDI177,Direito Empresarial III,10,2,True,course_a_to_course_b,strong,no,no
+GDI113,Direito Empresarial I,8,GDI266,Direito Previdenciário,10,2,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI121,Direito Empresarial II,9,1,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI141,Direito Tributário II,9,1,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI163,Filosofia do Direito,9,1,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI265,Direito Digital,9,1,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI116,Direito do Consumidor,10,2,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI142,Direito Internacional Privado,10,2,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI143,Hermenêutica Jurídica,10,2,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI177,Direito Empresarial III,10,2,False,none,none,no,no
+GDI132,Direito Processual do Trabalho,8,GDI266,Direito Previdenciário,10,2,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI121,Direito Empresarial II,9,1,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI141,Direito Tributário II,9,1,True,course_a_to_course_b,strong,no,no
+GDI137,Direito Tributário I,8,GDI163,Filosofia do Direito,9,1,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI265,Direito Digital,9,1,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI116,Direito do Consumidor,10,2,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI142,Direito Internacional Privado,10,2,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI143,Hermenêutica Jurídica,10,2,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI177,Direito Empresarial III,10,2,False,none,none,no,no
+GDI137,Direito Tributário I,8,GDI266,Direito Previdenciário,10,2,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI121,Direito Empresarial II,9,1,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI141,Direito Tributário II,9,1,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI163,Filosofia do Direito,9,1,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI265,Direito Digital,9,1,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI116,Direito do Consumidor,10,2,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI142,Direito Internacional Privado,10,2,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI143,Hermenêutica Jurídica,10,2,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI177,Direito Empresarial III,10,2,False,none,none,no,no
+GDI162,Direito Civil VII,8,GDI266,Direito Previdenciário,10,2,False,none,none,no,no
+GDI121,Direito Empresarial II,9,GDI116,Direito do Consumidor,10,1,False,none,none,no,no
+GDI121,Direito Empresarial II,9,GDI142,Direito Internacional Privado,10,1,False,none,none,no,no
+GDI121,Direito Empresarial II,9,GDI143,Hermenêutica Jurídica,10,1,False,none,none,no,no
+GDI121,Direito Empresarial II,9,GDI177,Direito Empresarial III,10,1,False,none,none,no,no
+GDI121,Direito Empresarial II,9,GDI266,Direito Previdenciário,10,1,False,none,none,no,no
+GDI141,Direito Tributário II,9,GDI116,Direito do Consumidor,10,1,False,none,none,no,no
+GDI141,Direito Tributário II,9,GDI142,Direito Internacional Privado,10,1,False,none,none,no,no
+GDI141,Direito Tributário II,9,GDI143,Hermenêutica Jurídica,10,1,False,none,none,no,no
+GDI141,Direito Tributário II,9,GDI177,Direito Empresarial III,10,1,False,none,none,no,no
+GDI141,Direito Tributário II,9,GDI266,Direito Previdenciário,10,1,False,none,none,no,no
+GDI163,Filosofia do Direito,9,GDI116,Direito do Consumidor,10,1,False,none,none,no,no
+GDI163,Filosofia do Direito,9,GDI142,Direito Internacional Privado,10,1,False,none,none,no,no
+GDI163,Filosofia do Direito,9,GDI143,Hermenêutica Jurídica,10,1,False,none,none,no,no
+GDI163,Filosofia do Direito,9,GDI177,Direito Empresarial III,10,1,False,none,none,no,no
+GDI163,Filosofia do Direito,9,GDI266,Direito Previdenciário,10,1,False,none,none,no,no
+GDI265,Direito Digital,9,GDI116,Direito do Consumidor,10,1,False,none,none,no,no
+GDI265,Direito Digital,9,GDI142,Direito Internacional Privado,10,1,False,none,none,no,no
+GDI265,Direito Digital,9,GDI143,Hermenêutica Jurídica,10,1,False,none,none,no,no
+GDI265,Direito Digital,9,GDI177,Direito Empresarial III,10,1,False,none,none,no,no
+GDI265,Direito Digital,9,GDI266,Direito Previdenciário,10,1,False,none,none,no,no

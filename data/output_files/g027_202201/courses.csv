@@ -1,0 +1,54 @@
+﻿course_code,course_name,recommended_semester,credits,theoretical_hours,practical_hours,minimum_percentage,strong_prerequisite,minimum_prerequisite,corequisite,total_hours
+GCH102,Introdução à Filosofia,1,4,68,0,,,,,68
+GCH225,Introdução à Sociologia e Antropologia,1,4,68,0,,,,,68
+GCH238,Ciência Política e Teoria do Estado,1,4,68,0,,,,,68
+GDI101,Introdução ao Estudo do Direito,1,4,68,0,,,,,68
+GEL234,Leitura e Produção de Texto Jurídico,1,4,34,34,,,,,68
+GAE247,Economia Aplicada ao Direito,2,2,34,0,,,,,34
+GDI105,Teoria da Constituição,2,4,68,0,,GCH238,,,68
+GDI106,Direito Civil I,2,4,68,0,,GDI101,,,68
+GDI109,Direito Penal I,2,4,68,0,,GDI101,,,68
+GDI175,Metodologia da Pesquisa Jurídica,2,4,68,0,,,,,68
+GDI262,Metodologias da Prática Extensionista,2,2,34,0,,,,,34
+GCH228,Psicologia Aplicada ao Direito,3,4,68,0,,,,,68
+GDI107,Direito Civil II,3,4,68,0,,GDI106,,,68
+GDI108,Direito Constitucional I,3,4,68,0,,GDI105,,,68
+GDI112,Direito Penal II,3,4,68,0,,GDI109,,,68
+GDI120,Teoria Geral do Processo,3,2,34,0,,GDI101,,,34
+GDI156,"Negociação, Mediação e Arbitragem",3,2,34,0,,,,,34
+GDI111,Direito Civil III,4,4,68,0,,GDI107,,,68
+GDI114,Direito Constitucional II,4,4,68,0,,GDI108,,,68
+GDI118,Direito Penal III,4,4,68,0,,GDI109,,,68
+GDI124,Direito Processual Civil I,4,4,68,0,,GDI120,,,68
+GDI138,Direito Internacional Público,4,4,68,0,,GCH238,,,68
+GDI117,Direito Civil IV,5,4,68,0,,GDI111,,,68
+GDI126,Direito do Trabalho I,5,4,68,0,,,,,68
+GDI157,Ética Profissional,5,2,34,0,,,,,34
+GDI176,Direito Penal IV,5,4,68,0,,GDI109,,,68
+GDI263,Direito Processual Civil II,5,4,68,0,,GDI124,,,68
+GDI122,Direito Processual Penal I,6,4,68,0,,GDI120,,,68
+GDI123,Direito Civil V,6,4,68,0,,GDI107,,,68
+GDI128,Direito do Trabalho II,6,4,68,0,,,,,68
+GDI129,Direito Administrativo I,6,4,68,0,,GDI114,,,68
+GDI131,Direito Processual Civil III,6,4,68,0,,GDI124,,,68
+GDI130,Direito Processual Penal II,7,4,68,0,,GDI122,,,68
+GDI134,Direito Administrativo II,7,4,68,0,,GDI129,,,68
+GDI161,Direito Civil VI,7,4,68,0,,GDI123,,,68
+GDI165,Direito Ambiental,7,4,68,0,,GDI114,,,68
+GDI264,Direito Processual Civil IV,7,4,68,0,,GDI124,,,68
+GDI113,Direito Empresarial I,8,4,68,0,,,,,68
+GDI132,Direito Processual do Trabalho,8,4,68,0,,GDI126,,,68
+GDI137,Direito Tributário I,8,4,68,0,,GDI108,,,68
+GDI162,Direito Civil VII,8,4,68,0,,GDI107,,,68
+PRG271,Trabalho de Conclusão de Curso I,8,4,68,0,,GDI175,,,68
+GDI121,Direito Empresarial II,9,4,68,0,,GDI113,,,68
+GDI141,Direito Tributário II,9,4,68,0,,GDI137,,,68
+GDI163,Filosofia do Direito,9,4,68,0,,,,,68
+GDI265,Direito Digital,9,2,34,0,,,,,34
+PRG272,Trabalho de Conclusão de Curso II,9,4,68,0,,PRG271,,,68
+GDI116,Direito do Consumidor,10,2,34,0,,,,,34
+GDI142,Direito Internacional Privado,10,2,34,0,,GDI101,,,34
+GDI143,Hermenêutica Jurídica,10,4,68,0,,,,,68
+GDI177,Direito Empresarial III,10,4,68,0,,GDI113,,,68
+GDI266,Direito Previdenciário,10,4,68,0,,"GDI114, GDI128",,,68
+PRG727,Trabalho de Conclusão de Curso III,10,2,0,34,,PRG271,,,34

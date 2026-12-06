@@ -1,0 +1,46 @@
+﻿course_code,course_name,recommended_semester,credits,theoretical_hours,practical_hours,minimum_percentage,strong_prerequisite,minimum_prerequisite,corequisite,total_hours
+GAP144,Fundamentos de Administração Pública,1,4,68,0,,,,,68
+GAP145,Experiência Acadêmica,1,4,68,0,,,,,68
+GCH102,Introdução à Filosofia,1,4,68,0,,,,,68
+GCH104,Sociologia,1,4,68,0,,,,,68
+GEL102,Leitura e Produção de Textos I,1,2,34,0,,,,,34
+GMM101,Matemática Fundamental,1,2,34,0,,,,,34
+GAP113,Introdução à Economia,2,4,68,0,,,,,68
+GAP139,Metodologia de Pesquisa,2,4,34,34,,,,,68
+GAP146,Marcadores Sociais da Diferença e Interseccionalidades,2,2,34,0,,,,,34
+GCH189,Ciências Políticas,2,4,68,0,,,,,68
+GDI158,Direito e Cidadania,2,2,34,0,,,,,34
+GES107,Estatística Aplicada,2,4,68,0,,GMM101,,,68
+GAP101,Contabilidade Geral,3,4,34,34,,,,,68
+GAP147,Modelos de Administração Pública,3,4,68,0,,GAP144,,,68
+GAP148,Ação Coletiva,3,4,68,0,,,,,68
+GAP149,Gestão Ambiental Pública,3,4,34,34,,,,,68
+GDI170,Direito Constitucional,3,4,68,0,,GDI158,,,68
+GAE225,Gestão e Desenvolvimento de Pessoas no Setor Público,4,4,68,0,,,GAP147,,68
+GAP106,Macroeconomia,4,4,68,0,,,GAP113,,68
+GAP130,Estratégia no Setor Público,4,4,68,0,,GAP147,,,68
+GAP150,Ética Profissional na Administração Pública,4,4,68,0,,,,,68
+GDI169,Direito Administrativo,4,4,68,0,,,,,68
+GAE211,Administração de Materiais e Patrimônio Público,5,4,34,34,,,GDI169,,68
+GAP111,Políticas Públicas no Brasil,5,4,68,0,,,,,68
+GAP115,Economia Brasileira Contemporânea,5,4,68,0,,,GAP106,,68
+GAP121,"Licitação, Contrato e Convênios",5,2,34,0,,GDI169,,,34
+GAP122,Governança na Administração Pública,5,2,34,0,,,,,34
+GAP151,Orçamento e Contabilidade Pública I,5,4,68,0,,GAP101,,,68
+GAE260,Gestão de Serviços Públicos,6,4,34,34,,,GAP144,,68
+GAE328,Elaboração de Projetos Públicos,6,6,0,102,,,GAP130,,102
+GAP152,Orçamento e Contabilidade Pública II,6,4,34,34,,GAP151,,,68
+GAP154,Marketing Público,6,4,34,34,,,,,68
+GAP159,Relações Internacionais,6,2,34,0,,,,,34
+GAP160,Métodos Quantitativos Aplicados à Gestão Pública,6,4,34,34,,,,,68
+GAE207,Sistema de Informação para o Setor Público,7,4,34,34,,,,,68
+GAP108,Teoria das Finanças Públicas,7,4,68,0,,,,,68
+GAP126,Modelos de Análise de Políticas Públicas,7,4,68,0,,GAP111,,,68
+GAP153,Práticas em Administração Pública,7,6,34,68,,GAE328,,,102
+GAP155,Estado e Políticas Públicas,7,6,68,34,,GAE328,,,102
+GAP156,Projeto do Trabalho de Conclusão de Curso,7,2,34,0,,"GEL102, GAP139, GAP150",,,34
+GAP105,Redes de Cooperação,8,2,34,0,,,,,34
+GAP125,Políticas Públicas e Desenvolvimento,8,4,68,0,,GAP126,,,68
+GAP127,Gestão Social,8,4,68,0,,,,,68
+EAP2617,Estágio Obrigatório,9,0,0,340,,,,"GAP155, GAP153",340
+TAP2612,Trabalho de Conclusão de Curso,9,0,17,17,,GAP156,,EAP2617,34

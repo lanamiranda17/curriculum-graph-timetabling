@@ -1,0 +1,54 @@
+﻿codigo_disciplina,nome_disciplina,periodo_recomendado,numero_pre_requisitos,dependentes_diretos,criticidade_estrutural
+GDI101,Introdução ao Estudo do Direito,1,0,4,19
+GCH238,Ciência Política e Teoria do Estado,1,0,2,10
+GDI105,Teoria da Constituição,2,1,1,8
+GDI108,Direito Constitucional I,3,1,2,7
+GDI120,Teoria Geral do Processo,3,1,2,6
+GDI106,Direito Civil I,2,1,1,6
+GDI107,Direito Civil II,3,1,3,5
+GDI114,Direito Constitucional II,4,1,3,4
+GDI175,Metodologia da Pesquisa Jurídica,2,0,1,3
+GDI124,Direito Processual Civil I,4,1,3,3
+GDI109,Direito Penal I,2,1,3,3
+GDI113,Direito Empresarial I,8,0,2,2
+PRG271,Trabalho de Conclusão de Curso I,8,1,2,2
+GDI128,Direito do Trabalho II,6,0,1,1
+GDI122,Direito Processual Penal I,6,1,1,1
+GDI137,Direito Tributário I,8,1,1,1
+GDI129,Direito Administrativo I,6,1,1,1
+GDI123,Direito Civil V,6,1,1,1
+GDI126,Direito do Trabalho I,5,0,1,1
+GDI111,Direito Civil III,4,1,1,1
+GCH102,Introdução à Filosofia,1,0,0,0
+GDI118,Direito Penal III,4,1,0,0
+GDI156,"Negociação, Mediação e Arbitragem",3,0,0,0
+GDI112,Direito Penal II,3,1,0,0
+GCH228,Psicologia Aplicada ao Direito,3,0,0,0
+GDI262,Metodologias da Prática Extensionista,2,0,0,0
+GAE247,Economia Aplicada ao Direito,2,0,0,0
+GCH225,Introdução à Sociologia e Antropologia,1,0,0,0
+GEL234,Leitura e Produção de Texto Jurídico,1,0,0,0
+GDI176,Direito Penal IV,5,1,0,0
+GDI263,Direito Processual Civil II,5,1,0,0
+GDI131,Direito Processual Civil III,6,1,0,0
+GDI130,Direito Processual Penal II,7,1,0,0
+GDI134,Direito Administrativo II,7,1,0,0
+GDI117,Direito Civil IV,5,1,0,0
+GDI157,Ética Profissional,5,0,0,0
+GDI138,Direito Internacional Público,4,1,0,0
+GDI264,Direito Processual Civil IV,7,1,0,0
+GDI165,Direito Ambiental,7,1,0,0
+GDI161,Direito Civil VI,7,1,0,0
+GDI132,Direito Processual do Trabalho,8,1,0,0
+GDI162,Direito Civil VII,8,1,0,0
+GDI121,Direito Empresarial II,9,1,0,0
+GDI141,Direito Tributário II,9,1,0,0
+GDI163,Filosofia do Direito,9,0,0,0
+GDI265,Direito Digital,9,0,0,0
+PRG272,Trabalho de Conclusão de Curso II,9,1,0,0
+GDI116,Direito do Consumidor,10,0,0,0
+GDI142,Direito Internacional Privado,10,1,0,0
+GDI143,Hermenêutica Jurídica,10,0,0,0
+GDI177,Direito Empresarial III,10,1,0,0
+GDI266,Direito Previdenciário,10,2,0,0
+PRG727,Trabalho de Conclusão de Curso III,10,1,0,0
