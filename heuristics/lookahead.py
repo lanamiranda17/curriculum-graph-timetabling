@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime
+from heapq import nsmallest
 from itertools import product
 from pathlib import Path
 import sys
@@ -77,32 +78,48 @@ def selecionar_candidatas(avaliadas, limite):
     return escolhidas
 
 
-def selecionar_candidatas_por_custo(avaliadas, limite):
+def selecionar_candidatas_por_custo(avaliadas, limite, *, sem_duplicatas=False):
     """Seleciona até N alternativas únicas por custo e ordem dos horários."""
     if limite < 1:
         raise ValueError('A quantidade de candidatas deve ser positiva.')
-    unicas = {}
-    for alternativa, custo in avaliadas:
-        if alternativa not in unicas or custo < unicas[alternativa]:
-            unicas[alternativa] = custo
-    return sorted(unicas.items(), key=lambda item: (item[1], item[0]))[:limite]
+    if not sem_duplicatas:
+        unicas = {}
+        for alternativa, custo in avaliadas:
+            if alternativa not in unicas or custo < unicas[alternativa]:
+                unicas[alternativa] = custo
+        avaliadas = unicas.items()
+    return nsmallest(limite, avaliadas, key=lambda item: (item[1], item[0]))
 
 
-def avaliar_alternativas(codigo, agenda, disciplinas, pesos,
-                         dias=DIAS, horas=HORAS):
-    """Avalia todas as alternativas semanais viáveis da disciplina atual."""
+def iterar_alternativas(codigo, agenda, disciplinas, pesos, dias=DIAS, horas=HORAS):
+    """Produz as alternativas semanais viáveis e seus custos sob demanda."""
     dados = disciplinas[codigo]
     horarios = gerar_horarios_semanais(quantidade_encontros(dados), dias, horas)
     referencias = horarios_viaveis_referencia(
         horarios, dados['periodo'], agenda, disciplinas)
-    avaliadas = []
     for referencia in referencias:
         for outras in product(horarios, repeat=dados['turmas'] - 1):
             alternativa = (referencia,) + outras
             custo = custo_incremental(codigo, alternativa, agenda,
                                       disciplinas, pesos)
-            avaliadas.append((alternativa, custo))
-    return avaliadas
+            yield alternativa, custo
+
+
+def avaliar_alternativas(codigo, agenda, disciplinas, pesos, dias=DIAS, horas=HORAS):
+    """Avalia todas as alternativas semanais viáveis da disciplina atual."""
+    return list(iterar_alternativas(codigo, agenda, disciplinas, pesos, dias, horas))
+
+
+def selecionar_custo_contando(avaliadas, limite, sem_duplicatas):
+    quantidade = 0
+
+    def contar():
+        nonlocal quantidade
+        for quantidade, avaliada in enumerate(avaliadas, 1):
+            yield avaliada
+
+    escolhidas = selecionar_candidatas_por_custo(contar(), limite, sem_duplicatas=sem_duplicatas)
+    return escolhidas, quantidade
 
 
 def escolher_gulosa(codigo, agenda, disciplinas, pesos, dias=DIAS, horas=HORAS):
@@ -155,6 +172,10 @@ def construir_grade_h2(disciplinas, k=2, candidatos=10,
         raise ValueError('k e candidatos devem ser positivos.')
     if selecao not in ('diversidade', 'custo'):
         raise ValueError(f'Seleção desconhecida: {selecao}')
+    if selecao == 'custo':
+        dias, horas = tuple(dias), tuple(horas)
+        # A CLI exige dias e horas sem repetição. Chamadas diretas podem repetir valores.
+        sem_duplicatas = len(dias) == len(set(dias)) and len(horas) == len(set(horas))
     pesos = OrdenacaoDinamica(disciplinas)
     ordem = []
     while pesos.pendentes:
@@ -165,18 +186,19 @@ def construir_grade_h2(disciplinas, k=2, candidatos=10,
                  'candidatas_simuladas': 0, 'simulacoes': 0,
                  'simulacoes_malsucedidas': 0}
     for posicao, (codigo, _) in enumerate(ordem):
-        avaliadas = avaliar_alternativas(codigo, agenda, disciplinas,
-                                         pesos, dias, horas)
-        contagens['alternativas_viaveis'] += len(avaliadas)
-        contagens['avaliacoes_imediatas'] += len(avaliadas)
-        if not avaliadas:
+        if selecao == 'diversidade':
+            avaliadas = avaliar_alternativas(codigo, agenda, disciplinas, pesos, dias, horas)
+            quantidade = len(avaliadas)
+            escolhidas = selecionar_candidatas(avaliadas, candidatos)
+        else:
+            avaliadas = iterar_alternativas(codigo, agenda, disciplinas, pesos, dias, horas)
+            escolhidas, quantidade = selecionar_custo_contando(avaliadas, candidatos, sem_duplicatas)
+        contagens['alternativas_viaveis'] += quantidade
+        contagens['avaliacoes_imediatas'] += quantidade
+        if not quantidade:
             return {'agenda': agenda, 'ordem': ordem, 'pesos': pesos,
                     'objetivo': objetivo, 'nao_alocada': codigo,
                     'falha_simulacao': None, 'contagens': contagens}
-        if selecao == 'diversidade':
-            escolhidas = selecionar_candidatas(avaliadas, candidatos)
-        else:
-            escolhidas = selecionar_candidatas_por_custo(avaliadas, candidatos)
         futuras = [disciplina for disciplina, _ in ordem[posicao + 1:posicao + 1 + k]]
         melhor = None
         menor_chave = None
