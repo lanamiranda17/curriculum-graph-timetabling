@@ -2,6 +2,8 @@
 
 Projeto desenvolvido na disciplina de **Programação Matemática (GCC118/UFLA)**, que investiga uma variante do *University Course Timetabling Problem* (UCTP) orientada à progressão curricular dos estudantes.
 
+[Relatório técnico final (PDF)](docs/deliverables/Entrega_5_Relatorio_Final.pdf): apresentação detalhada da proposta, formulação matemática e experimentos computacionais.
+
 ## Contexto e objetivo
 
 As grades horárias convencionais priorizam a compatibilidade entre disciplinas de um mesmo período, mas conflitos entre períodos distintos podem dificultar a progressão de estudantes com pendências curriculares.

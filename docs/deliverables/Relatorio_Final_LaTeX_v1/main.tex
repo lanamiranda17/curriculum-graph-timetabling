@@ -41,7 +41,7 @@
 \newcommand{\pend}[1]{\textbf{[A confirmar: #1]}}
 \newcommand{\Z}{Z}
 \title{Otimização de grades horárias universitárias considerando a criticidade estrutural das disciplinas}
-\author{Lana Miranda\inst{1}}\address{Departamento de Ciência da Computação -- Universidade Federal de Lavras (UFLA)}
+\author{Lana da Silva Miranda\inst{1}}\address{Departamento de Ciência da Computação -- Universidade Federal de Lavras (UFLA)}
 \date{}
 \begin{document}
 \maketitle
@@ -60,10 +60,10 @@ Estudam-se duas formulações de programação inteira, estratégias de fortalec
 \section{Trabalhos relacionados}
 O \textit{University Course Timetabling Problem} (UCTP) reúne problemas de alocação de atividades acadêmicas a horários, com restrições obrigatórias e critérios de qualidade. A revisão de \cite{schaerf1999} distingue variantes de timetabling segundo a natureza das atividades e restrições. No \textit{Curriculum-based Course Timetabling} do ITC-2007, a informação curricular define incompatibilidades entre aulas, além de serem considerados recursos e critérios próprios daquela competição \cite{digaspero2007}.
 
-Palma e Bornhardt \cite{palma2020} consideram taxas de reprovação, periodicidade de oferta e equilíbrio entre turmas. A variante aqui estudada usa a estrutura de pré-requisitos como fonte de ponderação, sem exigir dados históricos de reprovação. A ponderação e as construtivas são propostas próprias; a busca local e a ILS seguem princípios gerais descritos por \cite{aarts1997,lourenco2001}.
+Palma e Bornhardt \cite{palma2020} consideram taxas de reprovação, periodicidade de oferta e equilíbrio entre turmas. A variante aqui estudada usa a estrutura de pré-requisitos como fonte de ponderação, sem exigir dados históricos de reprovação. A ponderação e as regras de construção foram definidas para o problema estudado; a busca local e a ILS seguem princípios gerais descritos por \cite{aarts1997,lourenco2001}.
 
 \section{Caracterização do problema}
-Seja $I$ o conjunto de disciplinas regulares agendáveis e $p_i$ o período recomendado de $i\in I$. Cada disciplina possui $n_i$ turmas, com $m_i$ encontros semanais por turma. Um encontro corresponde a dois tempos consecutivos de 50 minutos; assim, quando a carga é integralmente presencial e os créditos $c_i$ são pares, $m_i=c_i/2$. Esse parâmetro pode ser definido explicitamente para contemplar disciplinas cuja carga horária é parcialmente cumprida por meio de atividades não presenciais, considerando apenas os encontros que demandam alocação na grade horária.
+Seja $I$ o conjunto de disciplinas regulares agendáveis e $p_i$ o período recomendado de $i\in I$. Cada disciplina possui $n_i$ turmas, com $m_i$ encontros semanais por turma. Um encontro corresponde a dois tempos consecutivos de 50 minutos. A implementação considera disciplinas com créditos $c_i$ positivos e pares, assim, quando a carga é integralmente presencial, $m_i=c_i/2$. Esse parâmetro pode ser definido explicitamente para contemplar disciplinas cuja carga horária é parcialmente cumprida por meio de atividades não presenciais, considerando apenas os encontros que demandam alocação na grade horária.
 
 A matriz curricular é representada por um grafo dirigido de pré-requisitos. Uma aresta de $i$ para $j$ indica que $i$ é pré-requisito de $j$. Define-se a criticidade $C_i$ como a quantidade de vértices distintos alcançáveis a partir de $i$, contando dependentes diretos e indiretos. A medida é calculada sobre a matriz completa, antes dos recortes de períodos e das exclusões do agendamento. Para disciplinas de períodos distintos, emprega-se
 \begin{equation}
@@ -264,9 +264,7 @@ por busca gulosa de cortes violados na relaxação linear,
 limitada a dez cortes.
 
 A11 fortalece a contagem de encontros que compartilham uma
-posição. Para uma orientação dos períodos, a disciplina de
-maior período nessa orientação é denominada líder, e as demais
-são seguidoras. Define-se a variável contínua $g_{ij}\geq0$
+posição. Para uma orientação dos períodos, a disciplina de turma única de maior período nessa orientação, entre as que ocupam uma mesma posição, é denominada líder, e as demais são seguidoras. Define-se a variável contínua $g_{ij}\geq0$
 para disciplinas de turma única, com $i$ anterior a $j$
 na orientação, representando quantos encontros de $i$ seguem
 $j$. Seja $b_j$ o número de períodos com disciplinas de turma
@@ -399,7 +397,7 @@ Aplique busca local à grade inicial e registre a melhor solução.\\
 
 \section{Experimentos computacionais}
 \subsection{Ambiente e delineamento}
-Os métodos foram implementados em Python, na versão 3.14.4. Os experimentos de desenvolvimento foram executados em duas máquinas: Intel Core i3-8130U, com 2 núcleos físicos e 4 processadores lógicos, executava Ubuntu 26.04.1 LTS, e Intel Core i7-13620H, com 10 núcleos físicos e 16 processadores lógicos, executava Ubuntu 24.04.4 LTS via WSL no Windows 10. Nas baterias finais de calibração, benchmark, sensibilidade e comparação com a grade real, as execuções da F2 foram realizadas no i3-8130U com Gurobi 13.0.3, uma thread, semente 1 e limite de resolução de 300 s. O tempo total da F2 inclui a construção; o da heurística inclui a construção H2 e, quando aplicável, a busca local
+Os métodos foram implementados em Python, na versão 3.14.4. Os experimentos de desenvolvimento foram executados em duas máquinas: uma com processador Intel Core i3-8130U (2 núcleos físicos e 4 processadores lógicos), utilizando Ubuntu 26.04.1 LTS; e outra com Intel Core i7-13620H (10 núcleos físicos e 16 processadores lógicos), utilizando Ubuntu 24.04.4 LTS via WSL no Windows 10. Nas baterias finais de calibração, benchmark, sensibilidade e comparação com a grade real, as execuções da F2 foram realizadas no i3-8130U com Gurobi 13.0.3, uma thread, semente 1 e limite de resolução de 300 s. O tempo total da F2 inclui a construção; o da heurística inclui a construção H2 e, quando aplicável, a busca local.
 
 As grades heurísticas foram submetidas a validação cruzada: fixam-se seus horários no modelo agregado com o calendário completo e verifica-se, com CBC, a viabilidade e a consistência entre a função objetivo e os conflitos calculados pela heurística. Essa validação não certifica a otimalidade global da grade.
 
@@ -408,13 +406,11 @@ Para comparar configurações em instâncias com escalas de custo diferentes, de
 D_M=100\frac{Z_M-LB}{LB},
 \label{eq:desvio}
 \end{equation}
-em que $LB$ é o melhor limite inferior obtido pela F2 na mesma instância. Como o problema é de minimização e os limites usados na calibração e avaliação são positivos, $D_M$ é um limite superior para o desvio percentual ao ótimo. Quando $LB=Z^*$, a medida é a distância efetiva ao ótimo. Distingue-se o gap do solver, que utiliza o incumbente no denominador, de \eqref{eq:desvio}.
+em que \(LB\) é o limite inferior obtido pela configuração da F2 adotada como referência na mesma instância. Como o problema é de minimização e os limites usados na calibração e avaliação são positivos, $D_M$ é um limite superior para o desvio percentual ao ótimo. Quando $LB=Z^*$, a medida é a distância efetiva ao ótimo. Distingue-se o gap do solver, que utiliza o incumbente no denominador, de \eqref{eq:desvio}.
 
 O código-fonte, as instâncias curriculares, os scripts e os resultados
-consolidados dos experimentos estão disponíveis no
-\footnote{\url{https://github.com/lanamiranda17/curriculum-graph-timetabling}}
-repositório do projeto.
-
+consolidados dos experimentos estão disponíveis no repositório
+do projeto\footnote{\url{https://github.com/lanamiranda17/curriculum-graph-timetabling}}.
 \subsection{Avaliação e desenvolvimento das formulações exatas}
 
 Em Computação, a F1 com Gurobi encontrou objetivo 12,50
@@ -561,7 +557,7 @@ de aumento da demanda permitem investigar o desempenho
 dos métodos na presença de múltiplas turmas, aproximando
 os experimentos das condições reais de oferta.
 
-Utilizou-se a matriz de Computação com sete períodos (33 disciplinas, 33 turmas e 66 encontros), como cenário padrão. Foram definidas seis perturbações, cada uma alterando apenas uma dimensão: ponderação de criticidade, oferta de turmas ou calendário. As configurações dos métodos permaneceram fixas. A Tabela~\ref{tab:sens} inclui os objetivos e as quantidades de encontros preexistentes alterados. Todas as grades foram viáveis segundo o modelo; nenhuma execução da F2 certificou otimalidade nesses cenários.
+Utilizou-se a matriz de Computação com sete períodos (33 disciplinas, 33 turmas e 66 encontros) como cenário padrão. Foram definidas seis perturbações, cada uma alterando apenas uma dimensão: ponderação de criticidade, oferta de turmas ou calendário. As configurações dos métodos permaneceram fixas. A Tabela~\ref{tab:sens} inclui os objetivos e as quantidades de encontros preexistentes alterados. Todas as grades foram viáveis segundo o modelo; nenhuma execução da F2 certificou otimalidade nesses cenários.
 
 \begin{table}[!htb]
 \centering\small\setlength{\tabcolsep}{4pt}
